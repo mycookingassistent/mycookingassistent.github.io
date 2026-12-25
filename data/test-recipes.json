@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "id": "test-oatmeal-banana",
+      "title": "Вівсянка на молоці з бананом",
+      "meals": ["breakfast"],
+      "style": ["pp"],
+      "gentle": true,
+      "time_min": 10,
+      "servings": 1,
+      "nutrition_per_serving": { "kcal": 400, "protein": 13, "fat": 9, "carbs": 69 },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1715098841757-0e9690ec12d6",
+        "author": "Dimitris Asproloupos",
+        "page": "https://unsplash.com/photos/a-bowl-of-oatmeal-with-banana-slices-on-top-qzRVPgqSWn4"
+      },
+      "ingredients": [
+        { "product": "oat-flakes", "amount": 50, "unit": "г" },
+        { "product": "milk", "amount": 200, "unit": "мл", "substitutes": ["water"] },
+        { "product": "banana", "amount": 1, "unit": "шт" },
+        { "product": "honey", "amount": 1, "unit": "ч. л.", "optional": true },
+        { "product": "walnuts", "amount": 15, "unit": "г", "optional": true },
+        { "product": "salt", "amount": null, "unit": "дрібка" }
+      ],
+      "steps": [
+        "Доведіть молоко до кипіння в невеликій каструлі, додайте дрібку солі.",
+        "Всипте пластівці, зменшіть вогонь і варіть 5–7 хвилин, помішуючи.",
+        "Наріжте банан кружальцями й половину вмішайте в кашу.",
+        "Подавайте з рештою банана; за бажанням додайте мед і подрібнені горіхи."
+      ],
+      "source": { "name": "Тестовий рецепт (приклад)", "url": "https://example.com/" },
+      "added_by": "base"
+    },
+    {
+      "id": "test-baked-syrnyky",
+      "title": "Сирники в духовці",
+      "meals": ["breakfast", "snack"],
+      "style": ["pp"],
+      "gentle": true,
+      "time_min": 35,
+      "servings": 2,
+      "nutrition_per_serving": { "kcal": 420, "protein": 40, "fat": 17, "carbs": 30 },
+      "photo": null,
+      "ingredients": [
+        { "product": "cottage-cheese", "amount": 400, "unit": "г" },
+        { "product": "egg", "amount": 1, "unit": "шт" },
+        { "product": "oat-flour", "amount": 3, "unit": "ст. л." },
+        { "product": "banana", "amount": 1, "unit": "шт" },
+        { "product": "walnuts", "amount": 20, "unit": "г", "optional": true },
+        { "product": "sour-cream", "amount": 2, "unit": "ст. л.", "substitutes": ["greek-yogurt"], "note": "для подачі" }
+      ],
+      "steps": [
+        "Увімкніть духовку на 180 °C, застеліть деко папером для випікання.",
+        "Розімніть сир виделкою, додайте яйце, борошно й розім'ятий банан, перемішайте.",
+        "За бажанням додайте подрібнені горіхи.",
+        "Вологими руками сформуйте 8–10 сирників і викладіть на деко.",
+        "Запікайте 20–25 хвилин до легкого рум'янцю, без пригорілої скоринки.",
+        "Подавайте зі сметаною."
+      ],
+      "source": { "name": "Тестовий рецепт (приклад)", "url": "https://example.com/" },
+      "added_by": "base"
+    },
+    {
+      "id": "test-overnight-oats",
+      "title": "Лінива вівсянка в банці",
+      "meals": ["breakfast", "snack"],
+      "style": ["pp"],
+      "gentle": true,
+      "time_min": 5,
+      "servings": 1,
+      "nutrition_per_serving": { "kcal": 360, "protein": 22, "fat": 7, "carbs": 52 },
+      "photo": null,
+      "ingredients": [
+        { "product": "oat-flakes", "amount": 50, "unit": "г" },
+        { "product": "kefir", "amount": 150, "unit": "мл" },
+        { "product": "greek-yogurt", "amount": 100, "unit": "г" },
+        { "product": "berries", "amount": 80, "unit": "г" },
+        { "product": "chia", "amount": 1, "unit": "ч. л.", "optional": true },
+        { "product": "honey", "amount": 1, "unit": "ч. л.", "optional": true }
+      ],
+      "steps": [
+        "Насипте пластівці в банку чи контейнер.",
+        "Додайте кефір і йогурт, перемішайте.",
+        "Зверху викладіть ягоди; за бажанням — чіа й мед.",
+        "Закрийте кришкою й залиште в холодильнику на ніч (щонайменше на 4 години).",
+        "Зранку перемішайте — сніданок готовий."
+      ],
+      "source": { "name": "TikTok (тестовий приклад)", "url": "https://www.tiktok.com/" },
+      "added_by": "nastya"
+    },
+    {
+      "id": "test-chicken-rice",
+      "title": "Тушкована курка з рисом і морквою",
+      "meals": ["lunch", "dinner"],
+      "style": ["pp"],
+      "gentle": true,
+      "time_min": 40,
+      "servings": 2,
+      "nutrition_per_serving": { "kcal": 510, "protein": 40, "fat": 10, "carbs": 63 },
+      "photo": null,
+      "ingredients": [
+        { "product": "chicken-fillet", "amount": 300, "unit": "г" },
+        { "product": "rice", "amount": 150, "unit": "г" },
+        { "product": "carrot", "amount": 1, "unit": "шт" },
+        { "product": "zucchini", "amount": 1, "unit": "шт", "optional": true },
+        { "product": "oil", "amount": 1, "unit": "ст. л." },
+        { "product": "water", "amount": 400, "unit": "мл" },
+        { "product": "salt", "amount": null, "unit": "за смаком" }
+      ],
+      "steps": [
+        "Наріжте філе невеликими шматочками, моркву — кружальцями.",
+        "Промийте рис кілька разів, доки вода не стане прозорою.",
+        "Викладіть у каструлю з товстим дном курку, моркву й рис, додайте олію та сіль.",
+        "Залийте гарячою водою так, щоб вона покривала рис на 1–2 см.",
+        "Тушкуйте під кришкою на слабкому вогні 25–30 хвилин, не обсмажуючи.",
+        "За бажанням за 10 хвилин до кінця додайте кабачок кубиками."
+      ],
+      "source": { "name": "Тестовий рецепт (приклад)", "url": "https://example.com/" },
+      "added_by": "base"
+    },
+    {
+      "id": "test-turkey-meatball-soup",
+      "title": "Суп з фрикадельками з індички",
+      "meals": ["lunch"],
+      "style": ["pp", "regular"],
+      "gentle": true,
+      "time_min": 45,
+      "servings": 3,
+      "nutrition_per_serving": { "kcal": 270, "protein": 22, "fat": 8, "carbs": 27 },
+      "photo": null,
+      "ingredients": [
+        { "product": "turkey-mince", "amount": 300, "unit": "г" },
+        { "product": "potato", "amount": 3, "unit": "шт" },
+        { "product": "carrot", "amount": 1, "unit": "шт" },
+        { "product": "rice", "amount": 2, "unit": "ст. л." },
+        { "product": "water", "amount": 1500, "unit": "мл" },
+        { "product": "salt", "amount": null, "unit": "за смаком" },
+        { "product": "bay-leaf", "amount": 1, "unit": "шт", "optional": true },
+        { "product": "dill", "amount": 10, "unit": "г", "optional": true }
+      ],
+      "steps": [
+        "Закип'ятіть воду в каструлі й посоліть.",
+        "Наріжте картоплю кубиками, натріть моркву, додайте у воду й варіть 10 хвилин.",
+        "Змішайте фарш з промитим рисом і дрібкою солі, скачайте маленькі фрикадельки.",
+        "Опустіть фрикадельки в суп і варіть ще 15 хвилин на слабкому вогні.",
+        "За бажанням додайте лавровий лист, а наприкінці — кріп."
+      ],
+      "source": { "name": "Тестовий рецепт (приклад)", "url": "https://example.com/" },
+      "added_by": "base"
+    },
+    {
+      "id": "test-baked-hake",
+      "title": "Хек, запечений з картоплею",
+      "meals": ["dinner"],
+      "style": ["pp"],
+      "gentle": true,
+      "time_min": 50,
+      "servings": 2,
+      "nutrition_per_serving": { "kcal": 440, "protein": 38, "fat": 11, "carbs": 47 },
+      "photo": null,
+      "ingredients": [
+        { "product": "hake", "amount": 400, "unit": "г" },
+        { "product": "potato", "amount": 4, "unit": "шт" },
+        { "product": "carrot", "amount": 1, "unit": "шт" },
+        { "product": "sour-cream", "amount": 2, "unit": "ст. л.", "optional": true, "note": "для соковитості" },
+        { "product": "dill", "amount": 10, "unit": "г", "optional": true },
+        { "product": "oil", "amount": 1, "unit": "ст. л." },
+        { "product": "salt", "amount": null, "unit": "за смаком" }
+      ],
+      "steps": [
+        "Увімкніть духовку на 180 °C.",
+        "Наріжте картоплю тонкими скибочками, моркву — кружальцями, викладіть у форму, змастіть олією й посоліть.",
+        "Зверху покладіть шматки хека й злегка посоліть; за бажанням змастіть сметаною.",
+        "Накрийте фольгою й запікайте 30 хвилин, потім зніміть фольгу ще на 10 хвилин.",
+        "За бажанням посипте кропом перед подачею."
+      ],
+      "source": { "name": "Тестовий рецепт (приклад)", "url": "https://example.com/" },
+      "added_by": "base"
+    },
+    {
+      "id": "test-fried-potato-mushrooms",
+      "title": "Смажена картопля з печерицями",
+      "meals": ["lunch", "dinner"],
+      "style": ["regular"],
+      "gentle": false,
+      "time_min": 30,
+      "servings": 2,
+      "nutrition_per_serving": { "kcal": 455, "protein": 10, "fat": 21, "carbs": 61 },
+      "photo": null,
+      "ingredients": [
+        { "product": "potato", "amount": 6, "unit": "шт" },
+        { "product": "mushrooms", "amount": 200, "unit": "г" },
+        { "product": "onion", "amount": 1, "unit": "шт" },
+        { "product": "oil", "amount": 3, "unit": "ст. л." },
+        { "product": "salt", "amount": null, "unit": "за смаком" },
+        { "product": "black-pepper", "amount": null, "unit": "дрібка", "optional": true },
+        { "product": "dill", "amount": 10, "unit": "г", "optional": true }
+      ],
+      "steps": [
+        "Наріжте картоплю брусочками, печериці — пластинками, цибулю — півкільцями.",
+        "Розігрійте олію на сковороді й смажте картоплю 10 хвилин, не накриваючи.",
+        "Додайте цибулю й печериці, смажте ще 10–12 хвилин, час від часу перевертаючи.",
+        "Посоліть наприкінці; за бажанням поперчіть і посипте кропом."
+      ],
+      "source": { "name": "Тестовий рецепт (приклад)", "url": "https://example.com/" },
+      "added_by": "base"
+    },
+    {
+      "id": "test-baked-apple",
+      "title": "Печені яблука з сиром",
+      "meals": ["snack"],
+      "style": ["pp"],
+      "gentle": true,
+      "time_min": 25,
+      "servings": 2,
+      "nutrition_per_serving": { "kcal": 185, "protein": 13, "fat": 4, "carbs": 27 },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1703876087705-818f2af21c65",
+        "author": "Terry Granger",
+        "page": "https://unsplash.com/photos/a-plate-of-food-with-apples-and-cinnamon-on-a-table-Shx9Cj122TA"
+      },
+      "ingredients": [
+        { "product": "apple", "amount": 2, "unit": "шт" },
+        { "product": "cottage-cheese", "amount": 150, "unit": "г" },
+        { "product": "honey", "amount": 2, "unit": "ч. л.", "optional": true },
+        { "product": "cinnamon", "amount": null, "unit": "дрібка", "optional": true },
+        { "product": "raisins", "amount": 20, "unit": "г", "optional": true }
+      ],
+      "steps": [
+        "Увімкніть духовку на 180 °C.",
+        "Виріжте серцевину яблук, залишивши дно, щоб вийшли «чашечки».",
+        "Змішайте сир з медом і корицею (за бажанням), додайте родзинки.",
+        "Наповніть яблука сирною масою й запікайте 20 хвилин до м'якості."
+      ],
+      "source": { "name": "Тестовий рецепт (приклад)", "url": "https://example.com/" },
+      "added_by": "base"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Не публікуємо: робочі нотатки, план (там особисте), налаштування Claude
+CLAUDE.md
+docs/
+.claude/
+generator/
+.DS_Store
+.env
+*.key

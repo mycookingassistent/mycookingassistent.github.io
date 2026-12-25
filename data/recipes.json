@@ -1,0 +1,3727 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "id": "oatmeal-banana-yogurt",
+      "title": "Вівсянка з бананом і йогуртом",
+      "meals": [
+        "breakfast"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 15,
+      "servings": 2,
+      "nutrition_per_serving": {
+        "kcal": 363,
+        "protein": 12,
+        "fat": 7,
+        "carbs": 67
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1715098841757-0e9690ec12d6?auto=format&fit=crop&w=900&q=75",
+        "author": "Dimitris Asproloupos",
+        "page": "https://unsplash.com/photos/a-bowl-of-oatmeal-with-banana-slices-on-top-qzRVPgqSWn4"
+      },
+      "ingredients": [
+        {
+          "product": "oat-flakes",
+          "amount": 100,
+          "unit": "г"
+        },
+        {
+          "product": "milk",
+          "amount": 250,
+          "unit": "мл",
+          "substitutes": [
+            "plant-milk",
+            "water"
+          ]
+        },
+        {
+          "product": "water",
+          "amount": 250,
+          "unit": "мл"
+        },
+        {
+          "product": "banana",
+          "amount": 2,
+          "unit": "шт"
+        },
+        {
+          "product": "greek-yogurt",
+          "amount": 4,
+          "unit": "ст. л.",
+          "optional": true,
+          "note": "для подачі"
+        },
+        {
+          "product": "honey",
+          "amount": 2,
+          "unit": "ч. л.",
+          "optional": true
+        },
+        {
+          "product": "walnuts",
+          "amount": 30,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "cinnamon",
+          "amount": null,
+          "unit": "дрібка",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "дрібка"
+        }
+      ],
+      "steps": [
+        "Налийте молоко з водою в каструлю, додайте дрібку солі й доведіть до кипіння.",
+        "Всипте пластівці, зменште вогонь і варіть 5–7 хвилин, часто помішуючи, поки каша не загусне.",
+        "Один банан розімніть виделкою й вмішайте в гарячу кашу — вона стане солодшою й кремовою.",
+        "Розкладіть кашу по мисках і викладіть зверху кружальця другого банана.",
+        "За бажанням додайте ложку йогурту, трохи меду, подрібнені горіхи й дрібку кориці."
+      ],
+      "source": {
+        "name": "NHS Healthier Families (адаптовано)",
+        "url": "https://www.nhs.uk/healthier-families/recipes/banana-and-raspberry-porridge/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "lazy-oatmeal",
+      "title": "Лінива вівсянка з бананом",
+      "meals": [
+        "breakfast",
+        "snack"
+      ],
+      "style": [
+        "pp"
+      ],
+      "gentle": true,
+      "time_min": 10,
+      "servings": 2,
+      "nutrition_per_serving": {
+        "kcal": 376,
+        "protein": 15,
+        "fat": 7,
+        "carbs": 67
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "oat-flakes",
+          "amount": 100,
+          "unit": "г"
+        },
+        {
+          "product": "milk",
+          "amount": 150,
+          "unit": "мл",
+          "substitutes": [
+            "plant-milk"
+          ]
+        },
+        {
+          "product": "greek-yogurt",
+          "amount": 100,
+          "unit": "г"
+        },
+        {
+          "product": "banana",
+          "amount": 2,
+          "unit": "шт"
+        },
+        {
+          "product": "honey",
+          "amount": 2,
+          "unit": "ч. л.",
+          "optional": true
+        },
+        {
+          "product": "blueberries",
+          "amount": 80,
+          "unit": "г",
+          "optional": true,
+          "note": "щоб прикрасити"
+        },
+        {
+          "product": "vanilla",
+          "amount": null,
+          "unit": "дрібка",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "дрібка"
+        }
+      ],
+      "steps": [
+        "У мисці змішайте молоко, йогурт, мед і дрібку солі.",
+        "Розкладіть по 50 г пластівців у дві банки чи склянки й залийте рідкою сумішшю; перемішайте.",
+        "Закрийте й поставте в холодильник на 4–6 годин (зручно ввечері, щоб вранці було готово).",
+        "Вранці перемішайте й викладіть зверху банан, нарізаний кружальцями (за бажанням — ще чорницю). Нічого гріти не треба."
+      ],
+      "source": {
+        "name": "Євген Клопотенко",
+        "url": "https://klopotenko.com/smachnyj-ta-korysnyj-snidanok-linyva-vivsyanka-za-reczeptom-yevgena-klopotenka/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "baked-syrnyky",
+      "title": "Сирники в духовці",
+      "meals": [
+        "breakfast",
+        "snack"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 40,
+      "servings": 2,
+      "nutrition_per_serving": {
+        "kcal": 556,
+        "protein": 42,
+        "fat": 13,
+        "carbs": 67
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "cottage-cheese",
+          "amount": 400,
+          "unit": "г"
+        },
+        {
+          "product": "egg",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "sugar",
+          "amount": 2,
+          "unit": "ст. л."
+        },
+        {
+          "product": "wheat-flour",
+          "amount": 4,
+          "unit": "ст. л.",
+          "note": "3 ст. л. в масу й 1 ст. л. для обкачування"
+        },
+        {
+          "product": "vanilla",
+          "amount": null,
+          "unit": "дрібка",
+          "optional": true
+        },
+        {
+          "product": "sour-cream",
+          "amount": 2,
+          "unit": "ст. л.",
+          "optional": true,
+          "note": "для подачі"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "дрібка"
+        }
+      ],
+      "steps": [
+        "Розімніть сир виделкою, залишаючи дрібні грудочки; додайте яйце, цукор, ваніль і дрібку солі.",
+        "Всипте 3 ст. л. борошна й перемішайте: маса має триматися на ложці. Якщо сир вологий — додайте ще трохи борошна.",
+        "Розігрійте духовку до 180 °C, деко застеліть пергаментом.",
+        "Змоченими руками формуйте кружальця діаметром 4–5 см і завтовшки 1,5–2 см, обваляйте в решті борошна й викладіть на пергамент.",
+        "Випікайте 20–25 хвилин до легкої золотистості — без темної скоринки.",
+        "Подавайте зі сметаною, медом чи варенням."
+      ],
+      "source": {
+        "name": "Євген Клопотенко (адаптовано)",
+        "url": "https://klopotenko.com/syrniki-prostyj-retsept/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "soft-scrambled-eggs",
+      "title": "М'який скрамбл із тостом",
+      "meals": [
+        "breakfast"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 10,
+      "servings": 2,
+      "nutrition_per_serving": {
+        "kcal": 252,
+        "protein": 16,
+        "fat": 14,
+        "carbs": 15
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1733105666420-729679827ba1?auto=format&fit=crop&w=900&q=75",
+        "author": "Tadahiro Higuchi",
+        "page": "https://unsplash.com/photos/a-piece-of-bread-topped-with-scrambled-eggs-on-a-white-plate-2PuGJE8n5Eo"
+      },
+      "ingredients": [
+        {
+          "product": "egg",
+          "amount": 4,
+          "unit": "шт",
+          "substitutes": []
+        },
+        {
+          "product": "milk",
+          "amount": 2,
+          "unit": "ст. л.",
+          "substitutes": [
+            "plant-milk",
+            "water"
+          ]
+        },
+        {
+          "product": "butter",
+          "amount": 1,
+          "unit": "ч. л."
+        },
+        {
+          "product": "bread",
+          "amount": 2,
+          "unit": "шт",
+          "note": "скибочки для тостів"
+        },
+        {
+          "product": "hard-cheese",
+          "amount": 30,
+          "unit": "г",
+          "optional": true,
+          "note": "потерти зверху"
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "dill",
+          "amount": 5,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Збийте яйця з молоком і дрібкою солі до однорідності.",
+        "Розтопіть масло в невеликій каструльці на найменшому вогні — воно не має шипіти. Ще щадніше — поставте миску з яйцями над каструлею з гарячою водою: на водяній бані скрамбл готується 8–10 хвилин.",
+        "Влийте яйця й повільно помішуйте лопаткою від країв до центру 3–4 хвилини.",
+        "Зніміть з вогню, поки скрамбл ще м'який і вологий — він дійде від залишкового тепла. Скоринки бути не повинно.",
+        "Підсушіть хліб у тостері чи духовці, викладіть на нього скрамбл, посипте кропом і подавайте зі свіжим огірком."
+      ],
+      "source": {
+        "name": "NHS Healthier Families (адаптовано)",
+        "url": "https://www.nhs.uk/healthier-families/recipes/super-scrambled-eggs/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "boiled-eggs-toast",
+      "title": "Яйця некруто з тостом і огірком",
+      "meals": [
+        "breakfast"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 15,
+      "servings": 2,
+      "nutrition_per_serving": {
+        "kcal": 218,
+        "protein": 16,
+        "fat": 10,
+        "carbs": 14
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "egg",
+          "amount": 4,
+          "unit": "шт",
+          "substitutes": []
+        },
+        {
+          "product": "bread",
+          "amount": 2,
+          "unit": "шт",
+          "note": "скибочки для тостів"
+        },
+        {
+          "product": "butter",
+          "amount": 1,
+          "unit": "ч. л.",
+          "optional": true,
+          "substitutes": [
+            "oil"
+          ],
+          "note": "змастити тост"
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "dill",
+          "amount": 5,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "У каструлі доведіть до кипіння стільки води, щоб вона повністю вкрила яйця.",
+        "Обережно опустіть холодні яйця в киплячу воду ложкою й увімкніть таймер: 6 хвилин — рідкий жовток, 8 хвилин — густіший, 10–12 хвилин — круто зварені.",
+        "Одразу дістаньте яйця шумівкою й перекладіть у миску з холодною водою на 3–4 хвилини, щоб вони не доварювалися.",
+        "Підсушіть хліб у тостері чи духовці й, за бажанням, змастіть тонким шаром масла.",
+        "Очистіть яйця, розріжте навпіл, злегка посоліть і подавайте на тості зі свіжим огірком і кропом. Порція — 2 яйця."
+      ],
+      "source": {
+        "name": "Skinnytaste (адаптовано)",
+        "url": "https://www.skinnytaste.com/how-to-make-soft-boiled-eggs/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "baked-omelette",
+      "title": "Омлет у духовці «як у садочку»",
+      "meals": [
+        "breakfast"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 40,
+      "servings": 2,
+      "nutrition_per_serving": {
+        "kcal": 271,
+        "protein": 20,
+        "fat": 18,
+        "carbs": 7
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1733713642547-43599b17c094?auto=format&fit=crop&w=900&q=75",
+        "author": "Gennady Zakharin",
+        "page": "https://unsplash.com/photos/a-white-plate-topped-with-a-piece-of-food-c9J8wrkA-RE"
+      },
+      "ingredients": [
+        {
+          "product": "egg",
+          "amount": 5,
+          "unit": "шт",
+          "substitutes": []
+        },
+        {
+          "product": "milk",
+          "amount": 250,
+          "unit": "мл",
+          "substitutes": [
+            "plant-milk"
+          ]
+        },
+        {
+          "product": "butter",
+          "amount": 1,
+          "unit": "ч. л.",
+          "note": "змастити форму"
+        },
+        {
+          "product": "bread",
+          "amount": 2,
+          "unit": "шт",
+          "optional": true,
+          "note": "до подачі"
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "dill",
+          "amount": 5,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 180 °C, форму змастіть вершковим маслом.",
+        "Розбийте яйця в миску, додайте молоко й сіль і обережно перемішайте виделкою — не збивайте до піни, інакше омлет осяде.",
+        "Вилийте суміш у форму.",
+        "Випікайте 30 хвилин; перші 20 хвилин не відчиняйте духовку, щоб омлет піднявся.",
+        "Залиште ще на 5 хвилин у вимкненій духовці, потім наріжте й подавайте з хлібом, кропом і свіжим огірком."
+      ],
+      "source": {
+        "name": "Cookpad Україна",
+        "url": "https://cookpad.com/ua/recipes/25779207"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "baked-oatmeal-blueberry",
+      "title": "Запечена вівсянка з бананом і чорницею",
+      "meals": [
+        "breakfast",
+        "snack"
+      ],
+      "style": [
+        "pp"
+      ],
+      "gentle": true,
+      "time_min": 50,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 287,
+        "protein": 7,
+        "fat": 5,
+        "carbs": 58
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "banana",
+          "amount": 2,
+          "unit": "шт"
+        },
+        {
+          "product": "blueberries",
+          "amount": 200,
+          "unit": "г",
+          "note": "свіжа або заморожена"
+        },
+        {
+          "product": "honey",
+          "amount": 3,
+          "unit": "ст. л."
+        },
+        {
+          "product": "oat-flakes",
+          "amount": 90,
+          "unit": "г"
+        },
+        {
+          "product": "milk",
+          "amount": 240,
+          "unit": "мл",
+          "substitutes": [
+            "plant-milk"
+          ]
+        },
+        {
+          "product": "egg",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "baking-powder",
+          "amount": 0.5,
+          "unit": "ч. л."
+        },
+        {
+          "product": "cinnamon",
+          "amount": 0.75,
+          "unit": "ч. л."
+        },
+        {
+          "product": "walnuts",
+          "amount": 30,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "vanilla",
+          "amount": null,
+          "unit": "дрібка",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "дрібка"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 190 °C й злегка змастіть форму приблизно 20×20 см.",
+        "Викладіть шарами нарізаний кружальцями банан і половину чорниці, посипте корицею й полийте третиною меду. Накрийте фольгою й запікайте 15 хвилин.",
+        "Змішайте пластівці, половину горіхів, розпушувач і дрібку солі; окремо збийте молоко, яйце, ваніль і решту меду.",
+        "Розсипте суху суміш по фруктах, залийте молочною сумішшю, зверху додайте решту чорниці й горіхів.",
+        "Випікайте ще 30 хвилин до легкої золотистості; дайте трохи охолонути й розріжте на 4 порції."
+      ],
+      "source": {
+        "name": "Skinnytaste (адаптовано)",
+        "url": "https://www.skinnytaste.com/baked-oatmeal-with-blueberries-and/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "cottage-cheese-casserole",
+      "title": "Сирна запіканка",
+      "meals": [
+        "breakfast",
+        "snack"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 50,
+      "servings": 3,
+      "nutrition_per_serving": {
+        "kcal": 361,
+        "protein": 34,
+        "fat": 13,
+        "carbs": 26
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "cottage-cheese",
+          "amount": 500,
+          "unit": "г"
+        },
+        {
+          "product": "egg",
+          "amount": 2,
+          "unit": "шт"
+        },
+        {
+          "product": "semolina",
+          "amount": 1,
+          "unit": "ст. л.",
+          "note": "ще трохи — присипати форму"
+        },
+        {
+          "product": "sugar",
+          "amount": 2,
+          "unit": "ст. л."
+        },
+        {
+          "product": "butter",
+          "amount": 1,
+          "unit": "ч. л.",
+          "note": "змастити форму"
+        },
+        {
+          "product": "raisins",
+          "amount": 30,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "baking-powder",
+          "amount": 0.5,
+          "unit": "ч. л.",
+          "optional": true
+        },
+        {
+          "product": "vanilla",
+          "amount": null,
+          "unit": "дрібка",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "дрібка"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 190 °C. Форму змастіть маслом і присипте манкою.",
+        "Збийте блендером (або розітріть виделкою) сир, яйця, манку, цукор, ваніль і дрібку солі до однорідної маси.",
+        "Залиште масу на 10 хвилин, щоб манка набухла; за бажанням додайте родзинки й розпушувач.",
+        "Викладіть у форму й випікайте 30–35 хвилин до світло-золотистого кольору, без темної скоринки.",
+        "Охолодіть у формі 10 хвилин, наріжте й подавайте зі сметаною чи шматочками банана."
+      ],
+      "source": {
+        "name": "Cookpad Україна",
+        "url": "https://cookpad.com/ua/recipes/25151949"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "potato-omelette-cups",
+      "title": "Омлетні мафіни з картоплею",
+      "meals": [
+        "breakfast",
+        "snack"
+      ],
+      "style": [
+        "pp"
+      ],
+      "gentle": true,
+      "time_min": 40,
+      "servings": 3,
+      "nutrition_per_serving": {
+        "kcal": 246,
+        "protein": 16,
+        "fat": 13,
+        "carbs": 16
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "potato",
+          "amount": 250,
+          "unit": "г"
+        },
+        {
+          "product": "egg",
+          "amount": 6,
+          "unit": "шт",
+          "substitutes": []
+        },
+        {
+          "product": "milk",
+          "amount": 3,
+          "unit": "ст. л.",
+          "optional": true,
+          "substitutes": [
+            "plant-milk",
+            "water"
+          ],
+          "note": "для ніжності"
+        },
+        {
+          "product": "hard-cheese",
+          "amount": 20,
+          "unit": "г"
+        },
+        {
+          "product": "dried-herbs",
+          "amount": 1,
+          "unit": "ч. л."
+        },
+        {
+          "product": "oil",
+          "amount": 1,
+          "unit": "ч. л.",
+          "note": "змастити форми"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 190 °C й змастіть олією форму для 6 мафінів.",
+        "Картоплю очистіть і натріть на дрібній тертці, віджміть зайву воду; змішайте із сушеними травами, сіллю й більшою частиною тертого сиру.",
+        "Вкладіть масу у форми, притискаючи до дна й стінок, щоб вийшли «кошики». Випікайте 12 хвилин.",
+        "Збийте яйця виделкою з сіллю (і з молоком, якщо кладете) та розлийте по кошиках.",
+        "Випікайте ще 12–15 хвилин, поки омлет не схопиться; темної скоринки не давайте.",
+        "Дайте постояти хвилину, посипте рештою сиру й виймайте з форм. Порція — 2 мафіни."
+      ],
+      "source": {
+        "name": "Skinnytaste (адаптовано)",
+        "url": "https://www.skinnytaste.com/baked-sweet-potato-egg-cups/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "lazy-vareniki",
+      "title": "Ліниві вареники",
+      "meals": [
+        "breakfast",
+        "dinner"
+      ],
+      "style": [
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 35,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 449,
+        "protein": 33,
+        "fat": 10,
+        "carbs": 55
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "cottage-cheese",
+          "amount": 600,
+          "unit": "г"
+        },
+        {
+          "product": "egg",
+          "amount": 2,
+          "unit": "шт"
+        },
+        {
+          "product": "sugar",
+          "amount": 3,
+          "unit": "ст. л."
+        },
+        {
+          "product": "wheat-flour",
+          "amount": 7,
+          "unit": "ст. л."
+        },
+        {
+          "product": "sour-cream",
+          "amount": 4,
+          "unit": "ст. л.",
+          "optional": true,
+          "note": "для подачі"
+        },
+        {
+          "product": "vanilla",
+          "amount": null,
+          "unit": "дрібка",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "дрібка"
+        }
+      ],
+      "steps": [
+        "Розітріть сир виделкою з яйцями, цукром, ваніллю й дрібкою солі.",
+        "Додайте борошно й замісіть м'яке тісто, яке не липне до рук (за потреби підсипте ще борошна).",
+        "Розкачайте тісто в джгути завтовшки 2 см і наріжте скісними шматочками по 2–3 см.",
+        "Закип'ятіть підсолену воду, опустіть вареники й варіть 3–4 хвилини після того, як вони сплили.",
+        "Дістаньте шумівкою; подавайте зі сметаною, медом чи варенням."
+      ],
+      "source": {
+        "name": "Cookpad Україна (адаптовано)",
+        "url": "https://cookpad.com/ua/recipes/24589107"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "italian-cheese-frittata",
+      "title": "Італійський омлет із сиром у духовці",
+      "meals": [
+        "breakfast",
+        "dinner"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 25,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 267,
+        "protein": 19,
+        "fat": 17,
+        "carbs": 9
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "egg",
+          "amount": 8,
+          "unit": "шт",
+          "substitutes": []
+        },
+        {
+          "product": "milk",
+          "amount": 185,
+          "unit": "мл",
+          "substitutes": [
+            "plant-milk"
+          ]
+        },
+        {
+          "product": "wheat-flour",
+          "amount": 30,
+          "unit": "г"
+        },
+        {
+          "product": "hard-cheese",
+          "amount": 70,
+          "unit": "г"
+        },
+        {
+          "product": "oil",
+          "amount": 1,
+          "unit": "ч. л.",
+          "note": "змастити форму"
+        },
+        {
+          "product": "parsley",
+          "amount": 10,
+          "unit": "г",
+          "optional": true,
+          "note": "або кріп"
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 180 °C й змастіть форму олією.",
+        "Збийте яйця з молоком і сіллю до однорідності.",
+        "Поступово додайте просіяне борошно й тертий на крупній тертці сир, постійно збиваючи, щоб не було грудочок.",
+        "Вилийте суміш у форму шаром 2–2,5 см і випікайте 15–20 хвилин, поки омлет не підніметься й не схопиться (темної скоринки не давайте).",
+        "Наріжте порціями, посипте дрібно нарізаною зеленню й подавайте зі свіжим огірком."
+      ],
+      "source": {
+        "name": "Євген Клопотенко",
+        "url": "https://klopotenko.com/omlet-po-italijsky-frytata-z-syrom-zi-zbirnyka-reczeptur-dlya-shkilnogo-harchuvannya/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "oat-apple-muffins",
+      "title": "Вівсяні мафіни з яблуком",
+      "meals": [
+        "breakfast",
+        "snack"
+      ],
+      "style": [
+        "pp"
+      ],
+      "gentle": true,
+      "time_min": 45,
+      "servings": 6,
+      "nutrition_per_serving": {
+        "kcal": 340,
+        "protein": 10,
+        "fat": 15,
+        "carbs": 42
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1770110757082-7b5488a8732f?auto=format&fit=crop&w=900&q=75",
+        "author": "Linda Roisum",
+        "page": "https://unsplash.com/photos/oatmeal-muffins-with-walnuts-and-fruit-J6IXJqNdwwI"
+      },
+      "ingredients": [
+        {
+          "product": "oat-flakes",
+          "amount": 270,
+          "unit": "г"
+        },
+        {
+          "product": "milk",
+          "amount": 375,
+          "unit": "мл",
+          "substitutes": [
+            "plant-milk"
+          ]
+        },
+        {
+          "product": "egg",
+          "amount": 2,
+          "unit": "шт"
+        },
+        {
+          "product": "apple",
+          "amount": 2,
+          "unit": "шт",
+          "note": "одне натерти, друге нарізати кубиками"
+        },
+        {
+          "product": "oil",
+          "amount": 60,
+          "unit": "мл"
+        },
+        {
+          "product": "baking-powder",
+          "amount": 2,
+          "unit": "ч. л."
+        },
+        {
+          "product": "cinnamon",
+          "amount": 2,
+          "unit": "ч. л."
+        },
+        {
+          "product": "raisins",
+          "amount": 40,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "дрібка"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 180 °C; 12 форм для мафінів змастіть олією або застеліть паперовими капсулами.",
+        "В одній мисці змішайте пластівці, розпушувач, корицю й сіль.",
+        "В іншій збийте молоко, яйця й олію та додайте одне яблуко, натерте на тертці.",
+        "З'єднайте обидві суміші, додайте друге яблуко дрібними кубиками й родзинки.",
+        "Розкладіть тісто по формах і випікайте близько 30 хвилин, поки дерев'яна шпажка не вийде сухою.",
+        "Порція — 2 мафіни; решту можна заморозити."
+      ],
+      "source": {
+        "name": "Unlock Food (Dietitians of Canada) (адаптовано)",
+        "url": "https://www.unlockfood.ca/en/Recipes/Breakfast/Apple-Cinnamon-Baked-Oatmeal.aspx"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "homemade-granola",
+      "title": "Домашня гранола",
+      "meals": [
+        "breakfast",
+        "snack"
+      ],
+      "style": [
+        "pp"
+      ],
+      "gentle": true,
+      "time_min": 75,
+      "servings": 8,
+      "nutrition_per_serving": {
+        "kcal": 288,
+        "protein": 7,
+        "fat": 12,
+        "carbs": 40
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1641536885341-301aeb52f1c0?auto=format&fit=crop&w=900&q=75",
+        "author": "Welcome",
+        "page": "https://unsplash.com/photos/a-bowl-of-granola-with-a-spoon-in-it-FCR4UVfKGgw"
+      },
+      "ingredients": [
+        {
+          "product": "oat-flakes",
+          "amount": 270,
+          "unit": "г"
+        },
+        {
+          "product": "almonds",
+          "amount": 60,
+          "unit": "г"
+        },
+        {
+          "product": "flax-seeds",
+          "amount": 30,
+          "unit": "г"
+        },
+        {
+          "product": "honey",
+          "amount": 60,
+          "unit": "г"
+        },
+        {
+          "product": "oil",
+          "amount": 40,
+          "unit": "мл"
+        },
+        {
+          "product": "dried-apricots",
+          "amount": 60,
+          "unit": "г"
+        },
+        {
+          "product": "raisins",
+          "amount": 40,
+          "unit": "г"
+        },
+        {
+          "product": "cinnamon",
+          "amount": 1,
+          "unit": "ч. л.",
+          "optional": true
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 120 °C.",
+        "У великій мисці змішайте пластівці, подрібнений мигдаль, льон, мед і олію; залиште на 15 хвилин.",
+        "Розподіліть суміш тонким шаром на деці, застеленому пергаментом.",
+        "Випікайте близько години, перемішуючи кожні 15 хвилин, до ніжно-золотистого кольору.",
+        "Охолодіть, додайте нарізану курагу й родзинки. Зберігайте в закритій банці; порція — приблизно 55 г із йогуртом чи молоком."
+      ],
+      "source": {
+        "name": "Unlock Food (Dietitians of Canada) (адаптовано)",
+        "url": "https://www.unlockfood.ca/en/Recipes/Breakfast/Almond-Coconut-Granola.aspx"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "baked-apple-pancake",
+      "title": "Запечений яблучний млинець",
+      "meals": [
+        "breakfast",
+        "snack"
+      ],
+      "style": [
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 60,
+      "servings": 6,
+      "nutrition_per_serving": {
+        "kcal": 279,
+        "protein": 7,
+        "fat": 10,
+        "carbs": 42
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1757450395707-fa831be8f86a?auto=format&fit=crop&w=900&q=75",
+        "author": "sheri silver",
+        "page": "https://unsplash.com/photos/dutch-baby-pancake-with-sliced-apples-in-a-bowl-kLnpyUcXdvk"
+      },
+      "ingredients": [
+        {
+          "product": "egg",
+          "amount": 2,
+          "unit": "шт"
+        },
+        {
+          "product": "sugar",
+          "amount": 2,
+          "unit": "ст. л."
+        },
+        {
+          "product": "milk",
+          "amount": 400,
+          "unit": "мл",
+          "substitutes": [
+            "plant-milk"
+          ]
+        },
+        {
+          "product": "wheat-flour",
+          "amount": 150,
+          "unit": "г"
+        },
+        {
+          "product": "oil",
+          "amount": 40,
+          "unit": "мл"
+        },
+        {
+          "product": "apple",
+          "amount": 3,
+          "unit": "шт"
+        },
+        {
+          "product": "cinnamon",
+          "amount": 0.5,
+          "unit": "ч. л."
+        },
+        {
+          "product": "vanilla",
+          "amount": null,
+          "unit": "дрібка",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "дрібка"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 180 °C, деко приблизно 20×30 см застеліть пергаментом.",
+        "Збийте яйця з цукром, ваніллю й дрібкою солі, влийте половину молока, всипте борошно й вимішайте без грудочок.",
+        "Додайте решту молока й олію — тісто має бути рідким, як для млинців.",
+        "Яблука очистіть, видаліть серцевину й наріжте кубиками.",
+        "Вилийте тісто на деко, розкладіть зверху яблука й випікайте 30 хвилин.",
+        "Посипте корицею й подавайте теплим."
+      ],
+      "source": {
+        "name": "Євген Клопотенко (адаптовано)",
+        "url": "https://klopotenko.com/finskyj-mlynecz-pannukakku-z-yablukamy-reczept-linyvogo-snidanku/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "milk-crepes",
+      "title": "Млинці на молоці",
+      "meals": [
+        "breakfast",
+        "snack"
+      ],
+      "style": [
+        "regular"
+      ],
+      "gentle": false,
+      "time_min": 60,
+      "servings": 5,
+      "nutrition_per_serving": {
+        "kcal": 311,
+        "protein": 10,
+        "fat": 12,
+        "carbs": 41
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1777891258086-52a41e4477f6?auto=format&fit=crop&w=900&q=75",
+        "author": "Husien Bisky",
+        "page": "https://unsplash.com/photos/crepes-with-three-dipping-sauces-and-mint-on-plate-emeBtLURIjI"
+      },
+      "ingredients": [
+        {
+          "product": "egg",
+          "amount": 2,
+          "unit": "шт"
+        },
+        {
+          "product": "milk",
+          "amount": 500,
+          "unit": "мл",
+          "substitutes": [
+            "plant-milk"
+          ]
+        },
+        {
+          "product": "wheat-flour",
+          "amount": 200,
+          "unit": "г"
+        },
+        {
+          "product": "sugar",
+          "amount": 1,
+          "unit": "ст. л."
+        },
+        {
+          "product": "oil",
+          "amount": 3,
+          "unit": "ст. л.",
+          "note": "2 ст. л. в тісто й трохи для сковороди"
+        },
+        {
+          "product": "butter",
+          "amount": 1,
+          "unit": "ст. л.",
+          "optional": true,
+          "note": "змастити готові млинці"
+        },
+        {
+          "product": "sour-cream",
+          "amount": 4,
+          "unit": "ст. л.",
+          "optional": true,
+          "note": "для подачі"
+        },
+        {
+          "product": "honey",
+          "amount": 2,
+          "unit": "ст. л.",
+          "optional": true,
+          "note": "для подачі"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Збийте яйця з цукром і сіллю, влийте половину молока й додайте просіяне борошно; розмішайте без грудочок.",
+        "Влийте решту молока й 2 ст. л. олії — тісто має бути рідким. Залиште на 10–15 хвилин.",
+        "Розігрійте сковороду, злегка змастіть олією й випікайте тонкі млинці по 1–2 хвилини з одного боку й ще пів хвилини з другого.",
+        "Готові млинці змастіть маслом і складайте стосом.",
+        "Подавайте зі сметаною, медом, варенням або сиром. Порція — приблизно 4 млинці."
+      ],
+      "source": {
+        "name": "Cookpad Україна",
+        "url": "https://cookpad.com/ua/recipes/26219473"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "chicken-meatball-soup",
+      "title": "Суп з курячими фрикадельками",
+      "meals": [
+        "lunch"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 50,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 236,
+        "protein": 19,
+        "fat": 10,
+        "carbs": 19
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1706740006781-3ca0149307e5?auto=format&fit=crop&w=900&q=75",
+        "author": "Uehara Photography",
+        "page": "https://unsplash.com/photos/a-bowl-of-soup-with-meatballs-and-vegetables-gHgwI8X_fl8"
+      },
+      "ingredients": [
+        {
+          "product": "chicken-mince",
+          "amount": 350,
+          "unit": "г",
+          "note": "краще самому прокрутити філе"
+        },
+        {
+          "product": "potato",
+          "amount": 400,
+          "unit": "г"
+        },
+        {
+          "product": "carrot",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "water",
+          "amount": 1500,
+          "unit": "мл"
+        },
+        {
+          "product": "oil",
+          "amount": 1,
+          "unit": "ст. л."
+        },
+        {
+          "product": "bay-leaf",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "dill",
+          "amount": 10,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Половину цибулі (якщо кладете) подрібніть і змішайте з фаршем та сіллю; змоченими руками скачайте дрібні фрикадельки розміром з волоський горіх.",
+        "Закип'ятіть підсолену воду, закладіть нарізані кубиками картоплю, моркву й решту цибулі та варіть 10 хвилин.",
+        "Опустіть фрикадельки, додайте лавровий лист і варіть на слабкому вогні 12–15 хвилин, знімаючи піну.",
+        "Влийте олію, посипте кропом і дайте супу настоятися 10 хвилин. Овочі не смажимо — так суп легший."
+      ],
+      "source": {
+        "name": "Євген Клопотенко (адаптовано)",
+        "url": "https://klopotenko.com/sup-z-frykadelkamy-z-kuryachogo-file-vid-yevgena-klopotenka/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "vegetable-potato-soup",
+      "title": "Овочевий суп з картоплею",
+      "meals": [
+        "lunch"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 45,
+      "servings": 3,
+      "nutrition_per_serving": {
+        "kcal": 171,
+        "protein": 3,
+        "fat": 5,
+        "carbs": 29
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1741796105489-33ea406ac1b7?auto=format&fit=crop&w=900&q=75",
+        "author": "Elena Leya",
+        "page": "https://unsplash.com/photos/delicious-hearty-vegetable-soup-with-carrots-and-herbs-sIKxa702NbA"
+      },
+      "ingredients": [
+        {
+          "product": "potato",
+          "amount": 450,
+          "unit": "г"
+        },
+        {
+          "product": "carrot",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "water",
+          "amount": 1000,
+          "unit": "мл"
+        },
+        {
+          "product": "oil",
+          "amount": 1,
+          "unit": "ст. л."
+        },
+        {
+          "product": "dill",
+          "amount": 10,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "bread",
+          "amount": 3,
+          "unit": "шт",
+          "optional": true,
+          "note": "до супу"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Картоплю й моркву наріжте кубиками, цибулю — дрібно.",
+        "Закип'ятіть підсолену воду, закладіть овочі й варіть на слабкому вогні 20–25 хвилин, поки не стануть м'якими. Овочі не обсмажуємо — суп виходить легшим.",
+        "Кілька шматочків картоплі розімніть прямо в каструлі, щоб суп трохи загусав.",
+        "Влийте олію, посипте кропом і подавайте з хлібом."
+      ],
+      "source": {
+        "name": "Євген Клопотенко (адаптовано)",
+        "url": "https://klopotenko.com/prostyj-ovochevyj-sup-vid-yevgena-klopotenka/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "zucchini-cream-soup",
+      "title": "Крем-суп із кабачка",
+      "meals": [
+        "lunch"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 40,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 156,
+        "protein": 5,
+        "fat": 8,
+        "carbs": 18
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "zucchini",
+          "amount": 2,
+          "unit": "шт"
+        },
+        {
+          "product": "potato",
+          "amount": 200,
+          "unit": "г"
+        },
+        {
+          "product": "carrot",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "water",
+          "amount": 1000,
+          "unit": "мл"
+        },
+        {
+          "product": "sour-cream",
+          "amount": 3,
+          "unit": "ст. л."
+        },
+        {
+          "product": "milk",
+          "amount": 150,
+          "unit": "мл",
+          "substitutes": [
+            "plant-milk"
+          ]
+        },
+        {
+          "product": "oil",
+          "amount": 1,
+          "unit": "ст. л."
+        },
+        {
+          "product": "dill",
+          "amount": 10,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "bread",
+          "amount": 4,
+          "unit": "шт",
+          "optional": true,
+          "note": "підсушити на сухарики"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Кабачки (якщо шкірка груба — очистіть), картоплю, моркву й цибулю наріжте кубиками.",
+        "Закип'ятіть підсолену воду, закладіть овочі й варіть приблизно 20 хвилин до м'якості.",
+        "Збийте суп занурювальним блендером до кремової текстури.",
+        "Влийте молоко, додайте сметану й олію та прогрійте, не доводячи до кипіння.",
+        "Подавайте з кропом і підсушеним хлібом."
+      ],
+      "source": {
+        "name": "Євген Клопотенко (адаптовано)",
+        "url": "https://klopotenko.com/vershkovyj-sup-z-kabachkamy-reczept-na-shhoden-vid-yevgena-klopotenka/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "chicken-noodle-soup",
+      "title": "Курячий суп з вермішеллю",
+      "meals": [
+        "lunch"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 50,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 184,
+        "protein": 25,
+        "fat": 3,
+        "carbs": 13
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "chicken-fillet",
+          "amount": 400,
+          "unit": "г"
+        },
+        {
+          "product": "carrot",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "pasta",
+          "amount": 60,
+          "unit": "г",
+          "note": "тонка вермішель"
+        },
+        {
+          "product": "water",
+          "amount": 1500,
+          "unit": "мл"
+        },
+        {
+          "product": "bay-leaf",
+          "amount": 2,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "parsley",
+          "amount": 10,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Покладіть філе в холодну воду з сіллю, додайте цілу цибулину, моркву й лавровий лист.",
+        "Доведіть до кипіння, зніміть піну й варіть на слабкому вогні 25–30 хвилин, поки курка не стане м'якою.",
+        "Дістаньте курку й розберіть на волокна; цибулю з лавровим листом викиньте, моркву наріжте й поверніть у суп.",
+        "Всипте вермішель і варіть 5–7 хвилин.",
+        "Поверніть курку в каструлю, посипте зеленню й подавайте."
+      ],
+      "source": {
+        "name": "Skinnytaste (адаптовано)",
+        "url": "https://www.skinnytaste.com/chicken-noodle-soup/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "buckwheat-stewed-chicken",
+      "title": "Гречка з тушкованою куркою",
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 50,
+      "servings": 2,
+      "nutrition_per_serving": {
+        "kcal": 589,
+        "protein": 47,
+        "fat": 15,
+        "carbs": 72
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "buckwheat",
+          "amount": 200,
+          "unit": "г"
+        },
+        {
+          "product": "chicken-fillet",
+          "amount": 300,
+          "unit": "г"
+        },
+        {
+          "product": "carrot",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "water",
+          "amount": 500,
+          "unit": "мл",
+          "note": "400 мл для гречки й 100 мл для курки"
+        },
+        {
+          "product": "oil",
+          "amount": 1,
+          "unit": "ст. л."
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "dill",
+          "amount": 10,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Гречку промийте, залийте 400 мл холодної підсоленої води, доведіть до кипіння й варіть 10 хвилин на середньому вогні.",
+        "Зніміть з вогню, накрийте кришкою й залиште на 15–20 хвилин, щоб крупа «дійшла».",
+        "Куряче філе очистіть від плівок і наріжте невеликими шматочками; моркву (якщо кладете) натріть на крупній тертці, цибулю наріжте дрібно.",
+        "Складіть курку (і моркву з цибулею) в сотейник, влийте 100 мл води, посоліть, накрийте й тушкуйте 15–20 хвилин на слабкому вогні — без смаження.",
+        "З'єднайте м'ясо з гречкою, додайте олію, посипте кропом і подавайте зі свіжим огірком."
+      ],
+      "source": {
+        "name": "Євген Клопотенко (адаптовано)",
+        "url": "https://klopotenko.com/grechana-kasha-z-kurkoyu-za-reczeptom-yevgena-klopotenka/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "steamed-chicken-cutlets-mash",
+      "title": "Парові курячі котлети з картопляним пюре",
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 60,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 445,
+        "protein": 42,
+        "fat": 11,
+        "carbs": 44
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "chicken-fillet",
+          "amount": 600,
+          "unit": "г"
+        },
+        {
+          "product": "bread",
+          "amount": 60,
+          "unit": "г",
+          "note": "черствий"
+        },
+        {
+          "product": "egg",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "potato",
+          "amount": 800,
+          "unit": "г"
+        },
+        {
+          "product": "milk",
+          "amount": 150,
+          "unit": "мл",
+          "substitutes": [
+            "plant-milk",
+            "water"
+          ],
+          "note": "50 мл для хліба, 100 мл для пюре"
+        },
+        {
+          "product": "butter",
+          "amount": 1,
+          "unit": "ст. л.",
+          "note": "у пюре"
+        },
+        {
+          "product": "carrot",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "parsley",
+          "amount": 10,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Хліб замочіть у 50 мл молока на 5 хвилин і віджміть.",
+        "Філе, хліб (а також моркву й цибулю, якщо кладете) пропустіть через м'ясорубку або подрібніть блендером; додайте яйце, сіль, зелень і добре вимішайте.",
+        "Змоченими холодною водою руками сформуйте 8 котлет.",
+        "Готуйте на пару 25–30 хвилин: у пароварці, мультиварці або в друшляку над каструлею з окропом під кришкою.",
+        "Тим часом відваріть очищену картоплю до м'якості (близько 20 хвилин), злийте воду й розімніть з гарячим молоком (100 мл) і маслом.",
+        "Подавайте котлети з пюре та свіжим огірком чи листям салату."
+      ],
+      "source": {
+        "name": "Cookpad Україна (адаптовано)",
+        "url": "https://cookpad.com/ua/recipes/17221818"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "steamed-turkey-cutlets-buckwheat",
+      "title": "Парові котлети з індички з гречкою",
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 60,
+      "servings": 3,
+      "nutrition_per_serving": {
+        "kcal": 486,
+        "protein": 50,
+        "fat": 10,
+        "carbs": 52
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "turkey-fillet",
+          "amount": 500,
+          "unit": "г"
+        },
+        {
+          "product": "buckwheat",
+          "amount": 220,
+          "unit": "г"
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "bay-leaf",
+          "amount": 2,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "water",
+          "amount": 440,
+          "unit": "мл",
+          "note": "для гречки"
+        },
+        {
+          "product": "oil",
+          "amount": 1,
+          "unit": "ст. л.",
+          "note": "у гречку"
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "dill",
+          "amount": 10,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Філе індички (і цибулину, якщо кладете) подрібніть на м'ясорубці чи блендером, посоліть і добре вимішайте, трохи відбиваючи фарш об миску.",
+        "Змоченими руками сформуйте 9 однакових круглих котлет.",
+        "Налийте воду в пароварку чи мультиварку, викладіть котлети на решітку, між ними покладіть лаврові листки й готуйте на пару 30–35 хвилин. Без пароварки підійде друшляк над каструлею з окропом під кришкою.",
+        "Тим часом гречку промийте, залийте 440 мл холодної підсоленої води, доведіть до кипіння й варіть 10 хвилин; накрийте й залиште на 15 хвилин.",
+        "У гарячу гречку додайте олію й подавайте з котлетами, кропом і свіжим огірком. Порція — 3 котлети."
+      ],
+      "source": {
+        "name": "Євген Клопотенко (адаптовано)",
+        "url": "https://klopotenko.com/diyetychni-parovi-kotlety-z-indychky-v-multyvarczi/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "oven-chicken-rice",
+      "title": "Курка з рисом у духовці",
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 80,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 436,
+        "protein": 38,
+        "fat": 8,
+        "carbs": 48
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1710256198508-41630f431e35?auto=format&fit=crop&w=900&q=75",
+        "author": "Uncle Lim",
+        "page": "https://unsplash.com/photos/a-plate-of-rice-and-cucumbers-on-a-table--LEVuJnp_NE"
+      },
+      "ingredients": [
+        {
+          "product": "chicken-fillet",
+          "amount": 600,
+          "unit": "г",
+          "note": "або стегенця без шкіри"
+        },
+        {
+          "product": "rice",
+          "amount": 240,
+          "unit": "г",
+          "substitutes": []
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "butter",
+          "amount": 1,
+          "unit": "ст. л.",
+          "substitutes": [
+            "oil"
+          ]
+        },
+        {
+          "product": "water",
+          "amount": 600,
+          "unit": "мл",
+          "note": "гаряча"
+        },
+        {
+          "product": "dried-herbs",
+          "amount": 1,
+          "unit": "ч. л."
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "dill",
+          "amount": 10,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 180 °C. Цибулю (якщо кладете) наріжте кубиками, викладіть у форму (приблизно 25×35 см), додайте шматочки масла й запікайте 10–15 хвилин до м'якості.",
+        "Курячу грудку наріжте великими шматками, посоліть і потріть сушеними травами.",
+        "Висипте у форму промитий рис, перемішайте, зверху покладіть курку.",
+        "Залийте гарячою водою, щільно накрийте фольгою й запікайте 30 хвилин.",
+        "Зніміть фольгу й запікайте ще 10–15 хвилин, поки вода не вбереться, а курка не стане м'якою; темної скоринки не давайте.",
+        "Дайте постояти 5 хвилин, розпушіть рис виделкою й подавайте зі свіжим огірком чи листям салату."
+      ],
+      "source": {
+        "name": "RecipeTin Eats (адаптовано)",
+        "url": "https://www.recipetineats.com/oven-baked-chicken-and-rice/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "fish-casserole-mash",
+      "title": "Рибна запіканка з картопляним пюре",
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 80,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 301,
+        "protein": 24,
+        "fat": 10,
+        "carbs": 29
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "hake",
+          "amount": 450,
+          "unit": "г"
+        },
+        {
+          "product": "potato",
+          "amount": 670,
+          "unit": "г"
+        },
+        {
+          "product": "egg",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "butter",
+          "amount": 2,
+          "unit": "ч. л."
+        },
+        {
+          "product": "oil",
+          "amount": 1,
+          "unit": "ст. л."
+        },
+        {
+          "product": "carrot",
+          "amount": 190,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "onion",
+          "amount": 180,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "water",
+          "amount": 100,
+          "unit": "мл"
+        },
+        {
+          "product": "dried-herbs",
+          "amount": 0.5,
+          "unit": "ч. л."
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Очищену картоплю відваріть у підсоленій воді до м'якості (25 хвилин), розімніть з маслом і збитим яйцем.",
+        "Розморожену й обсушену рибу пропустіть через м'ясорубку або подрібніть блендером.",
+        "Моркву (натерту) й цибулю (нарізану), якщо кладете, тушкуйте в сотейнику зі 100 мл води та олією під кришкою 8–10 хвилин — без смаження.",
+        "Додайте рибний фарш, сіль і сушені трави, перемішайте й тушкуйте ще 10 хвилин.",
+        "Змастіть форму олією, викладіть рибну начинку, зверху рівномірно розподіліть пюре.",
+        "Запікайте при 180 °C 20–25 хвилин до ніжної золотистості; подавайте зі свіжим огірком."
+      ],
+      "source": {
+        "name": "Євген Клопотенко (адаптовано)",
+        "url": "https://klopotenko.com/rybna-zapikanka-za-reczeptom-yevgena-klopotenka/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "baked-fish-mash",
+      "title": "Запечена риба з картопляним пюре",
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 50,
+      "servings": 2,
+      "nutrition_per_serving": {
+        "kcal": 528,
+        "protein": 41,
+        "fat": 21,
+        "carbs": 46
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "hake",
+          "amount": 400,
+          "unit": "г",
+          "note": "2 філе"
+        },
+        {
+          "product": "potato",
+          "amount": 500,
+          "unit": "г"
+        },
+        {
+          "product": "milk",
+          "amount": 100,
+          "unit": "мл",
+          "substitutes": [
+            "plant-milk",
+            "water"
+          ]
+        },
+        {
+          "product": "butter",
+          "amount": 1,
+          "unit": "ст. л.",
+          "substitutes": [
+            "oil"
+          ]
+        },
+        {
+          "product": "oil",
+          "amount": 1,
+          "unit": "ст. л."
+        },
+        {
+          "product": "dried-herbs",
+          "amount": 0.5,
+          "unit": "ч. л.",
+          "note": "чебрець"
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "note": "кільцями під рибу"
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Картоплю очистіть, наріжте й відваріть у підсоленій воді до м'якості (близько 20 хвилин).",
+        "Розігрійте духовку до 190 °C. Деко застеліть пергаментом; якщо кладете цибулю, розкладіть на ньому кільця.",
+        "Філе обсушіть, посоліть, змастіть олією, посипте сушеним чебрецем і покладіть на пергамент.",
+        "Запікайте 15–20 хвилин, поки риба не стане білою й легко розділятиметься на волокна.",
+        "Злийте воду з картоплі й розімніть її з гарячим молоком і маслом.",
+        "Подавайте рибу з пюре та свіжим огірком чи листям салату."
+      ],
+      "source": {
+        "name": "Євген Клопотенко (адаптовано)",
+        "url": "https://klopotenko.com/dorado-zapechenyj-v-duhovczi-za-reczeptom-yevgena-klopotenka/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "rice-meatballs-sour-cream",
+      "title": "Тефтелі з рисом у сметанному соусі",
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "style": [
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 75,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 403,
+        "protein": 30,
+        "fat": 16,
+        "carbs": 33
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1779134380239-767048f5ccf5?auto=format&fit=crop&w=900&q=75",
+        "author": "Dennis Birkebøg",
+        "page": "https://unsplash.com/photos/meatballs-with-rice-and-broccoli-on-a-white-plate-k3LgVwM4Y8s"
+      },
+      "ingredients": [
+        {
+          "product": "turkey-mince",
+          "amount": 500,
+          "unit": "г"
+        },
+        {
+          "product": "rice",
+          "amount": 150,
+          "unit": "г",
+          "substitutes": []
+        },
+        {
+          "product": "egg",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "sour-cream",
+          "amount": 4,
+          "unit": "ст. л."
+        },
+        {
+          "product": "milk",
+          "amount": 200,
+          "unit": "мл",
+          "substitutes": [
+            "plant-milk"
+          ]
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "dill",
+          "amount": 10,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Відваріть рис до м'якості (близько 15 хвилин) і охолодіть.",
+        "Змішайте фарш, охолоджений рис, яйце, натерту цибулю (якщо кладете) й сіль; змоченими руками скачайте 12 тефтельок.",
+        "Розігрійте духовку до 180 °C, викладіть тефтелі у форму й запікайте 25 хвилин.",
+        "Змішайте сметану з молоком і сіллю та залийте тефтелі.",
+        "Запікайте ще 10–15 хвилин; посипте кропом і подавайте зі свіжим огірком."
+      ],
+      "source": {
+        "name": "Cookpad Україна (адаптовано)",
+        "url": "https://cookpad.com/ua/recipes/15961972"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "zucchini-potato-stew",
+      "title": "Овочеве рагу з кабачками й картоплею",
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 60,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 211,
+        "protein": 4,
+        "fat": 8,
+        "carbs": 32
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "potato",
+          "amount": 600,
+          "unit": "г"
+        },
+        {
+          "product": "zucchini",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "carrot",
+          "amount": 2,
+          "unit": "шт"
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "water",
+          "amount": 500,
+          "unit": "мл"
+        },
+        {
+          "product": "oil",
+          "amount": 2,
+          "unit": "ст. л."
+        },
+        {
+          "product": "dried-herbs",
+          "amount": 0.5,
+          "unit": "ч. л."
+        },
+        {
+          "product": "dill",
+          "amount": 10,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "sour-cream",
+          "amount": 4,
+          "unit": "ст. л.",
+          "optional": true,
+          "note": "до подачі"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Картоплю, моркву й цибулю наріжте кубиками, кабачок — трохи більшими шматками.",
+        "Покладіть у каструлю картоплю, моркву й цибулю, влийте воду (вона має ледь прикривати овочі), посоліть і варіть 10 хвилин після закипання.",
+        "Додайте кабачок і сушені трави й тушкуйте під кришкою на слабкому вогні 25–30 хвилин до м'якості.",
+        "Влийте олію, посипте кропом; подавайте окремо або зі сметаною."
+      ],
+      "source": {
+        "name": "Євген Клопотенко (адаптовано)",
+        "url": "https://klopotenko.com/ovocheve-ragu-z-kabachkamy-ta-molodoyu-kartopleyu-vid-yevgena-klopotenka/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "lean-bean-soup",
+      "title": "Пісний суп з квасолею",
+      "meals": [
+        "lunch"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": false,
+      "time_min": 120,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 177,
+        "protein": 7,
+        "fat": 4,
+        "carbs": 29
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "white-beans",
+          "amount": 100,
+          "unit": "г",
+          "note": "суха; замочити на 5–8 годин"
+        },
+        {
+          "product": "potato",
+          "amount": 270,
+          "unit": "г"
+        },
+        {
+          "product": "carrot",
+          "amount": 50,
+          "unit": "г"
+        },
+        {
+          "product": "onion",
+          "amount": 30,
+          "unit": "г"
+        },
+        {
+          "product": "oil",
+          "amount": 1,
+          "unit": "ст. л."
+        },
+        {
+          "product": "water",
+          "amount": 800,
+          "unit": "мл"
+        },
+        {
+          "product": "dried-herbs",
+          "amount": 0.5,
+          "unit": "ч. л.",
+          "note": "розмарин і кріп"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Квасолю переберіть, залийте водою й залиште на 5–8 годин; воду злийте.",
+        "Залийте квасолю свіжою водою (250–300 мл) і варіть під кришкою на слабкому вогні 1–2 години до м'якості, потім злийте залишок рідини.",
+        "Картоплю й моркву наріжте кубиками, цибулю — дрібно; цибулю підсмажте на олії до золотистого кольору (7–10 хвилин).",
+        "Закип'ятіть 800 мл води, додайте картоплю й моркву й варіть 15–20 хвилин.",
+        "Додайте цибулю й квасолю та варіть ще 10–15 хвилин; за 5 хвилин до кінця всипте сіль і сушені трави."
+      ],
+      "source": {
+        "name": "Євген Клопотенко",
+        "url": "https://klopotenko.com/pisnyj-sup-z-kvasoleyu-za-reczeptom-yevgena-klopotenka/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "baked-potato-mince",
+      "title": "Запечена картопля з м'ясним фаршем",
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "style": [
+        "regular"
+      ],
+      "gentle": false,
+      "time_min": 80,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 302,
+        "protein": 18,
+        "fat": 6,
+        "carbs": 44
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "potato",
+          "amount": 1000,
+          "unit": "г",
+          "note": "4 великі картоплини"
+        },
+        {
+          "product": "beef-mince",
+          "amount": 250,
+          "unit": "г",
+          "note": "пісний"
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "garlic",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "mushrooms",
+          "amount": 80,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "tomato-paste",
+          "amount": 1,
+          "unit": "ч. л.",
+          "optional": true
+        },
+        {
+          "product": "water",
+          "amount": 100,
+          "unit": "мл",
+          "note": "або овочевий бульйон"
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Картоплю ретельно вимийте, проколіть виделкою й запікайте при 200 °C близько години до м'якості.",
+        "Підрум'яньте фарш у сотейнику невеликими порціями, розминаючи грудочки лопаткою.",
+        "Додайте дрібно нарізану цибулю, часник і подрібнені гриби та помішуйте 1–2 хвилини.",
+        "Влийте бульйон чи воду, додайте томатну пасту (якщо кладете) й сіль і тушкуйте частково під кришкою 20–25 хвилин.",
+        "Розріжте картоплини, начиніть м'ясною начинкою й подавайте зі свіжим огірком чи листям салату."
+      ],
+      "source": {
+        "name": "NHS Healthier Families",
+        "url": "https://www.nhs.uk/healthier-families/recipes/baked-potatoes-with-mince/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "ukrainian-borscht",
+      "title": "Український борщ",
+      "meals": [
+        "lunch"
+      ],
+      "style": [
+        "regular"
+      ],
+      "gentle": false,
+      "time_min": 120,
+      "servings": 6,
+      "nutrition_per_serving": {
+        "kcal": 299,
+        "protein": 15,
+        "fat": 15,
+        "carbs": 28
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1780814303735-686588637714?auto=format&fit=crop&w=900&q=75",
+        "author": "Catherine",
+        "page": "https://unsplash.com/photos/hearty-red-borscht-with-dill-bread-and-bacon-KngOB2xDEQQ"
+      },
+      "ingredients": [
+        {
+          "product": "pork",
+          "amount": 400,
+          "unit": "г",
+          "substitutes": [
+            "beef"
+          ]
+        },
+        {
+          "product": "potato",
+          "amount": 4,
+          "unit": "шт"
+        },
+        {
+          "product": "cabbage",
+          "amount": 300,
+          "unit": "г"
+        },
+        {
+          "product": "beetroot",
+          "amount": 2,
+          "unit": "шт"
+        },
+        {
+          "product": "carrot",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "onion",
+          "amount": 2,
+          "unit": "шт"
+        },
+        {
+          "product": "tomato-paste",
+          "amount": 2,
+          "unit": "ст. л."
+        },
+        {
+          "product": "oil",
+          "amount": 2,
+          "unit": "ст. л."
+        },
+        {
+          "product": "water",
+          "amount": 2500,
+          "unit": "мл"
+        },
+        {
+          "product": "bay-leaf",
+          "amount": 2,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "sour-cream",
+          "amount": 6,
+          "unit": "ст. л.",
+          "optional": true,
+          "note": "до подачі"
+        },
+        {
+          "product": "dill",
+          "amount": 15,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Свинину промийте, залийте холодною водою, доведіть до кипіння, зніміть піну й варіть годину на слабкому вогні з однією цілою цибулиною.",
+        "Тим часом натріть буряк і моркву, дрібно наріжте другу цибулину; підсмажте цибулю з морквою на олії 5 хвилин, додайте буряк і томатну пасту й тушкуйте 10–15 хвилин.",
+        "Картоплю наріжте кубиками, капусту — тонкою соломкою.",
+        "Вийміть цибулину з бульйону, закладіть картоплю й варіть 10 хвилин, потім додайте капусту й лавровий лист.",
+        "Через 10 хвилин додайте засмажку з буряка, посоліть і варіть ще 5–10 хвилин; дайте настоятися.",
+        "Подавайте зі сметаною та зеленню."
+      ],
+      "source": {
+        "name": "Євген Клопотенко (адаптовано)",
+        "url": "https://klopotenko.com/shvydko-ale-tradyczijno-smachno-klasychnyj-borshh-z-tomatno-buryakovoyu-zapravkoyu/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "baked-fish-nuggets",
+      "title": "Рибні нагетси в духовці",
+      "meals": [
+        "dinner"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 60,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 463,
+        "protein": 48,
+        "fat": 9,
+        "carbs": 44
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "pollock",
+          "amount": 900,
+          "unit": "г"
+        },
+        {
+          "product": "bread",
+          "amount": 100,
+          "unit": "г",
+          "note": "краще цільнозерновий"
+        },
+        {
+          "product": "water",
+          "amount": 120,
+          "unit": "мл"
+        },
+        {
+          "product": "wheat-flour",
+          "amount": 75,
+          "unit": "г",
+          "note": "краще цільнозернове"
+        },
+        {
+          "product": "egg",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "breadcrumbs",
+          "amount": 100,
+          "unit": "г"
+        },
+        {
+          "product": "oil",
+          "amount": 1,
+          "unit": "ст. л.",
+          "note": "змастити деко"
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Розморожену рибу обсушіть паперовим рушником. Хліб підсушіть у духовці чи тостері й замочіть у воді на 5 хвилин.",
+        "Подрібніть рибу разом із замоченим хлібом, посоліть і добре вимішайте — маса має бути липкою.",
+        "Змоченими руками сформуйте плоскі прямокутники по 45 г.",
+        "Кожен шматочок обваляйте в борошні, потім у збитому яйці й у сухарях.",
+        "Викладіть на змащене олією деко й запікайте при 180 °C 25–30 хвилин до золотистого кольору.",
+        "Подавайте з картопляним пюре чи вареним рисом і свіжим огірком."
+      ],
+      "source": {
+        "name": "Євген Клопотенко",
+        "url": "https://klopotenko.com/rybni-nahetsy-u-dukhovtsi/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "fish-parchment-potatoes",
+      "title": "Риба в пергаменті з картоплею",
+      "meals": [
+        "dinner"
+      ],
+      "style": [
+        "pp"
+      ],
+      "gentle": true,
+      "time_min": 45,
+      "servings": 2,
+      "nutrition_per_serving": {
+        "kcal": 318,
+        "protein": 30,
+        "fat": 10,
+        "carbs": 26
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1797397725803-459304d56b02?auto=format&fit=crop&w=900&q=75",
+        "author": "Andreas Conrad (FontRowSociety_net)",
+        "page": "https://unsplash.com/photos/cooked-fish-with-potatoes-and-vegetables-N5fkxGA-L-E"
+      },
+      "ingredients": [
+        {
+          "product": "hake",
+          "amount": 320,
+          "unit": "г",
+          "note": "2 філе по 160 г"
+        },
+        {
+          "product": "potato",
+          "amount": 300,
+          "unit": "г"
+        },
+        {
+          "product": "oil",
+          "amount": 1,
+          "unit": "ст. л."
+        },
+        {
+          "product": "dill",
+          "amount": 10,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 190 °C. Картоплю наріжте тонкими кружальцями й відваріть 4–5 хвилин у підсоленій воді, злийте.",
+        "На два великі аркуші фольги покладіть пергамент і розкладіть картоплю по центру.",
+        "Філе обсушіть, посоліть і покладіть на картоплю; зверху — гілочки кропу, полийте олією.",
+        "Щільно загорніть пакети й запікайте 18–20 хвилин; дайте постояти 3 хвилини.",
+        "Розгортайте пакети обережно — з них виходить гарячий пар. Подавайте зі свіжим огірком."
+      ],
+      "source": {
+        "name": "RecipeTin Eats (адаптовано)",
+        "url": "https://www.recipetineats.com/fish-en-papillote-recipe/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "chicken-cheese-casserole",
+      "title": "Запіканка з курячого філе в сметані",
+      "meals": [
+        "dinner"
+      ],
+      "style": [
+        "pp"
+      ],
+      "gentle": true,
+      "time_min": 90,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 364,
+        "protein": 40,
+        "fat": 21,
+        "carbs": 2
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "chicken-fillet",
+          "amount": 500,
+          "unit": "г"
+        },
+        {
+          "product": "egg",
+          "amount": 3,
+          "unit": "шт"
+        },
+        {
+          "product": "sour-cream",
+          "amount": 6,
+          "unit": "ст. л."
+        },
+        {
+          "product": "hard-cheese",
+          "amount": 100,
+          "unit": "г"
+        },
+        {
+          "product": "butter",
+          "amount": 1,
+          "unit": "ч. л.",
+          "substitutes": [
+            "oil"
+          ],
+          "note": "змастити форму"
+        },
+        {
+          "product": "zucchini",
+          "amount": 300,
+          "unit": "г",
+          "optional": true,
+          "note": "можна без кабачка"
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "dill",
+          "amount": 10,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 180 °C й змастіть форму маслом.",
+        "Куряче філе наріжте дрібними шматочками, злегка посоліть і викладіть на дно форми.",
+        "Кабачок, якщо кладете, наріжте кружальцями й розкладіть рядами поверх курки.",
+        "Збийте яйця зі сметаною й сіллю та залийте м'ясо.",
+        "Накрийте фольгою й випікайте 40–50 хвилин.",
+        "Зніміть фольгу, посипте тертим сиром і випікайте ще 10 хвилин до ніжної золотистості. Подавайте зі свіжим огірком."
+      ],
+      "source": {
+        "name": "Cookpad Україна (адаптовано)",
+        "url": "https://cookpad.com/ua/recipes/23946450"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "baked-chicken-cucumber-salad",
+      "title": "Запечене куряче філе з огірками й салатом",
+      "meals": [
+        "dinner"
+      ],
+      "style": [
+        "pp"
+      ],
+      "gentle": true,
+      "time_min": 40,
+      "servings": 2,
+      "nutrition_per_serving": {
+        "kcal": 306,
+        "protein": 45,
+        "fat": 13,
+        "carbs": 0
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "chicken-fillet",
+          "amount": 400,
+          "unit": "г"
+        },
+        {
+          "product": "oil",
+          "amount": 1,
+          "unit": "ст. л."
+        },
+        {
+          "product": "dried-herbs",
+          "amount": 1,
+          "unit": "ч. л.",
+          "optional": true
+        },
+        {
+          "product": "cucumber",
+          "amount": 2,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "lettuce",
+          "amount": 60,
+          "unit": "г",
+          "optional": true,
+          "substitutes": [
+            "cucumber"
+          ],
+          "note": "листя салату"
+        },
+        {
+          "product": "greek-yogurt",
+          "amount": 3,
+          "unit": "ст. л.",
+          "optional": true,
+          "note": "для соусу з кропом"
+        },
+        {
+          "product": "dill",
+          "amount": 10,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 190 °C. Куряче філе посоліть, змастіть половиною олії й за бажанням потріть сушеними травами.",
+        "Викладіть на деко, накрийте фольгою й запікайте 25–30 хвилин, поки м'ясо не стане білим усередині й соковитим.",
+        "Дайте м'ясу відпочити 5 хвилин і наріжте скибочками.",
+        "Огірки наріжте кружальцями, листя салату порвіть руками й заправте рештою олії та сіллю.",
+        "Для соусу змішайте йогурт з дрібно нарізаним кропом і сіллю. Подавайте філе зі свіжим салатом і соусом."
+      ],
+      "source": {
+        "name": "Євген Клопотенко (адаптовано)",
+        "url": "https://klopotenko.com/diyetychna-vecherya-v-multypechi-sokovyte-kuryache-file-iz-zapechenymy-ovochamy-pokrokovyj-reczept/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "turkey-sour-cream-rice",
+      "title": "Індичка в сметанному соусі з рисом",
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "style": [
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 60,
+      "servings": 3,
+      "nutrition_per_serving": {
+        "kcal": 473,
+        "protein": 43,
+        "fat": 10,
+        "carbs": 50
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1709786204884-e65fb0598c14?auto=format&fit=crop&w=900&q=75",
+        "author": "Rohith Murali",
+        "page": "https://unsplash.com/photos/a-white-plate-topped-with-rice-covered-in-gravy-RhDFXCREtSI"
+      },
+      "ingredients": [
+        {
+          "product": "turkey-fillet",
+          "amount": 450,
+          "unit": "г"
+        },
+        {
+          "product": "rice",
+          "amount": 150,
+          "unit": "г"
+        },
+        {
+          "product": "sour-cream",
+          "amount": 5,
+          "unit": "ст. л."
+        },
+        {
+          "product": "milk",
+          "amount": 120,
+          "unit": "мл",
+          "substitutes": [
+            "plant-milk"
+          ]
+        },
+        {
+          "product": "wheat-flour",
+          "amount": 1,
+          "unit": "ст. л."
+        },
+        {
+          "product": "water",
+          "amount": 250,
+          "unit": "мл"
+        },
+        {
+          "product": "carrot",
+          "amount": 2,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "dill",
+          "amount": 10,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Філе індички наріжте кубиками; моркву (якщо кладете) — кружальцями, цибулю — дрібно.",
+        "Складіть у каструлю з товстим дном, влийте воду, посоліть, накрийте й тушкуйте на слабкому вогні 20 хвилин — без смаження.",
+        "Змішайте сметану, молоко й борошно до відсутності грудочок.",
+        "Влийте соус до індички, помішуючи, і варіть ще 8–10 хвилин, поки він не загусне.",
+        "Тим часом відваріть рис (близько 15 хвилин) і подавайте до індички, посипавши кропом, зі свіжим огірком."
+      ],
+      "source": {
+        "name": "Cookpad Україна (адаптовано)",
+        "url": "https://cookpad.com/ua/recipes/16221217"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "potato-mince-casserole",
+      "title": "Картопляна запіканка з фаршем",
+      "meals": [
+        "dinner"
+      ],
+      "style": [
+        "regular"
+      ],
+      "gentle": false,
+      "time_min": 75,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 502,
+        "protein": 36,
+        "fat": 23,
+        "carbs": 36
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "potato",
+          "amount": 800,
+          "unit": "г"
+        },
+        {
+          "product": "beef-mince",
+          "amount": 500,
+          "unit": "г",
+          "note": "будь-який фарш"
+        },
+        {
+          "product": "sour-cream",
+          "amount": 4,
+          "unit": "ст. л."
+        },
+        {
+          "product": "hard-cheese",
+          "amount": 100,
+          "unit": "г"
+        },
+        {
+          "product": "garlic",
+          "amount": 4,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "tomato",
+          "amount": 2,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "water",
+          "amount": 50,
+          "unit": "мл",
+          "note": "тепла"
+        },
+        {
+          "product": "dried-herbs",
+          "amount": 1,
+          "unit": "ч. л.",
+          "optional": true
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "dill",
+          "amount": 15,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 200 °C. Змішайте сметану з сіллю, травами й невеликою кількістю теплої води.",
+        "Картоплю наріжте тонкими колами, обваляйте в соусі й викладіть шарами у глибоку форму.",
+        "Фарш змішайте з розчавленим часником (якщо кладете) і сіллю та розподіліть по картоплі.",
+        "Зверху викладіть кружальця помідорів (якщо кладете) і змастіть залишками соусу.",
+        "Накрийте фольгою й запікайте 45 хвилин.",
+        "Посипте тертим сиром і кропом і запікайте ще 10–15 хвилин до сирної скоринки; подавайте зі свіжим огірком."
+      ],
+      "source": {
+        "name": "Cookpad Україна",
+        "url": "https://cookpad.com/ua/recipes/16539074"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "chicken-potatoes-bake",
+      "title": "Курка з картоплею в духовці",
+      "meals": [
+        "dinner"
+      ],
+      "style": [
+        "regular"
+      ],
+      "gentle": false,
+      "time_min": 55,
+      "servings": 4,
+      "nutrition_per_serving": {
+        "kcal": 468,
+        "protein": 26,
+        "fat": 22,
+        "carbs": 44
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1762154194962-cccc677be031?auto=format&fit=crop&w=900&q=75",
+        "author": "Tadahiro Higuchi",
+        "page": "https://unsplash.com/photos/roasted-chicken-with-vegetables-and-mashed-potatoes-wDtErSkmevs"
+      },
+      "ingredients": [
+        {
+          "product": "chicken-thighs",
+          "amount": 4,
+          "unit": "шт",
+          "note": "стегна й гомілки"
+        },
+        {
+          "product": "potato",
+          "amount": 1000,
+          "unit": "г",
+          "note": "дрібна"
+        },
+        {
+          "product": "oil",
+          "amount": 1,
+          "unit": "ст. л."
+        },
+        {
+          "product": "paprika",
+          "amount": 1,
+          "unit": "ч. л."
+        },
+        {
+          "product": "dried-herbs",
+          "amount": 1,
+          "unit": "ч. л."
+        },
+        {
+          "product": "carrot",
+          "amount": 2,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true
+        },
+        {
+          "product": "cucumber",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "substitutes": [
+            "lettuce"
+          ],
+          "note": "до подачі"
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 190 °C.",
+        "Курку натріть сіллю, паприкою й сушеними травами та викладіть на деко.",
+        "Дрібну картоплю (і моркву, нарізану кружальцями, якщо кладете) покладіть у пакет із сіллю й олією, струсніть і розкладіть навколо курки в один шар.",
+        "Запікайте 25 хвилин, потім переверніть курку й картоплю та додайте нарізану цибулю (якщо кладете).",
+        "Запікайте ще близько 20 хвилин до готовності й золотистої скоринки; подавайте зі свіжим огірком."
+      ],
+      "source": {
+        "name": "Cookpad Україна",
+        "url": "https://cookpad.com/ua/recipes/16893888"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "potato-deruny",
+      "title": "Деруни",
+      "meals": [
+        "dinner"
+      ],
+      "style": [
+        "regular"
+      ],
+      "gentle": false,
+      "time_min": 45,
+      "servings": 3,
+      "nutrition_per_serving": {
+        "kcal": 442,
+        "protein": 11,
+        "fat": 10,
+        "carbs": 78
+      },
+      "photo": null,
+      "ingredients": [
+        {
+          "product": "potato",
+          "amount": 1000,
+          "unit": "г",
+          "substitutes": []
+        },
+        {
+          "product": "egg",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "wheat-flour",
+          "amount": 3,
+          "unit": "ст. л."
+        },
+        {
+          "product": "oil",
+          "amount": 4,
+          "unit": "ст. л.",
+          "note": "для смаження"
+        },
+        {
+          "product": "onion",
+          "amount": 1,
+          "unit": "шт",
+          "optional": true,
+          "note": "щоб картопля не темніла"
+        },
+        {
+          "product": "sour-cream",
+          "amount": 4,
+          "unit": "ст. л.",
+          "optional": true,
+          "note": "до подачі"
+        },
+        {
+          "product": "black-pepper",
+          "amount": null,
+          "unit": "дрібка",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "за смаком"
+        }
+      ],
+      "steps": [
+        "Картоплю (і цибулю, якщо кладете) очистіть і дрібно натріть; віджміть зайвий сік.",
+        "Додайте яйце, борошно, сіль (і перець за смаком) та перемішайте.",
+        "На розігрітій сковороді з олією викладайте масу ложкою й формуйте тонкі деруни.",
+        "Смажте по 3–4 хвилини з кожного боку до золотистої хрусткої скоринки.",
+        "Покладіть на паперовий рушник, щоб стекла зайва олія, і подавайте гарячими зі сметаною."
+      ],
+      "source": {
+        "name": "Cookpad Україна",
+        "url": "https://cookpad.com/ua/recipes/26734212"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "baked-apples-cottage-cheese",
+      "title": "Печені яблука з сиром і корицею",
+      "meals": [
+        "snack"
+      ],
+      "style": [
+        "pp"
+      ],
+      "gentle": true,
+      "time_min": 45,
+      "servings": 3,
+      "nutrition_per_serving": {
+        "kcal": 304,
+        "protein": 14,
+        "fat": 6,
+        "carbs": 55
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1793691257681-d8789db3f834?auto=format&fit=crop&w=900&q=75",
+        "author": "Murat Ts.",
+        "page": "https://unsplash.com/photos/baked-apples-in-air-fryer-uO418iKeIe8"
+      },
+      "ingredients": [
+        {
+          "product": "apple",
+          "amount": 6,
+          "unit": "шт"
+        },
+        {
+          "product": "cottage-cheese",
+          "amount": 200,
+          "unit": "г"
+        },
+        {
+          "product": "egg",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "honey",
+          "amount": 1,
+          "unit": "ст. л."
+        },
+        {
+          "product": "cinnamon",
+          "amount": 1,
+          "unit": "ч. л."
+        },
+        {
+          "product": "water",
+          "amount": 30,
+          "unit": "мл"
+        },
+        {
+          "product": "walnuts",
+          "amount": 30,
+          "unit": "г",
+          "optional": true,
+          "note": "подрібнити, посипати зверху"
+        },
+        {
+          "product": "vanilla",
+          "amount": null,
+          "unit": "дрібка",
+          "optional": true
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 180 °C. Яблука вимийте, зріжте «капелюшки» й ложкою видаліть серцевину, не пробиваючи дна.",
+        "Сир збийте блендером або розітріть до гладкої маси, змішайте з яйцем, медом, корицею й ваніллю.",
+        "Наповніть яблука начинкою, поставте у форму й налийте на дно 30 мл води.",
+        "Запікайте близько 30 хвилин, поки яблука не стануть м'якими.",
+        "Подавайте теплими, посипавши подрібненими горіхами. Порція — 2 яблука."
+      ],
+      "source": {
+        "name": "Cookpad Україна (адаптовано)",
+        "url": "https://cookpad.com/ua/recipes/16806102"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "banana-oat-cookies",
+      "title": "Банано-вівсяне печиво",
+      "meals": [
+        "snack"
+      ],
+      "style": [
+        "pp"
+      ],
+      "gentle": true,
+      "time_min": 30,
+      "servings": 5,
+      "nutrition_per_serving": {
+        "kcal": 216,
+        "protein": 6,
+        "fat": 4,
+        "carbs": 40
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1723585137190-6ebb0afa1de6?auto=format&fit=crop&w=900&q=75",
+        "author": "Rachel Schoenberger",
+        "page": "https://unsplash.com/photos/a-plate-of-oatmeal-cookies-on-a-polka-dot-napkin-fPBlkNAxzis"
+      },
+      "ingredients": [
+        {
+          "product": "banana",
+          "amount": 270,
+          "unit": "г",
+          "note": "дуже стиглі, очищені"
+        },
+        {
+          "product": "oat-flakes",
+          "amount": 125,
+          "unit": "г"
+        },
+        {
+          "product": "wheat-flour",
+          "amount": 40,
+          "unit": "г",
+          "note": "краще цільнозернове"
+        },
+        {
+          "product": "raisins",
+          "amount": 25,
+          "unit": "г"
+        },
+        {
+          "product": "sunflower-seeds",
+          "amount": 25,
+          "unit": "г",
+          "note": "або суміш насіння"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 180 °C й застеліть деко пергаментом.",
+        "Банани дуже добре розімніть виделкою майже до пюре.",
+        "Додайте пластівці, борошно, родзинки й насіння та перемішайте.",
+        "Столовою ложкою викладіть на деко 14 купок маси й злегка приплюсніть.",
+        "Випікайте 15 хвилин до золотистості й повністю охолодіть. Порція — 3 печива; зберігайте в закритій ємності до 2 днів."
+      ],
+      "source": {
+        "name": "British Heart Foundation",
+        "url": "https://www.bhf.org.uk/informationsupport/support/healthy-living/healthy-eating/recipe-finder/banana-oat-cookies"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "oat-apple-apricot-bars",
+      "title": "Вівсяні батончики з яблуком і курагою",
+      "meals": [
+        "snack"
+      ],
+      "style": [
+        "pp",
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 45,
+      "servings": 8,
+      "nutrition_per_serving": {
+        "kcal": 292,
+        "protein": 6,
+        "fat": 13,
+        "carbs": 41
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1782861826337-e136b28b98ea?auto=format&fit=crop&w=900&q=75",
+        "author": "Crystal Stone",
+        "page": "https://unsplash.com/photos/two-healthy-granola-bars-topped-with-seeds-and-cranberries-M8IPYqtvo14"
+      },
+      "ingredients": [
+        {
+          "product": "oat-flakes",
+          "amount": 250,
+          "unit": "г"
+        },
+        {
+          "product": "butter",
+          "amount": 100,
+          "unit": "г",
+          "substitutes": [
+            "oil"
+          ]
+        },
+        {
+          "product": "honey",
+          "amount": 80,
+          "unit": "г"
+        },
+        {
+          "product": "apple",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "dried-apricots",
+          "amount": 50,
+          "unit": "г"
+        },
+        {
+          "product": "raisins",
+          "amount": 50,
+          "unit": "г"
+        },
+        {
+          "product": "egg",
+          "amount": 1,
+          "unit": "шт"
+        },
+        {
+          "product": "cinnamon",
+          "amount": 1,
+          "unit": "ч. л.",
+          "optional": true
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 180 °C й застеліть пергаментом квадратну форму (близько 23 см).",
+        "Розтопіть масло з медом на слабкому вогні, не перегріваючи.",
+        "Зніміть з вогню й вмішайте пластівці, яблуко дрібними кубиками, нарізану курагу, родзинки та корицю.",
+        "Влийте збите яйце й добре перемішайте.",
+        "Щільно втрамбуйте масу у форму й випікайте 20–25 хвилин, поки вона не затвердіє.",
+        "Охолодіть у формі 20 хвилин і розріжте на 16 брусків; порція — 2 бруски."
+      ],
+      "source": {
+        "name": "NHS Healthier Families (адаптовано)",
+        "url": "https://www.nhs.uk/healthier-families/recipes/apple-apricot-sultana-squares/"
+      },
+      "added_by": "base"
+    },
+    {
+      "id": "banana-bread",
+      "title": "Банановий хліб",
+      "meals": [
+        "snack"
+      ],
+      "style": [
+        "regular"
+      ],
+      "gentle": true,
+      "time_min": 90,
+      "servings": 10,
+      "nutrition_per_serving": {
+        "kcal": 253,
+        "protein": 4,
+        "fat": 9,
+        "carbs": 41
+      },
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1767065887793-f68f736ea9d6?auto=format&fit=crop&w=900&q=75",
+        "author": "Diego Arenas de Rodrigo",
+        "page": "https://unsplash.com/photos/slices-of-banana-bread-on-a-wooden-cutting-board-bWj_oZPjXS8"
+      },
+      "ingredients": [
+        {
+          "product": "banana",
+          "amount": 4,
+          "unit": "шт",
+          "note": "дуже стиглі"
+        },
+        {
+          "product": "wheat-flour",
+          "amount": 230,
+          "unit": "г",
+          "note": "половину можна взяти цільнозернового"
+        },
+        {
+          "product": "sugar",
+          "amount": 120,
+          "unit": "г"
+        },
+        {
+          "product": "oil",
+          "amount": 80,
+          "unit": "мл"
+        },
+        {
+          "product": "egg",
+          "amount": 2,
+          "unit": "шт"
+        },
+        {
+          "product": "baking-powder",
+          "amount": 2,
+          "unit": "ч. л."
+        },
+        {
+          "product": "cinnamon",
+          "amount": 1,
+          "unit": "ч. л."
+        },
+        {
+          "product": "walnuts",
+          "amount": 50,
+          "unit": "г",
+          "optional": true
+        },
+        {
+          "product": "vanilla",
+          "amount": null,
+          "unit": "дрібка",
+          "optional": true
+        },
+        {
+          "product": "salt",
+          "amount": null,
+          "unit": "дрібка"
+        }
+      ],
+      "steps": [
+        "Розігрійте духовку до 175 °C. Форму для кексу (приблизно 23×12 см) змастіть олією й присипте борошном.",
+        "Банани розімніть виделкою до пюре, додайте олію, цукор, яйця й ваніль та перемішайте.",
+        "Окремо змішайте борошно, розпушувач, корицю й сіль; додайте до бананової маси й перемішайте лише до однорідності, наприкінці вмішайте горіхи.",
+        "Перелийте тісто у форму й випікайте 60–70 хвилин; якщо верх надто темніє, накрийте фольгою.",
+        "Остудіть у формі 15 хвилин, потім переверніть на решітку; нарізайте, коли повністю охолоне. Порція — 1 скибка."
+      ],
+      "source": {
+        "name": "King Arthur Baking (адаптовано)",
+        "url": "https://www.kingarthurbaking.com/recipes/whole-grain-banana-bread-recipe"
+      },
+      "added_by": "base"
+    }
+  ]
+}

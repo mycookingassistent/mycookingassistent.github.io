@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "groups": [
+    { "id": "basics", "name": "Основне", "emoji": "🧂" },
+    { "id": "meat", "name": "М'ясо і птиця", "emoji": "🍗" },
+    { "id": "fish", "name": "Риба", "emoji": "🐟" },
+    { "id": "eggs-dairy", "name": "Яйця і молочне", "emoji": "🥚" },
+    { "id": "grains", "name": "Крупи, макарони, борошно, хліб", "emoji": "🌾" },
+    { "id": "vegetables", "name": "Овочі й зелень", "emoji": "🥕" },
+    { "id": "fruits", "name": "Фрукти і ягоди", "emoji": "🍎" },
+    { "id": "nuts", "name": "Горіхи й насіння", "emoji": "🥜" },
+    { "id": "legumes", "name": "Бобові", "emoji": "🫘" },
+    { "id": "sweet", "name": "Мед, варення, какао", "emoji": "🍯" },
+    { "id": "spices", "name": "Спеції й соуси", "emoji": "🌿" }
+  ],
+  "products": [
+    { "id": "salt", "name": "Сіль", "group": "basics", "always_home": true, "substitutes": [] },
+    { "id": "water", "name": "Вода", "group": "basics", "always_home": true, "substitutes": [] },
+    { "id": "oil", "name": "Олія", "group": "basics", "always_home": true, "substitutes": [] },
+
+    { "id": "chicken-fillet", "name": "Куряче філе", "group": "meat", "always_home": false, "substitutes": ["turkey-fillet"] },
+    { "id": "turkey-fillet", "name": "Філе індички", "group": "meat", "always_home": false, "substitutes": ["chicken-fillet"] },
+    { "id": "turkey-mince", "name": "Фарш з індички", "group": "meat", "always_home": false, "substitutes": ["chicken-mince"] },
+    { "id": "chicken-mince", "name": "Курячий фарш", "group": "meat", "always_home": false, "substitutes": ["turkey-mince"] },
+
+    { "id": "hake", "name": "Хек", "group": "fish", "always_home": false, "substitutes": ["cod", "pollock"] },
+    { "id": "cod", "name": "Тріска", "group": "fish", "always_home": false, "substitutes": ["hake", "pollock"] },
+    { "id": "pollock", "name": "Минтай", "group": "fish", "always_home": false, "substitutes": ["hake", "cod"] },
+
+    { "id": "egg", "name": "Яйця", "group": "eggs-dairy", "always_home": false, "substitutes": [] },
+    { "id": "milk", "name": "Молоко", "group": "eggs-dairy", "always_home": false, "substitutes": [] },
+    { "id": "kefir", "name": "Кефір", "group": "eggs-dairy", "always_home": false, "substitutes": ["greek-yogurt"] },
+    { "id": "cottage-cheese", "name": "Кисломолочний сир", "group": "eggs-dairy", "always_home": false, "substitutes": [] },
+    { "id": "sour-cream", "name": "Сметана", "group": "eggs-dairy", "always_home": false, "substitutes": ["greek-yogurt", "kefir"] },
+    { "id": "greek-yogurt", "name": "Грецький йогурт", "group": "eggs-dairy", "always_home": false, "substitutes": ["sour-cream", "kefir"] },
+
+    { "id": "oat-flakes", "name": "Вівсяні пластівці", "group": "grains", "always_home": false, "substitutes": [] },
+    { "id": "oat-flour", "name": "Вівсяне борошно", "group": "grains", "always_home": false, "substitutes": ["semolina"] },
+    { "id": "semolina", "name": "Манна крупа", "group": "grains", "always_home": false, "substitutes": ["oat-flour"] },
+    { "id": "rice", "name": "Рис", "group": "grains", "always_home": false, "substitutes": ["buckwheat"] },
+    { "id": "buckwheat", "name": "Гречка", "group": "grains", "always_home": false, "substitutes": ["rice"] },
+
+    { "id": "potato", "name": "Картопля", "group": "vegetables", "always_home": false, "substitutes": [] },
+    { "id": "carrot", "name": "Морква", "group": "vegetables", "always_home": false, "substitutes": [] },
+    { "id": "zucchini", "name": "Кабачок", "group": "vegetables", "always_home": false, "substitutes": [] },
+    { "id": "onion", "name": "Цибуля ріпчаста", "group": "vegetables", "always_home": false, "substitutes": [] },
+    { "id": "mushrooms", "name": "Печериці", "group": "vegetables", "always_home": false, "substitutes": [] },
+    { "id": "dill", "name": "Кріп", "group": "vegetables", "always_home": false, "substitutes": ["parsley"] },
+    { "id": "parsley", "name": "Петрушка", "group": "vegetables", "always_home": false, "substitutes": ["dill"] },
+
+    { "id": "banana", "name": "Банан", "group": "fruits", "always_home": false, "substitutes": [] },
+    { "id": "apple", "name": "Яблука", "group": "fruits", "always_home": false, "substitutes": [] },
+    { "id": "berries", "name": "Ягоди (свіжі або заморожені)", "group": "fruits", "always_home": false, "substitutes": ["banana", "apple"] },
+    { "id": "raisins", "name": "Родзинки", "group": "fruits", "always_home": false, "substitutes": [] },
+
+    { "id": "walnuts", "name": "Волоські горіхи", "group": "nuts", "always_home": false, "substitutes": ["almonds"] },
+    { "id": "almonds", "name": "Мигдаль", "group": "nuts", "always_home": false, "substitutes": ["walnuts"] },
+    { "id": "chia", "name": "Насіння чіа", "group": "nuts", "always_home": false, "substitutes": [] },
+
+    { "id": "red-lentils", "name": "Червона сочевиця", "group": "legumes", "always_home": false, "substitutes": [] },
+
+    { "id": "honey", "name": "Мед", "group": "sweet", "always_home": false, "substitutes": ["jam"] },
+    { "id": "jam", "name": "Варення", "group": "sweet", "always_home": false, "substitutes": ["honey"] },
+
+    { "id": "cinnamon", "name": "Кориця", "group": "spices", "always_home": false, "substitutes": [] },
+    { "id": "black-pepper", "name": "Чорний перець мелений", "group": "spices", "always_home": false, "substitutes": [] },
+    { "id": "bay-leaf", "name": "Лавровий лист", "group": "spices", "always_home": false, "substitutes": [] }
+  ]
+}
