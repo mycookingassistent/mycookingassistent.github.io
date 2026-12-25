@@ -4,7 +4,7 @@ export const CONFIG = {
   // Посилання на Mini App у Telegram (з'явиться після створення бота),
   // наприклад 'https://t.me/my_recipes_bot/app'. Поки порожнє — кнопка
   // «Поділитися» надсилає посилання на джерело рецепта.
-  appLink: '',
+  appLink: 'https://t.me/my_cooking_assistent_67_bot',
 
   // Скільки страв показувати в добірці на вкладці «Що приготувати».
   batchSize: 5,
