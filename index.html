@@ -9,8 +9,37 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <!-- Telegram Mini App SDK: тема, кнопка «Назад», хмарне сховище -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/app.js"></script>
+  <!--
+    Версія коду (?v=…). При КОЖНОМУ оновленні сайту збільште число в усіх «?v=» цього файлу
+    (наприклад, замінити всі ?v=4 на ?v=5): тоді Telegram і браузер не змішають старі й нові файли.
+    Новий файл у js/ — додайте сюди рядком за зразком.
+  -->
+  <script type="importmap">
+  {
+    "imports": {
+      "./js/app.js": "./js/app.js?v=4",
+      "./js/cards.js": "./js/cards.js?v=4",
+      "./js/config.js": "./js/config.js?v=4",
+      "./js/data.js": "./js/data.js?v=4",
+      "./js/logic.js": "./js/logic.js?v=4",
+      "./js/state.js": "./js/state.js?v=4",
+      "./js/storage.js": "./js/storage.js?v=4",
+      "./js/tg.js": "./js/tg.js?v=4",
+      "./js/ui.js": "./js/ui.js?v=4",
+      "./js/screens/cook.js": "./js/screens/cook.js?v=4",
+      "./js/screens/favorites.js": "./js/screens/favorites.js?v=4",
+      "./js/screens/mine.js": "./js/screens/mine.js?v=4",
+      "./js/screens/now.js": "./js/screens/now.js?v=4",
+      "./js/screens/onboarding.js": "./js/screens/onboarding.js?v=4",
+      "./js/screens/picker.js": "./js/screens/picker.js?v=4",
+      "./js/screens/profile.js": "./js/screens/profile.js?v=4",
+      "./js/screens/recipe.js": "./js/screens/recipe.js?v=4",
+      "./js/screens/shopping.js": "./js/screens/shopping.js?v=4"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <script type="module" src="js/app.js?v=4"></script>
 </head>
 <body>
   <div id="app">
@@ -18,10 +47,33 @@
     <nav id="nav" class="nav" aria-label="Розділи"></nav>
   </div>
   <script>
-    // Якщо файл відкрили подвійним кліком (без сервера), застосунок не запуститься — підкажемо, що робити.
-    if (location.protocol === 'file:') {
-      document.getElementById('boot').textContent = 'Цей файл треба відкривати через локальний сервер. У Терміналі виконайте: cd ~/Desktop/Recipes-App && python3 -m http.server 8000 — і відкрийте http://localhost:8000';
-    }
+    (function () {
+      var boot = document.getElementById('boot');
+      // Якщо файл відкрили подвійним кліком (без сервера), застосунок не запуститься — підкажемо, що робити.
+      if (location.protocol === 'file:') {
+        boot.textContent = 'Цей файл треба відкривати через локальний сервер. У Терміналі виконайте: cd ~/Desktop/Recipes-App && python3 -m http.server 8000 — і відкрийте http://localhost:8000';
+        return;
+      }
+      // Застосунок не запустився (немає інтернету або сайт саме оновлюється) — замість вічного
+      // «Завантаження…» пояснюємо, що робити, і даємо кнопку.
+      // Щойно застосунок щось показав, елемента #boot уже немає — тоді мовчимо.
+      var shown = '';
+      function show(kind) {
+        if (shown === 'error' || window.__app || !document.getElementById('boot')) return;
+        shown = kind;
+        boot.textContent = kind === 'error'
+          ? 'Не вдалося запустити застосунок. Перевірте інтернет і спробуйте ще раз. Якщо сайт щойно оновили — закрийте застосунок і відкрийте знову за кілька хвилин.'
+          : 'Завантаження триває довше, ніж зазвичай. Перевірте інтернет або спробуйте ще раз.';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn boot__btn';
+        btn.textContent = 'Спробувати ще раз';
+        btn.onclick = function () { location.reload(); };
+        boot.appendChild(btn);
+      }
+      window.addEventListener('error', function () { setTimeout(function () { show('error'); }, 0); });
+      setTimeout(function () { show('slow'); }, 20000);
+    })();
   </script>
   <div id="layers"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

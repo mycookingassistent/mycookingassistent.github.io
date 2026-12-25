@@ -254,7 +254,9 @@ let pendingRecipe = startParam();
 function openPendingRecipe() {
   const id = pendingRecipe;
   pendingRecipe = '';
-  if (id && state.data.byId.has(id)) app.openRecipe(id);
+  if (!id) return;
+  if (state.data.byId.has(id)) app.openRecipe(id);
+  else toast('Цього рецепта вже немає в базі — ось що можна приготувати');
 }
 
 // ---------- Запуск ----------

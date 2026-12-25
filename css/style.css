@@ -21,6 +21,11 @@
   --orange: #c26a12;
   --orange-bg: rgba(226, 132, 36, 0.14);
   --soft: rgba(120, 125, 135, 0.12);
+  --chip-bg: rgba(120, 125, 135, 0.15);
+  --no-fill: #d93c32;        /* «не їм» */
+  --no-text: #c9352b;
+  --yes-fill: #1f8a4c;       /* «є вдома» */
+  --yes-text: #1d7f46;
   --shadow: 0 6px 22px rgba(20, 24, 30, 0.07);
   --shadow-sm: 0 1px 3px rgba(20, 24, 30, 0.1);
   --ph-glow: rgba(255, 255, 255, 0.28);
@@ -44,6 +49,11 @@
   --orange: #f2a65e;
   --orange-bg: rgba(242, 166, 94, 0.16);
   --soft: rgba(160, 165, 175, 0.14);
+  --chip-bg: rgba(160, 165, 175, 0.16);
+  --no-fill: #d6463c;
+  --no-text: #ff7a70;
+  --yes-fill: #23894c;
+  --yes-text: #5cc486;
   --shadow: none;
   --shadow-sm: none;
   --ph-glow: rgba(255, 255, 255, 0.07);
@@ -110,6 +120,7 @@ ul, ol { padding: 0; list-style: none; }
   -webkit-overflow-scrolling: touch;
 }
 .boot { max-width: 520px; margin: 0 auto; padding: 40px 24px; color: var(--hint); text-align: center; line-height: 1.5; }
+.boot__btn { max-width: 260px; margin: 18px auto 0; }
 .screen {
   max-width: 520px;
   margin: 0 auto;
@@ -543,6 +554,53 @@ body.kb .nav { display: none; }
 .fridge-row__action .ico { width: 18px; height: 18px; }
 .shuffle-btn { margin: 2px 0 6px; }
 .shuffle-btn .ico { width: 20px; height: 20px; }
+.h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 6px 2px 10px;
+}
+.course-empty { margin-top: 0; }
+
+/* Кнопка «Що приготувати саме зараз?» */
+.now-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 12px 14px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ee5a24 0%, #d9356a 100%);
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 8px 20px rgba(217, 53, 106, 0.25);
+  transition: transform 0.15s;
+}
+.now-btn:active { transform: scale(0.98); }
+.now-btn__icon { flex: none; font-size: 30px; line-height: 1; }
+.now-btn__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.now-btn__title { font-size: 17px; font-weight: 750; line-height: 1.2; }
+.now-btn__sub { margin-top: 2px; font-size: 13px; line-height: 1.3; opacity: 0.94; }
+.now-btn__chev { width: 20px; height: 20px; opacity: 0.9; }
+:root[data-theme="dark"] .now-btn { box-shadow: none; }
+
+/* Шар «Що приготувати саме зараз?» */
+.now__meals { margin: 4px 0 4px; }
+.now__prompt { margin-top: 28px; text-align: center; color: var(--hint); font-size: 15px; }
+.now__dice { font-size: 54px; line-height: 1; margin-bottom: 10px; }
+.now__pick .h2 { margin-top: 20px; }
+.now__pick:first-child > .rcard:first-child { margin-top: 18px; }
+.now__pick .rcard { margin-bottom: 10px; }
+.now__actions { margin-bottom: 6px; }
+.now__actions .btn { padding: 12px 10px; gap: 6px; font-size: 15px; white-space: nowrap; }
+.now__actions .ico { width: 20px; height: 20px; }
+.now__buy { margin-top: 16px; }
+.now__pick.is-new { animation: pop-in 0.3s ease-out; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
 
 .banner {
   display: flex;
@@ -571,15 +629,18 @@ body.kb .nav { display: none; }
   right: 10px;
   bottom: 30px;
   z-index: 2;
-  max-width: 70%;
+  max-width: 82%;
   padding: 3px 9px;
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.42);
   color: #fff;
   font-size: 11.5px;
-  white-space: nowrap;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 .sheet {
   position: relative;
@@ -652,6 +713,10 @@ body.kb .nav { display: none; }
 .legend .ing__dot { margin: 0 0 0 8px; }
 .legend .ing__dot:first-child { margin-left: 0; }
 .buy-wrap { margin-top: 12px; }
+/* «Додати, чого бракує, у покупки (12)» — в один рядок і на вузьких телефонах (360 px) */
+@media (max-width: 380px) {
+  .buy-wrap .btn { font-size: 15px; padding-left: 12px; padding-right: 12px; }
+}
 
 .steps { counter-reset: step; display: grid; gap: 10px; }
 .steps li {
@@ -713,6 +778,12 @@ body.kb .nav { display: none; }
   font-size: 16px;
 }
 .search__input::placeholder { color: var(--hint); }
+/* Усі чипи спершу сірі; позначений — яскравий: «не їм» червоний з ✕, «є вдома» зелений з ✓.
+   Ширина чипа при натисканні не змінюється (місце під значок є завжди), тож нічого не стрибає. */
+.tap-hint { font-size: 15px; line-height: 1.4; margin: 0 2px 8px; }
+.tap-hint__mark { font-weight: 700; white-space: nowrap; }
+.tap-hint__mark--eat { color: var(--no-text); }
+.tap-hint__mark--home { color: var(--yes-text); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   position: relative;
@@ -723,26 +794,41 @@ body.kb .nav { display: none; }
   min-height: 38px;
   padding: 7px 13px 7px 10px;
   border-radius: 999px;
-  border: 1.5px solid var(--sep);
-  background: var(--card);
+  border: 1.5px solid transparent;
+  background: var(--chip-bg);
+  color: var(--text);
   font-size: 14.5px;
+  font-weight: 500;
   line-height: 1.2;
-  transition: border-color 0.15s, color 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 .chip .chip__mark { width: 17px; height: 17px; color: var(--hint); }
-.chip.is-on { border-color: var(--accent); }
-.chip.is-on .chip__mark { color: var(--accent-text); }
-.chip.is-on::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--accent);
-  opacity: 0.1;
-  z-index: -1;
-}
-.chip--eat:not(.is-on) { color: var(--hint); }
-.chip--eat:not(.is-on) > span:last-child { text-decoration: line-through; }
+.chip .chip__mark svg { stroke-width: 2.6; }
+.chip--eat.is-on { background: var(--no-fill); border-color: var(--no-fill); color: #fff; }
+.chip--home.is-on { background: var(--yes-fill); border-color: var(--yes-fill); color: #fff; }
+.chip--eat.is-on .chip__mark, .chip--home.is-on .chip__mark { color: #fff; }
+.chip--eat.is-on .chip__mark svg, .chip--home.is-on .chip__mark svg { stroke-width: 3; }
+/* Прийом їжі у формі «Мої рецепти» */
+.chip--meal.is-on { border-color: var(--accent); background: var(--card); color: var(--accent-text); }
+/* Добавки «за бажанням» у картці рецепта: сіре — не обрано, синє з ✓ — обрано */
+.addons { margin-top: 18px; }
+.addons .h3 { margin-bottom: 2px; }
+.addons__lead { color: var(--hint); font-size: 13.5px; line-height: 1.35; margin: 0 2px 10px; }
+.chip--addon { max-width: 100%; text-align: left; }
+.chip--addon .chip__mark { flex: none; color: var(--accent-text); }
+.chip--addon .chip__text { min-width: 0; }
+.chip--addon .chip__name { font-weight: 600; }
+.chip--addon .chip__details { color: var(--hint); }
+.chip--addon.is-on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip--addon.is-on .chip__mark,
+.chip--addon.is-on .chip__details { color: var(--on-accent); }
+.chip--addon.is-on .chip__details { opacity: 0.88; }
+.chip--addon.is-on .chip__mark svg { stroke-width: 3; }
+.addons__sum { margin: 10px 2px 0; font-size: 14px; font-weight: 600; color: var(--accent-text); }
+.addons__sum:empty { display: none; }
+.ing__note--addon { color: var(--accent-text); font-weight: 600; }
+.ing.is-new { animation: pop-in 0.3s ease-out; }
+.nutri-block.has-addons .nutri__val { color: var(--accent-text); }
 
 /* ---------- Списки й налаштування ---------- */
 .card { background: var(--card); border-radius: 18px; box-shadow: var(--shadow-sm); }
@@ -933,8 +1019,7 @@ body.has-layer .toast, body.onboarding .toast { bottom: calc(24px + var(--safe-b
   position: sticky;
   bottom: 0;
   margin: auto -16px 0;
-  padding-top: 32px;
-  padding: 14px 16px calc(14px + var(--safe-bottom));
+  padding: 28px 16px calc(14px + var(--safe-bottom));
   background: linear-gradient(to bottom, transparent, var(--page) 28%);
 }
 

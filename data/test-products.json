@@ -22,10 +22,13 @@
     { "id": "turkey-fillet", "name": "Філе індички", "group": "meat", "always_home": false, "substitutes": ["chicken-fillet"] },
     { "id": "turkey-mince", "name": "Фарш з індички", "group": "meat", "always_home": false, "substitutes": ["chicken-mince"] },
     { "id": "chicken-mince", "name": "Курячий фарш", "group": "meat", "always_home": false, "substitutes": ["turkey-mince"] },
+    { "id": "ham", "name": "Шинка", "group": "meat", "always_home": false, "substitutes": [] },
+    { "id": "bacon", "name": "Бекон", "group": "meat", "always_home": false, "substitutes": [] },
 
     { "id": "hake", "name": "Хек", "group": "fish", "always_home": false, "substitutes": ["cod", "pollock"] },
     { "id": "cod", "name": "Тріска", "group": "fish", "always_home": false, "substitutes": ["hake", "pollock"] },
     { "id": "pollock", "name": "Минтай", "group": "fish", "always_home": false, "substitutes": ["hake", "cod"] },
+    { "id": "tuna", "name": "Тунець консервований у власному соку", "group": "fish", "always_home": false, "substitutes": [] },
 
     { "id": "egg", "name": "Яйця", "group": "eggs-dairy", "always_home": false, "substitutes": [] },
     { "id": "milk", "name": "Молоко", "group": "eggs-dairy", "always_home": false, "substitutes": [] },
@@ -33,6 +36,7 @@
     { "id": "cottage-cheese", "name": "Кисломолочний сир", "group": "eggs-dairy", "always_home": false, "substitutes": [] },
     { "id": "sour-cream", "name": "Сметана", "group": "eggs-dairy", "always_home": false, "substitutes": ["greek-yogurt", "kefir"] },
     { "id": "greek-yogurt", "name": "Грецький йогурт", "group": "eggs-dairy", "always_home": false, "substitutes": ["sour-cream", "kefir"] },
+    { "id": "hard-cheese", "name": "Сир твердий", "group": "eggs-dairy", "always_home": false, "substitutes": [] },
 
     { "id": "oat-flakes", "name": "Вівсяні пластівці", "group": "grains", "always_home": false, "substitutes": [] },
     { "id": "oat-flour", "name": "Вівсяне борошно", "group": "grains", "always_home": false, "substitutes": ["semolina"] },
@@ -47,6 +51,8 @@
     { "id": "mushrooms", "name": "Печериці", "group": "vegetables", "always_home": false, "substitutes": [] },
     { "id": "dill", "name": "Кріп", "group": "vegetables", "always_home": false, "substitutes": ["parsley"] },
     { "id": "parsley", "name": "Петрушка", "group": "vegetables", "always_home": false, "substitutes": ["dill"] },
+    { "id": "cucumber", "name": "Огірок", "group": "vegetables", "always_home": false, "substitutes": [] },
+    { "id": "avocado", "name": "Авокадо", "group": "vegetables", "always_home": false, "substitutes": [] },
 
     { "id": "banana", "name": "Банан", "group": "fruits", "always_home": false, "substitutes": [] },
     { "id": "apple", "name": "Яблука", "group": "fruits", "always_home": false, "substitutes": [] },

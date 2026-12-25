@@ -4,7 +4,7 @@
 import { h, optionCards, toast, fill } from '../ui.js';
 import { haptic } from '../tg.js';
 import { state, updateProfile, replaceNotEat, replaceHome } from '../state.js';
-import { productPicker, pickerProducts } from './picker.js';
+import { productPicker, pickerProducts, tapHint } from './picker.js';
 import { gentleRules } from './profile.js';
 
 export function renderOnboarding(app, { onDone }) {
@@ -68,16 +68,17 @@ export function renderOnboarding(app, { onDone }) {
 
   function stepNotEat() {
     const products = pickerProducts('eat');
-    const selected = new Set(products.filter((p) => !notEat.has(p.id)).map((p) => p.id));
+    const marked = new Set(products.filter((p) => notEat.has(p.id)).map((p) => p.id));
     return [
       progress(),
       h('h1', { class: 'title' }, 'Що ви не їсте?'),
-      h('p', { class: 'lead' }, 'Усе позначене — «їм». Зніміть позначку з того, що не їсте: такі страви сховаємо або підкажемо заміну.'),
+      h('p', { class: 'lead' }, 'Страви з цими продуктами сховаємо або підкажемо заміну. Їсте все — просто натисніть «Далі».'),
+      tapHint('eat'),
       productPicker({
         products,
-        selected,
+        marked,
         variant: 'eat',
-        onChange: (id, on) => { if (on) notEat.delete(id); else notEat.add(id); },
+        onChange: (id, on) => { if (on) notEat.add(id); else notEat.delete(id); },
       }),
       bar(
         h('button', { class: 'btn btn--card', type: 'button', onclick: prev }, 'Назад'),
@@ -87,14 +88,15 @@ export function renderOnboarding(app, { onDone }) {
 
   function stepHome() {
     const products = pickerProducts('home', notEat);
-    const selected = new Set(products.filter((p) => home.has(p.id)).map((p) => p.id));
+    const marked = new Set(products.filter((p) => home.has(p.id)).map((p) => p.id));
     return [
       progress(),
       h('h1', { class: 'title' }, 'Що є вдома зараз?'),
-      h('p', { class: 'lead' }, 'Позначте, що є в холодильнику й на полиці, — і застосунок покаже, що приготувати саме з цього. Можна пропустити й зробити пізніше. Сіль, вода й олія — завжди «є».'),
+      h('p', { class: 'lead' }, 'Покажемо, що приготувати саме з цього. Можна пропустити й позначити пізніше. Сіль, вода й олія — завжди «є».'),
+      tapHint('home'),
       productPicker({
         products,
-        selected,
+        marked,
         variant: 'home',
         onChange: (id, on) => { if (on) home.add(id); else home.delete(id); },
       }),

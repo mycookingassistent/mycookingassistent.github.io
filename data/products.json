@@ -109,18 +109,7 @@
       "name": "Курячий фарш",
       "group": "meat",
       "always_home": false,
-      "substitutes": [
-        "turkey-mince"
-      ]
-    },
-    {
-      "id": "turkey-mince",
-      "name": "Фарш з індички",
-      "group": "meat",
-      "always_home": false,
-      "substitutes": [
-        "chicken-mince"
-      ]
+      "substitutes": []
     },
     {
       "id": "beef",
@@ -135,7 +124,6 @@
       "group": "meat",
       "always_home": false,
       "substitutes": [
-        "turkey-mince",
         "chicken-mince"
       ]
     },
@@ -159,13 +147,19 @@
       ]
     },
     {
+      "id": "ham",
+      "name": "Шинка варена",
+      "group": "meat",
+      "always_home": false,
+      "substitutes": []
+    },
+    {
       "id": "hake",
       "name": "Хек",
       "group": "fish",
       "always_home": false,
       "substitutes": [
-        "cod",
-        "pollock"
+        "cod"
       ]
     },
     {
@@ -174,23 +168,12 @@
       "group": "fish",
       "always_home": false,
       "substitutes": [
-        "hake",
-        "pollock"
+        "hake"
       ]
     },
     {
-      "id": "pollock",
-      "name": "Минтай",
-      "group": "fish",
-      "always_home": false,
-      "substitutes": [
-        "hake",
-        "cod"
-      ]
-    },
-    {
-      "id": "salmon",
-      "name": "Лосось",
+      "id": "canned-tuna",
+      "name": "Тунець у власному соку",
       "group": "fish",
       "always_home": false,
       "substitutes": []
@@ -200,27 +183,14 @@
       "name": "Яйця",
       "group": "eggs-dairy",
       "always_home": false,
-      "substitutes": [
-        "flax-seeds"
-      ]
+      "substitutes": []
     },
     {
       "id": "milk",
       "name": "Молоко",
       "group": "eggs-dairy",
       "always_home": false,
-      "substitutes": [
-        "plant-milk"
-      ]
-    },
-    {
-      "id": "plant-milk",
-      "name": "Рослинне молоко (вівсяне, соєве)",
-      "group": "eggs-dairy",
-      "always_home": false,
-      "substitutes": [
-        "milk"
-      ]
+      "substitutes": []
     },
     {
       "id": "kefir",
@@ -268,6 +238,24 @@
       ]
     },
     {
+      "id": "processed-cheese",
+      "name": "Плавлений сир",
+      "group": "eggs-dairy",
+      "always_home": false,
+      "substitutes": [
+        "hard-cheese"
+      ]
+    },
+    {
+      "id": "cream",
+      "name": "Вершки",
+      "group": "eggs-dairy",
+      "always_home": false,
+      "substitutes": [
+        "milk"
+      ]
+    },
+    {
       "id": "hard-cheese",
       "name": "Твердий сир",
       "group": "eggs-dairy",
@@ -282,31 +270,18 @@
       "substitutes": []
     },
     {
-      "id": "oat-flour",
-      "name": "Вівсяне борошно",
-      "group": "grains",
-      "always_home": false,
-      "substitutes": [
-        "wheat-flour"
-      ]
-    },
-    {
       "id": "wheat-flour",
       "name": "Пшеничне борошно",
       "group": "grains",
       "always_home": false,
-      "substitutes": [
-        "oat-flour"
-      ]
+      "substitutes": []
     },
     {
       "id": "semolina",
       "name": "Манна крупа",
       "group": "grains",
       "always_home": false,
-      "substitutes": [
-        "oat-flour"
-      ]
+      "substitutes": []
     },
     {
       "id": "rice",
@@ -327,6 +302,16 @@
       ]
     },
     {
+      "id": "millet",
+      "name": "Пшоно",
+      "group": "grains",
+      "always_home": false,
+      "substitutes": [
+        "rice",
+        "buckwheat"
+      ]
+    },
+    {
       "id": "pasta",
       "name": "Макарони",
       "group": "grains",
@@ -338,6 +323,13 @@
     {
       "id": "bread",
       "name": "Хліб",
+      "group": "grains",
+      "always_home": false,
+      "substitutes": []
+    },
+    {
+      "id": "starch",
+      "name": "Крохмаль",
       "group": "grains",
       "always_home": false,
       "substitutes": []
@@ -356,19 +348,7 @@
       "name": "Картопля",
       "group": "vegetables",
       "always_home": false,
-      "substitutes": [
-        "sweet-potato"
-      ]
-    },
-    {
-      "id": "sweet-potato",
-      "name": "Батат",
-      "group": "vegetables",
-      "always_home": false,
-      "substitutes": [
-        "potato",
-        "pumpkin"
-      ]
+      "substitutes": []
     },
     {
       "id": "carrot",
@@ -402,8 +382,7 @@
       "group": "vegetables",
       "always_home": false,
       "substitutes": [
-        "carrot",
-        "sweet-potato"
+        "carrot"
       ]
     },
     {
@@ -477,15 +456,6 @@
       ]
     },
     {
-      "id": "spinach",
-      "name": "Шпинат",
-      "group": "vegetables",
-      "always_home": false,
-      "substitutes": [
-        "broccoli"
-      ]
-    },
-    {
       "id": "garlic",
       "name": "Часник",
       "group": "vegetables",
@@ -518,6 +488,13 @@
       "substitutes": [
         "dill"
       ]
+    },
+    {
+      "id": "corn",
+      "name": "Кукурудза консервована",
+      "group": "vegetables",
+      "always_home": false,
+      "substitutes": []
     },
     {
       "id": "mushrooms",
@@ -555,6 +532,13 @@
         "apple",
         "banana"
       ]
+    },
+    {
+      "id": "avocado",
+      "name": "Авокадо",
+      "group": "fruits",
+      "always_home": false,
+      "substitutes": []
     },
     {
       "id": "blueberries",
@@ -622,24 +606,6 @@
       ]
     },
     {
-      "id": "chia",
-      "name": "Насіння чіа",
-      "group": "nuts",
-      "always_home": false,
-      "substitutes": [
-        "flax-seeds"
-      ]
-    },
-    {
-      "id": "flax-seeds",
-      "name": "Насіння льону",
-      "group": "nuts",
-      "always_home": false,
-      "substitutes": [
-        "chia"
-      ]
-    },
-    {
       "id": "sunflower-seeds",
       "name": "Насіння соняшнику",
       "group": "nuts",
@@ -656,27 +622,6 @@
       "substitutes": [
         "sunflower-seeds"
       ]
-    },
-    {
-      "id": "tahini",
-      "name": "Тахіні (кунжутна паста)",
-      "group": "nuts",
-      "always_home": false,
-      "substitutes": []
-    },
-    {
-      "id": "red-lentils",
-      "name": "Червона сочевиця",
-      "group": "legumes",
-      "always_home": false,
-      "substitutes": []
-    },
-    {
-      "id": "chickpeas",
-      "name": "Нут",
-      "group": "legumes",
-      "always_home": false,
-      "substitutes": []
     },
     {
       "id": "white-beans",
@@ -807,13 +752,6 @@
     {
       "id": "vinegar",
       "name": "Оцет",
-      "group": "spices",
-      "always_home": false,
-      "substitutes": []
-    },
-    {
-      "id": "soy-sauce",
-      "name": "Соєвий соус",
       "group": "spices",
       "always_home": false,
       "substitutes": []

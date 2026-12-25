@@ -1,6 +1,7 @@
-// Завантаження рецептів і продуктів.
+// Завантаження рецептів, продуктів і фото страв.
 // Спершу пробуємо справжню базу (data/recipes.json + data/products.json).
 // Якщо її ще немає або вона з помилкою — беремо тестові файли.
+// data/photos.json — необов'язковий: якщо є, фото звідти важливіші за фото в рецептах.
 
 import { CONFIG } from './config.js';
 
@@ -11,23 +12,35 @@ async function fetchJSON(url) {
   return res.json();
 }
 
-export async function loadData() {
+// Необов'язковий файл: немає або зламаний — просто null.
+async function fetchOptional(url) {
   try {
-    const [recipesDoc, productsDoc] = await Promise.all([
+    return await fetchJSON(url);
+  } catch (e) {
+    return null;
+  }
+}
+
+export async function loadData() {
+  const photosP = CONFIG.data.photos ? fetchOptional(CONFIG.data.photos) : Promise.resolve(null);
+  try {
+    const [recipesDoc, productsDoc, photosDoc] = await Promise.all([
       fetchJSON(CONFIG.data.recipes),
       fetchJSON(CONFIG.data.products),
+      photosP,
     ]);
     if (!Array.isArray(recipesDoc && recipesDoc.recipes) || !recipesDoc.recipes.length) throw new Error('у recipes.json немає рецептів');
     if (!Array.isArray(productsDoc && productsDoc.products)) throw new Error('у products.json немає продуктів');
-    return buildIndex(recipesDoc, productsDoc, false);
+    return buildIndex(recipesDoc, productsDoc, false, photosDoc);
   } catch (e) {
     console.info('Справжньої бази рецептів ще немає — показую тестові.', e.message);
   }
-  const [recipesDoc, productsDoc] = await Promise.all([
+  const [recipesDoc, productsDoc, photosDoc] = await Promise.all([
     fetchJSON(CONFIG.data.testRecipes),
     fetchJSON(CONFIG.data.testProducts),
+    photosP,
   ]);
-  return buildIndex(recipesDoc, productsDoc, true);
+  return buildIndex(recipesDoc, productsDoc, true, photosDoc);
 }
 
 function arr(v) {
@@ -38,10 +51,82 @@ function num(v) {
   return typeof v === 'number' && isFinite(v) ? v : null;
 }
 
-export function buildIndex(recipesDoc, productsDoc, isTest) {
+function str(v) {
+  return typeof v === 'string' ? v.trim() : '';
+}
+
+function isWeb(url) {
+  return /^https?:\/\/\S+$/i.test(url);
+}
+
+// Назва фотобанку за адресою (якщо в даних її не вказано).
+export function photoSource(url) {
+  if (/unsplash\.com/i.test(url)) return 'Unsplash';
+  if (/pexels\.com/i.test(url)) return 'Pexels';
+  if (/wikimedia\.org|wikipedia\.org/i.test(url)) return 'Wikimedia Commons';
+  return '';
+}
+
+// Фото: { url, author, page, source, license } або null.
+export function normPhoto(p) {
+  if (!p || typeof p !== 'object') return null;
+  const url = str(p.url);
+  if (!isWeb(url)) return null;
+  const page = str(p.page);
+  return {
+    url,
+    author: str(p.author),
+    page: isWeb(page) ? page : '',
+    source: str(p.source) || photoSource(url),
+    license: str(p.license),
+  };
+}
+
+// Підпис під фото: «Фото: {author} / {source}», для Wikimedia ще «, {license}».
+export function photoCredit(photo) {
+  if (!photo) return '';
+  const who = [photo.author, photo.source].filter(Boolean).join(' / ');
+  if (!who) return '';
+  const showLicense = photo.license && !/unsplash|pexels/i.test(photo.source);
+  return `Фото: ${who}${showLicense ? ', ' + photo.license : ''}`;
+}
+
+// Каталог добавок «за бажанням» (addons на верхньому рівні recipes.json).
+// Кожна добавка — на 1 порцію: { product, amount, unit, nutrition, gentle }.
+// Продукту немає в каталозі — добавку пропускаємо (інакше на кнопці був би id замість назви).
+function buildAddons(list, products, warnings) {
+  const addons = new Map();
+  const bad = new Set();
+  for (const a of arr(list)) {
+    if (!a || typeof a.product !== 'string' || !a.product) continue;
+    if (!products.has(a.product)) {
+      warnings.push(`добавка «${a.product}»: немає в каталозі продуктів`);
+      bad.add(a.product);
+      continue;
+    }
+    if (addons.has(a.product)) {
+      warnings.push(`добавка «${a.product}» записана двічі — беру першу`);
+      continue;
+    }
+    // Як і в рецептах: щадна лише та, що позначена gentle: true.
+    if (typeof a.gentle !== 'boolean') warnings.push(`добавка «${a.product}»: немає gentle — вважаю не щадною`);
+    const n = a.nutrition || {};
+    addons.set(a.product, {
+      product: a.product,
+      amount: num(a.amount),
+      unit: typeof a.unit === 'string' ? a.unit : '',
+      nutrition: { kcal: num(n.kcal), protein: num(n.protein), fat: num(n.fat), carbs: num(n.carbs) },
+      gentle: a.gentle === true,
+    });
+  }
+  return { addons, bad };
+}
+
+export function buildIndex(recipesDoc, productsDoc, isTest, photosDoc = null) {
   const warnings = [];
   const groups = arr(productsDoc.groups).filter((g) => g && g.id && g.name);
   const groupsById = new Map(groups.map((g) => [g.id, g]));
+  const photos = photosDoc && photosDoc.photos && typeof photosDoc.photos === 'object' ? photosDoc.photos : {};
 
   const products = new Map();
   for (const p of arr(productsDoc.products)) {
@@ -54,6 +139,8 @@ export function buildIndex(recipesDoc, productsDoc, isTest) {
       substitutes: arr(p.substitutes).filter((s) => typeof s === 'string'),
     });
   }
+
+  const { addons, bad: badAddons } = buildAddons(recipesDoc.addons, products, warnings);
 
   const recipes = [];
   for (const r of arr(recipesDoc.recipes)) {
@@ -78,17 +165,31 @@ export function buildIndex(recipesDoc, productsDoc, isTest) {
       });
     }
     const n = r.nutrition_per_serving || {};
+    const id = String(r.id);
+    // Добавки, які пасують саме до цієї страви (id з каталогу addons).
+    const recipeAddons = [];
+    for (const pid of arr(r.addons)) {
+      const a = addons.get(pid);
+      if (a) {
+        if (!recipeAddons.includes(a)) recipeAddons.push(a);
+      } else if (!badAddons.has(pid)) {
+        warnings.push(`${id}: добавки «${pid}» немає в каталозі addons`);
+      }
+    }
     recipes.push({
-      id: String(r.id),
+      id,
       title: String(r.title),
       meals: arr(r.meals),
+      course: r.course === 'first' ? 'first' : 'second',   // немає поля — «друге»
       style: arr(r.style),
       gentle: r.gentle === true,
       time: num(r.time_min),
       servings: num(r.servings) && r.servings > 0 ? r.servings : 1,
       nutrition: { kcal: num(n.kcal), protein: num(n.protein), fat: num(n.fat), carbs: num(n.carbs) },
-      photo: r.photo && typeof r.photo.url === 'string' ? { url: r.photo.url, author: r.photo.author || '', page: r.photo.page || '' } : null,
+      // фото з photos.json — важливіше; null там означає «без фото» (заставка)
+      photo: photos[id] === null ? null : normPhoto(photos[id]) || normPhoto(r.photo),
       ingredients,
+      addons: recipeAddons,
       steps: arr(r.steps).filter((s) => typeof s === 'string' && s.trim()),
       source: r.source && typeof r.source.url === 'string' ? { name: r.source.name || 'Джерело', url: r.source.url } : null,
       addedBy: r.added_by === 'nastya' ? 'nastya' : 'base',
@@ -105,6 +206,7 @@ export function buildIndex(recipesDoc, productsDoc, isTest) {
     groups,
     groupsById,
     products,
+    addons,
     recipes,
     byId: new Map(recipes.map((r) => [r.id, r])),
     isTest,

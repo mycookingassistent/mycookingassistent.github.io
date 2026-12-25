@@ -1,23 +1,28 @@
-// Вибір продуктів по групах — для «їм / не їм» і для «є вдома» (холодильник).
+// Вибір продуктів по групах — для «що я не їм» і для «що є вдома» (холодильник).
+// Усі продукти спершу сірі; натиснутий підсвічується: «не їм» — червоним з ✕,
+// «є вдома» — зеленим з ✓. Що саме зберігається, не змінилося: список «не їм» і список «вдома».
 
 import { h, icon, layerHeader, toast, fill } from '../ui.js';
 import { haptic, confirmDialog } from '../tg.js';
 import { state, setEats, setHome, replaceHome } from '../state.js';
 import { plural } from '../logic.js';
 
-// products — масив продуктів для показу; selected — Set вибраних id (змінюється на місці).
-// variant: 'eat' (позначено = їм) або 'home' (позначено = є вдома).
-export function productPicker({ products, selected, variant, onChange }) {
+// products — масив продуктів для показу; marked — Set позначених id (змінюється на місці):
+// variant 'eat' — позначено = НЕ їм; variant 'home' — позначено = є вдома.
+export function productPicker({ products, marked, variant, onChange }) {
   const root = h('div', { class: 'picker' });
   const groups = [...state.data.groups];
   const known = new Set(groups.map((g) => g.id));
   if (products.some((p) => !known.has(p.group))) groups.push({ id: '', name: 'Інше', emoji: '🧺' });
 
-  const markIcon = (on) => icon(on ? 'check' : variant === 'eat' ? 'x' : 'plus', 'chip__mark');
+  const onIcon = variant === 'eat' ? 'x' : 'check';
+  const markIcon = (on) => icon(on ? onIcon : 'ring', 'chip__mark');
+  const label = (p, on) => `${p.name}: ${on ? (variant === 'eat' ? 'не їм' : 'є вдома') : 'не позначено'}`;
 
-  function setChip(chip, on) {
+  function setChip(chip, p, on) {
     chip.classList.toggle('is-on', on);
     chip.setAttribute('aria-pressed', String(on));
+    chip.setAttribute('aria-label', label(p, on));
     chip.firstChild.replaceWith(markIcon(on));
   }
 
@@ -28,20 +33,20 @@ export function productPicker({ products, selected, variant, onChange }) {
     const chips = [];
     const groupBtn = h('button', { class: 'link-btn', type: 'button' });
     const drawGroupBtn = () => {
-      const all = items.every((p) => selected.has(p.id));
-      groupBtn.textContent = all ? 'Зняти всі' : 'Позначити всі';
+      groupBtn.textContent = items.every((p) => marked.has(p.id)) ? 'Зняти всі' : 'Позначити всі';
     };
     for (const p of items) {
-      const on = selected.has(p.id);
+      const on = marked.has(p.id);
       const chip = h('button', {
         class: `chip chip--${variant}` + (on ? ' is-on' : ''),
         type: 'button',
         'aria-pressed': String(on),
+        'aria-label': label(p, on),
         'data-name': p.name.toLowerCase(),
         onclick: () => {
-          const now = !selected.has(p.id);
-          if (now) selected.add(p.id); else selected.delete(p.id);
-          setChip(chip, now);
+          const now = !marked.has(p.id);
+          if (now) marked.add(p.id); else marked.delete(p.id);
+          setChip(chip, p, now);
           drawGroupBtn();
           haptic('select');
           onChange(p.id, now);
@@ -50,11 +55,11 @@ export function productPicker({ products, selected, variant, onChange }) {
       chips.push(chip);
     }
     groupBtn.addEventListener('click', () => {
-      const makeOn = !items.every((p) => selected.has(p.id));
+      const makeOn = !items.every((p) => marked.has(p.id));
       items.forEach((p, i) => {
-        if (selected.has(p.id) === makeOn) return;
-        if (makeOn) selected.add(p.id); else selected.delete(p.id);
-        setChip(chips[i], makeOn);
+        if (marked.has(p.id) === makeOn) return;
+        if (makeOn) marked.add(p.id); else marked.delete(p.id);
+        setChip(chips[i], p, makeOn);
         onChange(p.id, makeOn);
       });
       drawGroupBtn();
@@ -99,6 +104,15 @@ export function productPicker({ products, selected, variant, onChange }) {
   return root;
 }
 
+// Одне речення над списком: що натискати і яким кольором стане продукт.
+export function tapHint(variant) {
+  return variant === 'eat'
+    ? h('p', { class: 'tap-hint' }, 'Натисніть на продукти, яких не їсте, — вони стануть ',
+      h('b', { class: 'tap-hint__mark tap-hint__mark--eat' }, 'червоними ✕'), '.')
+    : h('p', { class: 'tap-hint' }, 'Натисніть на продукти, які зараз є вдома, — вони стануть ',
+      h('b', { class: 'tap-hint__mark tap-hint__mark--home' }, 'зеленими ✓'), '.');
+}
+
 // Продукти, які показуємо: без «завжди вдома»; для холодильника — лише ті, що людина їсть.
 export function pickerProducts(variant, notEat = state.notEat) {
   return [...state.data.products.values()].filter((p) => !p.always_home && (variant === 'eat' || !notEat.has(p.id)));
@@ -110,25 +124,24 @@ export function pickerLayer(app, variant) {
 
   function draw() {
     const products = pickerProducts(variant);
-    const selected = variant === 'eat'
-      ? new Set(products.filter((p) => !state.notEat.has(p.id)).map((p) => p.id))
-      : new Set(products.filter((p) => state.home.has(p.id)).map((p) => p.id));
+    const source = variant === 'eat' ? state.notEat : state.home;
+    const marked = new Set(products.filter((p) => source.has(p.id)).map((p) => p.id));
 
     const counter = h('p', { class: 'picker__count' });
     const drawCounter = () => {
-      const n = variant === 'eat' ? products.length - selected.size : selected.size;
+      const n = marked.size;
       const word = plural(n, ['продукт', 'продукти', 'продуктів']);
-      if (variant === 'eat') counter.textContent = n ? `Не їм: ${n} ${word}` : 'Їм усе';
+      if (variant === 'eat') counter.textContent = n ? `Не їм: ${n} ${word}` : 'Нічого не позначено — значить, їм усе';
       else counter.textContent = n ? `Вдома: ${n} ${word}` : 'Поки нічого не позначено';
     };
     drawCounter();
 
     const picker = productPicker({
       products,
-      selected,
+      marked,
       variant,
       onChange: (id, on) => {
-        if (variant === 'eat') setEats(id, on); else setHome(id, on);
+        if (variant === 'eat') setEats(id, !on); else setHome(id, on);
         drawCounter();
       },
     });
@@ -145,11 +158,12 @@ export function pickerLayer(app, variant) {
       },
     }, 'Очистити');
 
-    fill(el, 
-      layerHeader(variant === 'eat' ? 'Що я їм' : 'Що є вдома', () => app.back(), clearBtn),
+    fill(el,
+      layerHeader(variant === 'eat' ? 'Що я не їм' : 'Що є вдома', () => app.back(), clearBtn),
       h('p', { class: 'lead' }, variant === 'eat'
-        ? 'Позначене — «їм». Зніміть позначку з того, що не їсте: такі страви сховаємо або підкажемо заміну.'
-        : 'Позначте, що зараз є в холодильнику й на полиці. Сіль, вода й олія — завжди «є».'),
+        ? 'Страви з такими продуктами сховаємо або підкажемо заміну.'
+        : 'Покажемо, що приготувати саме з цього. Сіль, вода й олія — завжди «є».'),
+      tapHint(variant),
       counter,
       picker);
   }

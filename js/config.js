@@ -8,11 +8,15 @@ export const CONFIG = {
 
   // Скільки страв показувати в добірці на вкладці «Що приготувати».
   batchSize: 5,
+  // На вкладці «Обід» — скільки страв у кожному розділі («Перше» і «Друге»).
+  batchSizeCourse: 3,
 
   // Файли з рецептами. Якщо справжньої бази ще немає — беремо тестову.
+  // photos — фото страв (необов'язковий файл; якщо його немає, беремо фото з рецептів).
   data: {
     recipes: 'data/recipes.json',
     products: 'data/products.json',
+    photos: 'data/photos.json',
     testRecipes: 'data/test-recipes.json',
     testProducts: 'data/test-products.json',
   },

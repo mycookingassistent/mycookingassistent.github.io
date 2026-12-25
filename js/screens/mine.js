@@ -171,7 +171,7 @@ export function myFormLayer(app, existing) {
 
   const mealChips = h('div', { class: 'chips' }, MEALS.map((m) => {
     const chip = h('button', {
-      class: 'chip chip--home' + (meals.has(m.id) ? ' is-on' : ''),
+      class: 'chip chip--meal' + (meals.has(m.id) ? ' is-on' : ''),
       type: 'button',
       'aria-pressed': String(meals.has(m.id)),
       onclick: () => {

@@ -1,13 +1,14 @@
-// Головний екран «Що приготувати»: вкладки прийомів їжі, два режими підбору,
-// список «бракує 1–2» і кнопка «інші варіанти».
+// Головний екран «Що приготувати»: кнопка «Що приготувати саме зараз?», вкладки прийомів їжі,
+// два режими підбору, список «бракує 1–2» і кнопка «інші варіанти». Обід — «Перше» і «Друге».
 
 import { h, icon, segmented, emptyState, fill } from '../ui.js';
 import { haptic } from '../tg.js';
 import { state, setMode } from '../state.js';
-import { MEALS, STYLES, GOALS, selectForMeal, currentBatch, nextBatch, plural } from '../logic.js';
+import { MEALS, STYLES, GOALS, COURSES, splitsCourses, selectForMeal, currentBatch, nextBatch, plural } from '../logic.js';
 import { ctx, recipeCard, missingRow } from '../cards.js';
 import { CONFIG } from '../config.js';
 import { pickerLayer } from './picker.js';
+import { nowLayer } from './now.js';
 
 function greeting() {
   const hr = new Date().getHours();
@@ -61,23 +62,25 @@ export function renderCook(app) {
     { value: 'home', label: 'З того, що є вдома' },
   ], state.ui.mode, (v) => { setMode(v); drawList(); }, 'seg--mode');
 
-  function batchFor(key, pool, kind) {
+  // Розділ списку: увесь прийом їжі або (на обіді) «Перше» / «Друге».
+  function section(meal, mode, course, size) {
+    const res = selectForMeal(state.data.recipes, ctx(), meal, mode, course ? course.id : null);
+    const key = `${meal}|${mode}|${course ? course.id : 'all'}`;
+    const canPool = res.can.map((e) => e.recipe.id);
+    const missPool = res.miss.map((e) => e.recipe.id);
     const b = s.batches[key] || (s.batches[key] = {});
-    b[kind] = currentBatch(pool, b[kind], CONFIG.batchSize);
-    return b[kind];
+    b.can = currentBatch(canPool, b.can, size);
+    b.miss = currentBatch(missPool, b.miss, size);
+    return { course, res, b, canPool, missPool, evalById: new Map([...res.can, ...res.miss].map((e) => [e.recipe.id, e])) };
   }
 
   function drawList() {
     const meal = s.meal;
     const mode = state.ui.mode;
-    const res = selectForMeal(state.data.recipes, ctx(), meal, mode);
-    const key = `${meal}|${mode}`;
-    const canPool = res.can.map((e) => e.recipe.id);
-    const missPool = res.miss.map((e) => e.recipe.id);
-    const evalById = new Map([...res.can, ...res.miss].map((e) => [e.recipe.id, e]));
-    const canIds = batchFor(key, canPool, 'can');
-    const missIds = batchFor(key, missPool, 'miss');
     const homeMode = mode === 'home';
+    const split = splitsCourses(state.data.recipes, meal);
+    const size = split ? CONFIG.batchSizeCourse : CONFIG.batchSize;
+    const sections = split ? COURSES.map((c) => section(meal, mode, c, size)) : [section(meal, mode, null, size)];
     const parts = [];
 
     if (homeMode) {
@@ -90,36 +93,26 @@ export function renderCook(app) {
         h('span', { class: 'fridge-row__action' }, 'Змінити', icon('chevron'))));
     }
 
-    const totalShown = canIds.length + missIds.length;
+    const totalShown = sections.reduce((n, x) => n + x.b.can.length + x.b.miss.length, 0);
     if (!totalShown) {
-      parts.push(emptyFor(res, homeMode, app));
+      parts.push(emptyFor(mergeStats(sections), homeMode, app));
     } else {
-      if (canIds.length) {
-        parts.push(h('h2', { class: 'h2' },
-          homeMode ? 'Можна готувати' : 'Пропозиції',
-          h('span', { class: 'h2__count' }, countText(canIds.length, canPool.length))));
-        for (const id of canIds) parts.push(recipeCard(evalById.get(id), app, { homeMode }));
-      } else if (homeMode) {
-        parts.push(h('div', { class: 'banner' }, icon('info'),
-          h('span', {}, 'Повністю з того, що є вдома, поки нічого не виходить — але дечого бракує зовсім трохи.')));
+      if (split) {
+        for (const sec of sections) parts.push(...courseSection(sec, homeMode, app));
+      } else {
+        parts.push(...plainSection(sections[0], homeMode, app));
       }
 
-      if (missIds.length) {
-        parts.push(h('h2', { class: 'h2' }, 'Бракує 1–2 продуктів',
-          h('span', { class: 'h2__count' }, countText(missIds.length, missPool.length))));
-        parts.push(h('p', { class: 'section-note' }, 'Докупіть зовсім трохи — і можна готувати.'));
-        for (const id of missIds) parts.push(missingRow(evalById.get(id), app));
-      }
-
-      // «Інші варіанти» перемішує обидва списки.
-      if (canPool.length + missPool.length > 1) {
+      // «Інші варіанти» перемішує всі списки на вкладці.
+      if (sections.reduce((n, x) => n + x.canPool.length + x.missPool.length, 0) > 1) {
         parts.push(h('button', {
           class: 'btn btn--card shuffle-btn',
           type: 'button',
           onclick: () => {
-            const b = s.batches[key];
-            b.can = nextBatch(canPool, b.can, CONFIG.batchSize);
-            b.miss = nextBatch(missPool, b.miss, CONFIG.batchSize);
+            for (const x of sections) {
+              x.b.can = nextBatch(x.canPool, x.b.can, size);
+              x.b.miss = nextBatch(x.missPool, x.b.miss, size);
+            }
             haptic('light');
             drawList();
             app.scrollToEl(listWrap);
@@ -141,9 +134,64 @@ export function renderCook(app) {
     h('h1', { class: 'title' }, 'Що приготувати?'),
     h('button', { class: 'profile-pill', type: 'button', onclick: () => app.showTab('profile') },
       h('span', {}, profileSummary()), icon('edit')),
+    h('button', { class: 'now-btn', type: 'button', onclick: () => app.push(nowLayer(app)) },
+      h('span', { class: 'now-btn__icon', 'aria-hidden': 'true' }, '🎲'),
+      h('span', { class: 'now-btn__text' },
+        h('span', { class: 'now-btn__title' }, 'Що приготувати саме зараз?'),
+        h('span', { class: 'now-btn__sub' }, 'Випадкова страва з усієї бази під ваш профіль')),
+      icon('chevron', 'now-btn__chev')),
     mealTabs,
     modeSwitch,
     listWrap);
+}
+
+// Звичайна вкладка: «Пропозиції» / «Можна готувати» і «Бракує 1–2 продуктів».
+function plainSection(sec, homeMode, app) {
+  const { b, canPool, missPool, evalById } = sec;
+  const parts = [];
+  if (b.can.length) {
+    parts.push(h('h2', { class: 'h2' },
+      homeMode ? 'Можна готувати' : 'Пропозиції',
+      h('span', { class: 'h2__count' }, countText(b.can.length, canPool.length))));
+    for (const id of b.can) parts.push(recipeCard(evalById.get(id), app, { homeMode }));
+  } else if (homeMode) {
+    parts.push(h('div', { class: 'banner' }, icon('info'),
+      h('span', {}, 'Повністю з того, що є вдома, поки нічого не виходить — але дечого бракує зовсім трохи.')));
+  }
+  if (b.miss.length) {
+    parts.push(h('h2', { class: 'h2' }, 'Бракує 1–2 продуктів',
+      h('span', { class: 'h2__count' }, countText(b.miss.length, missPool.length))));
+    parts.push(h('p', { class: 'section-note' }, 'Докупіть зовсім трохи — і можна готувати.'));
+    for (const id of b.miss) parts.push(missingRow(evalById.get(id), app));
+  }
+  return parts;
+}
+
+// Обід: розділ «Перше» або «Друге».
+function courseSection(sec, homeMode, app) {
+  const { course, res, b, canPool, missPool, evalById } = sec;
+  const parts = [h('h2', { class: 'h2' }, course.name,
+    b.can.length > 0 && h('span', { class: 'h2__count' }, countText(b.can.length, canPool.length)))];
+  if (!b.can.length && !b.miss.length) {
+    let text = 'Під ваш профіль тут поки нічого немає.';
+    if (!res.stats.forMeal) text = 'Тут поки порожньо — скоро додамо.';
+    else if (homeMode && res.stats.visible) text = 'З того, що є вдома, поки нічого не виходить — навіть якщо докупити 1–2 продукти.';
+    parts.push(h('p', { class: 'section-note course-empty' }, icon('info'), text));
+    return parts;
+  }
+  for (const id of b.can) parts.push(recipeCard(evalById.get(id), app, { homeMode }));
+  if (b.miss.length) {
+    parts.push(h('h3', { class: 'h3' }, 'Бракує 1–2 продуктів',
+      h('span', { class: 'h2__count' }, countText(b.miss.length, missPool.length))));
+    for (const id of b.miss) parts.push(missingRow(evalById.get(id), app));
+  }
+  return parts;
+}
+
+function mergeStats(sections) {
+  const st = { forMeal: 0, profileOut: 0, blockedOut: 0, visible: 0 };
+  for (const x of sections) for (const k of Object.keys(st)) st[k] += x.res.stats[k] || 0;
+  return { stats: st };
 }
 
 function countText(shown, total) {

@@ -64,6 +64,8 @@ const ICONS = {
   skip: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>',
   alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  ring: '<circle cx="12" cy="12" r="7.5"/>',
+  dice: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/>',
 };
 
 export function icon(name, cls = '') {
@@ -201,28 +203,48 @@ export function sizedPhoto(url, width) {
       if (!u.searchParams.has('cs')) u.searchParams.set('cs', 'tinysrgb');
       return u.toString();
     }
+    if (u.hostname === 'upload.wikimedia.org') return wikimediaThumb(u, width) || url;
   } catch (e) { /* лишаємо як є */ }
   return url;
 }
 
-export function photoService(url) {
-  if (/unsplash\.com/i.test(url)) return 'Unsplash';
-  if (/pexels\.com/i.test(url)) return 'Pexels';
-  return '';
+// Wikimedia Commons: замість оригіналу (буває кілька мегабайт) — зменшена копія стандартної ширини.
+// …/wikipedia/commons/a/ab/Назва.jpg → …/wikipedia/commons/thumb/a/ab/Назва.jpg/960px-Назва.jpg
+// Якщо в даних уже зменшена копія — для маленьких карток беремо ще меншу (більшу — ні).
+const WIKI_WIDTHS = [250, 330, 500, 960, 1280, 1920];
+function wikimediaThumb(u, width) {
+  const w = WIKI_WIDTHS.find((x) => x >= width * 0.9) || WIKI_WIDTHS[WIKI_WIDTHS.length - 1];
+  const t = u.pathname.match(/^(\/wikipedia\/[^/]+\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/[^/]+)\/(\d+)px-([^/]+)$/i);
+  if (t) return w < Number(t[2]) ? `${u.origin}${t[1]}/${w}px-${t[3]}` : null;
+  const m = u.pathname.match(/^\/wikipedia\/([^/]+)\/([0-9a-f])\/([0-9a-f]{2})\/([^/]+\.(?:jpe?g|png))$/i);
+  if (!m) return null;
+  return `${u.origin}/wikipedia/${m[1]}/thumb/${m[2]}/${m[3]}/${m[4]}/${w}px-${m[4]}`;
 }
 
 // Фото рецепта; якщо його немає або воно не завантажилось — гарна заставка.
 export function media(recipe, emoji, { width = 800, small = false } = {}) {
   const ph = () => placeholder(recipe.id, emoji, small);
   if (!recipe.photo || !isWebUrl(recipe.photo.url)) return ph();
+  const original = recipe.photo.url;
+  const src = sizedPhoto(original, width);
   const img = h('img', {
-    src: sizedPhoto(recipe.photo.url, width),
+    src,
     alt: '',
     loading: 'lazy',
     decoding: 'async',
     referrerpolicy: 'no-referrer',
   });
-  img.addEventListener('error', () => img.replaceWith(ph()), { once: true });
+  // Зменшена копія Wikimedia не вийшла (буває, якщо оригінал менший) — пробуємо посилання з даних.
+  let triedOriginal = !/upload\.wikimedia\.org/i.test(original) || src === original;
+  img.addEventListener('error', function onError() {
+    if (!triedOriginal) {
+      triedOriginal = true;
+      img.src = original;
+      return;
+    }
+    img.removeEventListener('error', onError);
+    img.replaceWith(ph());
+  });
   return img;
 }
 

@@ -73,7 +73,7 @@ export function renderProfile(app) {
 
     h('p', { class: 'section-label' }, 'Продукти'),
     h('div', { class: 'list' },
-      row('Що я їм', notEatCount ? `не їм: ${notEatCount}` : 'усе', () => app.push(pickerLayer(app, 'eat')), 'bowl'),
+      row('Що я не їм', notEatCount ? `${notEatCount} ${plural(notEatCount, ['продукт', 'продукти', 'продуктів'])}` : 'їм усе', () => app.push(pickerLayer(app, 'eat')), 'bowl'),
       row('Що є вдома', homeCount ? `${homeCount} ${plural(homeCount, ['продукт', 'продукти', 'продуктів'])}` : 'не позначено', () => app.push(pickerLayer(app, 'home')), 'fridge')),
 
     h('p', { class: 'section-label' }, 'Дані'),
@@ -100,5 +100,12 @@ export function renderProfile(app) {
         },
       }, icon('trash'), 'Видалити всі мої дані')),
 
-    h('p', { class: 'footer-note' }, 'Мої рецепти · версія 1'));
+    h('p', { class: 'footer-note' }, `Мої рецепти · версія ${codeVersion()}`));
+}
+
+// Номер версії — той самий «?v=…», що в index.html (так видно, чи Telegram показує свіжу версію).
+function codeVersion() {
+  const s = document.querySelector('script[type="module"][src*="app.js"]');
+  const m = s && /[?&]v=([^&]+)/.exec(s.getAttribute('src'));
+  return m ? m[1] : '1';
 }

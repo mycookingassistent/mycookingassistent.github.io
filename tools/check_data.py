@@ -14,7 +14,13 @@
   4. у «щадних» рецептах (gentle: true) немає заборонених продуктів і способів готування
      (за правилами з docs/PLAN.md — наскільки це можна перевірити за назвами й словами);
   5. калорії схожі на суму білків, жирів і вуглеводів;
-  6. друкує, скільки рецептів на кожен прийом їжі, скільки щадних і звичайних.
+  6. поле course: у кожного обіду й вечері — «first» (перше, суп) або «second» (друге);
+  7. у каталозі немає «некласичних» продуктів (нут, минтай, батат тощо — див. NON_CLASSIC_PRODUCTS);
+  8. якщо поруч є photos.json — його ключі це справжні id рецептів, у кожного фото є url, author і page;
+  9. добавки «за бажанням» (верхній рівень addons у recipes.json): кожна має продукт із каталогу, кількість,
+     одиницю, nutrition (ккал, білки, жири, вуглеводи) і gentle; у рецептах поле addons — лише id з цього каталогу;
+ 10. у текстах рецептів немає вилучених «некласичних» продуктів (льон, минтай, нут тощо);
+ 11. друкує, скільки рецептів на кожен прийом їжі (обід — окремо перші й другі), скільки щадних і звичайних.
 
 Код завершення 0 — помилок немає, 1 — є помилки (їх список видно вище).
 Попередження (⚠) — підказки, вони не заважають.
@@ -31,8 +37,31 @@ DEFAULT_PRODUCTS = ROOT / "data" / "products.json"
 MEALS = {"breakfast": "Сніданок", "lunch": "Обід", "dinner": "Вечеря", "snack": "Перекус"}
 STYLES = {"pp": "ПП", "regular": "Звичайні"}
 UNITS = ["г", "мл", "шт", "ст. л.", "ч. л.", "дрібка", "за смаком"]
+ADDON_UNITS = ["г", "мл", "шт", "ст. л.", "ч. л."]       # добавка має конкретну кількість
+ADDON_KEYS = {"product", "amount", "unit", "nutrition", "gentle"}
+NUTRITION_KEYS = ("kcal", "protein", "fat", "carbs")
 ADDED_BY = {"base", "nastya"}
+COURSES = {"first": "перші", "second": "другі"}      # поле course: для обідів і вечер
+SOUP_WORDS = ("суп", "борщ", "щі", "юшка", "уха", "бульйон")
+PHOTO_SOURCES = {"Unsplash", "Pexels", "Wikimedia Commons"}
+
+# Продукти, яких немає в каталозі: не класичні (не лежать у кожному українському супермаркеті
+# і не готуються щодня). Якщо хтось їх додасть знову — скрипт зупинить.
+NON_CLASSIC_PRODUCTS = {
+    "chickpeas": "нут", "pollock": "минтай", "sweet-potato": "батат", "red-lentils": "червона сочевиця",
+    "lentils": "сочевиця", "chia": "чіа", "flax-seeds": "льон", "tahini": "тахіні",
+    "plant-milk": "рослинне молоко", "oat-milk": "вівсяне молоко", "soy-milk": "соєве молоко",
+    "almond-milk": "мигдальне молоко", "oat-flour": "вівсяне борошно", "turkey-mince": "фарш з індички",
+    "salmon": "лосось", "spinach": "шпинат", "soy-sauce": "соєвий соус", "quinoa": "кіноа",
+    "couscous": "кускус", "bulgur": "булгур", "tofu": "тофу", "kale": "кейл",   # авокадо дозволено з 25.12: добавка до сніданків
+    "arugula": "руккола", "hummus": "хумус", "protein-powder": "протеїн", "coconut-milk": "кокосове молоко",
+}
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+# Слова в назвах, кроках і примітках, що вказують на вилучені «некласичні» продукти (лишились після заміни)
+NON_CLASSIC_WORDS = re.compile(
+    r"\bльон\w*|\bминта\w*|\bбатат\w*|\bнут(?:у|ом|і|и)?\b|\bшпинат\w*|\bчіа\b|\bтахін\w*|\bсоєв\w*|\bлосос\w*"
+    r"|\bсочевиц\w*|рослинн\w+\s+молок\w*|вівсян\w+\s+борошн\w*|фарш\w*\s+(?:з\s+)?індичк\w*|індич\w+\s+фарш\w*"
+    r"|\bкіноа\b|\bкускус\w*|\bбулгур\w*|\bтофу\b", re.IGNORECASE)
 
 # --- Правила «щадне» (docs/PLAN.md) ---------------------------------------------------
 
@@ -72,7 +101,7 @@ GENTLE_FORBIDDEN_PRODUCTS = {
     "pork": "жирна свинина",
     "lard": "сало",
     "bacon": "копчене",
-    "ham": "копчене",
+    # шинка варена не заборонена (добавка до сніданків, рішення 25.12); копчену ловить слово «копчен»
     "sausage": "копчене/ковбаса",
     "smoked-sausage": "копчене",
     "pickles": "мариноване",
@@ -109,7 +138,7 @@ GENTLE_BAD_WORDS = [
     (r"газован|алкогол|\bпиво\b|\bвино\b|коньяк|горілк", "газоване/алкоголь"),
     (r"сир(а|ої|у|ій|им)\s+цибул|сир(ий|ого|им)\s+часник", "сира цибуля/часник"),
     (r"часник", "часник"),
-    (r"\bсал(о|а|у|ом)\b|свинин|бекон|ковбас|сосиск|\bшинк(а|и|і|у|ою)\b", "жирне/копчене м'ясо"),
+    (r"\bсал(о|а|у|ом)\b|свинин|бекон|ковбас|сосиск", "жирне/копчене м'ясо"),
     (r"зі шкірою|зі шкіркою", "шкіра птиці"),
 ]
 NEGATIONS = re.compile(r"(?:^|[\s(,;—-])(без|не|нічого не|ні|замість)(?=[\s,;)])", re.IGNORECASE)
@@ -201,6 +230,8 @@ def check_products(doc):
             err(w, "немає id")
             continue
         w = f"продукт «{pid}»"
+        if pid in NON_CLASSIC_PRODUCTS:
+            err(w, f"некласичний продукт ({NON_CLASSIC_PRODUCTS[pid]}): у каталозі лишаємо лише те, що є в кожному українському супермаркеті й що готують щодня")
         if not ID_RE.match(pid):
             err(w, "id має бути латиницею, малими літерами, через дефіс")
         if pid in products:
@@ -278,6 +309,65 @@ def check_gentle(rid, r, products):
             err(w, f"{where}: «…{frag}…» — {what}")
 
 
+# --- Добавки «за бажанням» -------------------------------------------------------------------
+
+def check_addons(doc, products):
+    """Каталог добавок на верхньому рівні recipes.json: поле addons — список об'єктів
+    {product, amount, unit, nutrition{kcal, protein, fat, carbs}, gentle}. Назву беремо з products.json."""
+    addons = {}
+    if not isinstance(doc, dict) or "addons" not in doc:
+        return addons
+    al = doc["addons"]
+    if not isinstance(al, list) or not al:
+        err("recipes.json, addons", "має бути непорожнім списком об'єктів (або приберіть поле)")
+        return addons
+    for i, a in enumerate(al):
+        w = f"добавка №{i + 1}"
+        if not isinstance(a, dict):
+            err(w, "має бути об'єкт")
+            continue
+        pid = a.get("product")
+        if not is_str(pid) or pid not in products:
+            err(w, f"product «{pid}» немає в каталозі products.json (спершу додайте продукт)")
+            continue
+        w = f"добавка «{pid}»"
+        if pid in addons:
+            err(w, "добавка повторюється")
+        for k in a:
+            if k not in ADDON_KEYS:
+                err(w, f"зайве поле «{k}» (є: {', '.join(sorted(ADDON_KEYS))})")
+        amount, unit = a.get("amount"), a.get("unit")
+        if not (is_num(amount) and amount > 0):
+            err(w, "amount має бути числом більше 0")
+        if unit not in ADDON_UNITS:
+            err(w, f"unit «{unit}» не дозволено (є: {', '.join(ADDON_UNITS)})")
+        n = a.get("nutrition")
+        if not isinstance(n, dict):
+            err(w, "немає nutrition {kcal, protein, fat, carbs} — на вказану кількість")
+        else:
+            ok = True
+            for k in NUTRITION_KEYS:
+                if not (is_int(n.get(k)) and n[k] >= 0):
+                    err(w, f"nutrition.{k} має бути цілим числом ≥ 0")
+                    ok = False
+            for k in n:
+                if k not in NUTRITION_KEYS:
+                    err(w, f"зайве поле nutrition.{k}")
+            if ok:
+                est = 4 * n["protein"] + 9 * n["fat"] + 4 * n["carbs"]
+                if abs(est - n["kcal"]) > max(15, 0.25 * n["kcal"]):
+                    warn(w, f"калорії ({n['kcal']}) не сходяться з БЖВ (за ними ≈ {est})")
+        if not isinstance(a.get("gentle"), bool):
+            err(w, "gentle має бути true або false")
+        elif a["gentle"] is True:
+            if pid in GENTLE_FORBIDDEN_PRODUCTS:
+                err(w, f"gentle: true, але за правилами «щадне» це заборонено: {GENTLE_FORBIDDEN_PRODUCTS[pid]}")
+            if products[pid].get("group") in GENTLE_FORBIDDEN_GROUPS:
+                err(w, f"gentle: true, але група продукту заборонена у «щадних»: {GENTLE_FORBIDDEN_GROUPS[products[pid]['group']]}")
+        addons[pid] = a
+    return addons
+
+
 # --- Рецепти ----------------------------------------------------------------------------
 
 def check_photo(w, photo):
@@ -296,9 +386,11 @@ def check_photo(w, photo):
         err(w, "page має вести на сторінку фото на unsplash.com або pexels.com")
 
 
-def check_recipes(doc, products):
+def check_recipes(doc, products, addons):
     recipes = []
-    counts = {"meals": {m: 0 for m in MEALS}, "styles": {s: 0 for s in STYLES}, "gentle": 0, "regular": 0}
+    counts = {"meals": {m: 0 for m in MEALS}, "styles": {s: 0 for s in STYLES}, "gentle": 0, "regular": 0,
+              "courses": {m: {"first": 0, "second": 0} for m in ("lunch", "dinner")},
+              "with_addons": 0, "addon_use": {a: 0 for a in addons}}
     if not isinstance(doc, dict):
         err("recipes.json", "на верхньому рівні має бути об'єкт {…}")
         return recipes, counts
@@ -344,6 +436,20 @@ def check_recipes(doc, products):
         for s in style:
             if s not in STYLES:
                 err(w, f"стиль «{s}» не дозволено (є: {', '.join(STYLES)})")
+        course = r.get("course")
+        if any(m in ("lunch", "dinner") for m in meals):
+            if course not in COURSES:
+                err(w, "для обіду чи вечері потрібне поле course: «first» (перше, суп) або «second» (друге)")
+            else:
+                # слово шукаємо з початку слова, щоб «сухарях» не вважалося «уха»
+                title_low = str(r.get("title", "")).lower()
+                is_soup = any(re.search(r"(?<![а-яіїєґ'’])" + re.escape(word), title_low) for word in SOUP_WORDS)
+                if is_soup and course != "first":
+                    warn(w, "у назві суп чи борщ, а course не «first»")
+                if course == "first" and not is_soup:
+                    warn(w, "course «first», але в назві немає слова «суп», «борщ» тощо")
+        elif course is not None:
+            err(w, "поле course доречне лише в обідів і вечер")
         if not isinstance(r.get("gentle"), bool):
             err(w, "gentle має бути true або false")
         if not (is_int(r.get("time_min")) and r["time_min"] > 0):
@@ -436,6 +542,37 @@ def check_recipes(doc, products):
                 elif len(s) > 400:
                     warn(w, f"крок {k + 1} задовгий ({len(s)} символів)")
 
+        # добавки «за бажанням» до цього рецепта
+        if "addons" in r:
+            ra = r["addons"]
+            if not isinstance(ra, list) or not ra:
+                err(w, "addons має бути непорожнім списком id добавок (або приберіть поле)")
+            else:
+                seen_a = set()
+                for a in ra:
+                    if not is_str(a) or a not in addons:
+                        err(w, f"добавки «{a}» немає в каталозі addons (верхній рівень recipes.json)")
+                    elif a in seen_a:
+                        err(w, f"добавка «{a}» повторюється")
+                    else:
+                        seen_a.add(a)
+                        counts["addon_use"][a] += 1
+                        if a in seen_products:
+                            warn(w, f"добавка «{a}» уже є серед інгредієнтів — зайва")
+                if "breakfast" not in meals:
+                    warn(w, "добавки поки лише для сніданків (docs/DATA_FORMAT.md)")
+                counts["with_addons"] += 1
+
+        # вилучені «некласичні» продукти не мають лишатися в текстах
+        texts = [("назва", r.get("title", ""))]
+        if isinstance(steps, list):
+            texts += [(f"крок {k + 1}", s) for k, s in enumerate(steps) if isinstance(s, str)]
+        texts += [(f"примітка до «{i.get('product')}»", i.get("note", "")) for i in ings if isinstance(i, dict) and isinstance(i.get("note"), str)]
+        for where, text in texts:
+            m = NON_CLASSIC_WORDS.search(text) if isinstance(text, str) else None
+            if m:
+                err(w, f"{where}: згадано «{m.group(0)}» — такого продукту вже немає в базі (замініть на класичний)")
+
         src = r.get("source")
         if not isinstance(src, dict) or not is_str(src.get("name")) or not is_str(src.get("url")):
             err(w, "source має містити name та url")
@@ -450,15 +587,51 @@ def check_recipes(doc, products):
         for m in set(meals):
             if m in counts["meals"]:
                 counts["meals"][m] += 1
+            if m in counts["courses"] and r.get("course") in COURSES:
+                counts["courses"][m][r["course"]] += 1
         for s in set(style):
             if s in counts["styles"]:
                 counts["styles"][s] += 1
         counts["gentle" if r.get("gentle") is True else "regular"] += 1
         recipes.append(r)
 
+    for a, n_use in counts["addon_use"].items():
+        if n_use == 0:
+            warn(f"добавка «{a}»", "жоден рецепт її не підключає")
+    used_products |= set(addons)          # продукти добавок теж «використані»
     unused = [pid for pid, p in products.items() if pid not in used_products and not p.get("always_home")]
     counts["unused"] = unused
     return recipes, counts
+
+
+def check_photos(path, recipe_ids):
+    """photos.json (веде сесія «Фото страв»): ключі — справжні id рецептів, у кожного фото є url, author, page."""
+    doc = load_json(path)
+    if doc is None:
+        return {}
+    if not isinstance(doc, dict) or not isinstance(doc.get("photos"), dict):
+        err("photos.json", "має бути об'єкт з полем photos: { id: {…} }")
+        return {}
+    photos = doc["photos"]
+    for rid, ph in photos.items():
+        w = f"photos.json, «{rid}»"
+        if rid not in recipe_ids:
+            err(w, "такого рецепта немає в recipes.json (ключ має бути справжнім id)")
+        if not isinstance(ph, dict):
+            err(w, "має бути об'єкт {url, author, page, source}")
+            continue
+        for k in ("url", "author", "page"):
+            if not is_str(ph.get(k)):
+                err(w, f"немає поля {k}")
+        for k in ("url", "page"):
+            if is_str(ph.get(k)) and not ph[k].startswith("https://"):
+                err(w, f"{k} має починатися з https://")
+        src = ph.get("source")
+        if is_str(src) and src not in PHOTO_SOURCES:
+            warn(w, f"джерело «{src}» не з дозволених ({', '.join(sorted(PHOTO_SOURCES))})")
+        if src == "Wikimedia Commons" and not is_str(ph.get("license")):
+            err(w, "для Wikimedia Commons потрібне поле license")
+    return photos
 
 
 def main(argv):
@@ -468,7 +641,10 @@ def main(argv):
     products_doc = load_json(products_path)
     recipes_doc = load_json(recipes_path)
     products, groups = check_products(products_doc) if products_doc is not None else ({}, {})
-    recipes, counts = check_recipes(recipes_doc, products) if recipes_doc is not None and products else ([], None)
+    addons = check_addons(recipes_doc, products) if recipes_doc is not None and products else {}
+    recipes, counts = check_recipes(recipes_doc, products, addons) if recipes_doc is not None and products else ([], None)
+    photos_path = recipes_path.with_name("photos.json")
+    photos = check_photos(photos_path, {r.get("id") for r in recipes}) if photos_path.exists() else {}
 
     if warnings:
         print("Попередження:")
@@ -487,11 +663,17 @@ def main(argv):
     print(f"Рецептів: {len(recipes)}")
     print("За прийомами їжі (рецепт може бути в кількох):")
     for m, label in MEALS.items():
-        print(f"  {label}: {counts['meals'][m]}")
+        extra = ""
+        if m in counts["courses"]:
+            extra = f" (перших {counts['courses'][m]['first']}, других {counts['courses'][m]['second']})"
+        print(f"  {label}: {counts['meals'][m]}{extra}")
     print(f"Щадних: {counts['gentle']}, звичайних: {counts['regular']}")
+    if addons or counts["with_addons"]:
+        gentle_addons = sum(1 for a in addons.values() if a.get("gentle") is True)
+        print(f"Добавок «за бажанням»: {len(addons)} (щадних {gentle_addons}); підключено до {counts['with_addons']} рецептів")
     print("За стилем (рецепт може мати обидва): " + ", ".join(f"{STYLES[s]}: {counts['styles'][s]}" for s in STYLES))
-    with_photo = sum(1 for r in recipes if r.get("photo"))
-    print(f"З фото: {with_photo}, без фото: {len(recipes) - with_photo}")
+    with_photo = sum(1 for r in recipes if r.get("photo") or r.get("id") in photos)
+    print(f"З фото: {with_photo}, без фото: {len(recipes) - with_photo}" + (f" (у photos.json: {len(photos)})" if photos_path.exists() else ""))
     if counts["unused"]:
         print(f"Продуктів, яких поки немає в жодному рецепті: {len(counts['unused'])} (це нормально — вони для вибору «їм / не їм»)")
     print("\nПомилок немає ✓")

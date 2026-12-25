@@ -11,6 +11,18 @@ export const MEALS = [
 ];
 export const MEAL_BY_ID = Object.fromEntries(MEALS.map((m) => [m.id, m]));
 
+// Обід ділимо на перше (супи) і друге. Поле course у рецепті; немає — «друге».
+export const COURSES = [
+  { id: 'first', name: 'Перше' },
+  { id: 'second', name: 'Друге' },
+];
+
+// Ділити вкладку на «Перше» і «Друге» — лише для обіду і лише якщо в базі вже є перші страви
+// (поки сесія з рецептами не додала поле course, показуємо обід одним списком, як раніше).
+export function splitsCourses(recipes, meal) {
+  return meal === 'lunch' && recipes.some((r) => r.meals.includes('lunch') && r.course === 'first');
+}
+
 export const STYLES = [
   { id: 'pp', name: 'ПП', short: 'ПП' },
   { id: 'regular', name: 'Звичайні', short: 'звичайні страви' },
@@ -61,7 +73,12 @@ export function matchesProfile(recipe, profile) {
 //   use: який продукт реально брати (з урахуванням заміни й того, що є вдома)
 //   atHome: true/false (null — для пропущених)
 //   main: основний інгредієнт (не optional і не always_home) — лише такі рахуються як нестача
-export function evaluate(recipe, ctx) {
+//   homeVia: продукт з дому, яким замінили відсутній (лише в режимі «З того, що є вдома»)
+//
+// homeMode — режим «З того, що є вдома». Лише в ньому (і коли холодильник не порожній)
+// продукт, якого немає вдома, можна замінити тим, що є (молоко → вода). В інших випадках
+// показуємо продукти як у рецепті: заміни — тільки для того, чого людина не їсть.
+export function evaluate(recipe, ctx, { homeMode = false } = {}) {
   const prof = matchesProfile(recipe, ctx.profile);
   const lines = [];
   const subs = [];       // { from, to } — «замість X — Y» (людина не їсть X)
@@ -70,6 +87,7 @@ export function evaluate(recipe, ctx) {
   const missing = [];    // що докупити (з урахуванням замін)
   const homeSubs = [];   // { from, to } — X немає вдома, але є заміна Y
 
+  // Крок 2: «не їм» і заміни.
   for (const ing of recipe.ingredients) {
     const id = ing.product;
     const always = isAlwaysHome(ctx, id);
@@ -81,7 +99,8 @@ export function evaluate(recipe, ctx) {
       if (eatenSubs.length) {
         line.status = 'sub';
         line.use = eatenSubs[0];
-        subs.push({ from: id, to: eatenSubs[0] });
+        line.sub = { from: id, to: eatenSubs[0] };
+        subs.push(line.sub);
       } else if (ing.optional) {
         line.status = 'skip';
         skips.push(id);
@@ -90,29 +109,22 @@ export function evaluate(recipe, ctx) {
         blocked.push(id);
       }
     }
-
-    if (line.status === 'ok' || line.status === 'sub') {
-      if (always) {
-        line.atHome = true;
-      } else {
-        // Що підійде: сам продукт (якщо людина його їсть) або будь-яка заміна, яку вона їсть.
-        const candidates = line.status === 'ok' ? [id, ...eatenSubs] : eatenSubs;
-        const found = candidates.find((c) => atHome(ctx, c));
-        if (found) {
-          line.atHome = true;
-          if (found !== line.use) {
-            if (line.status === 'ok') homeSubs.push({ from: id, to: found, main });
-            else subs[subs.length - 1].to = found;   // не їсть X, а вдома є інша заміна — беремо її
-            line.homeVia = found;
-            line.use = found;
-          }
-        } else {
-          line.atHome = false;
-          if (main) missing.push(line.use);
-        }
-      }
-    }
+    // Що підійде: сам продукт (якщо людина його їсть) або будь-яка заміна, яку вона їсть.
+    line.cands = line.status === 'ok' ? [id, ...eatenSubs] : line.status === 'sub' ? eatenSubs : [];
+    if (always && line.status === 'ok') line.atHome = true;
     lines.push(line);
+  }
+
+  // Крок 3: що є вдома.
+  const need = lines.filter((l) => (l.status === 'ok' || l.status === 'sub') && !l.always);
+  if (homeMode && ctx.home.size > 0) {
+    matchHome(need, ctx, missing, homeSubs);
+  } else {
+    // Без замін «бо немає вдома»: чого немає — те й докупити.
+    for (const l of need) {
+      l.atHome = atHome(ctx, l.use);
+      if (!l.atHome && l.main) missing.push(l.use);
+    }
   }
 
   return {
@@ -128,6 +140,68 @@ export function evaluate(recipe, ctx) {
     missing: [...new Set(missing)],
     homeSubs,
   };
+}
+
+// Режим «З того, що є вдома»: продукт з холодильника, який рецепт уже бере «як є», не може
+// ще й замінити інший інгредієнт (кефір не рахується одночасно кефіром і заміною йогурту),
+// і одна заміна з холодильника закриває лише один продукт рецепта.
+function matchHome(need, ctx, missing, homeSubs) {
+  const direct = new Set();
+  const groups = new Map();   // продукт, якого немає вдома → { lines, main, cands }
+  for (const l of need) {
+    if (atHome(ctx, l.use)) {
+      l.atHome = true;
+      if (!isAlwaysHome(ctx, l.use)) direct.add(l.use);   // сіль, вода, олія — без обмежень
+      continue;
+    }
+    let g = groups.get(l.use);
+    if (!g) groups.set(l.use, (g = { lines: [], main: false, cands: [], alt: null }));
+    g.lines.push(l);
+    if (l.main) g.main = true;
+    for (const c of l.cands) if (c !== l.use && !g.cands.includes(c)) g.cands.push(c);
+  }
+  // Розподіл замін (паросполучення): основні продукти — першими, «за бажанням» — після них.
+  const owner = new Map();
+  const assign = (g, seen) => {
+    for (const c of g.cands) {
+      if (direct.has(c) || seen.has(c) || !atHome(ctx, c)) continue;
+      if (isAlwaysHome(ctx, c)) {   // «завжди є» вистачає на всіх
+        g.alt = c;
+        return true;
+      }
+      seen.add(c);
+      const cur = owner.get(c);
+      if (!cur || assign(cur, seen)) {
+        owner.set(c, g);
+        g.alt = c;
+        return true;
+      }
+    }
+    return false;
+  };
+  const ordered = [...groups.values()];
+  for (const g of ordered.filter((x) => x.main)) assign(g, new Set());
+  for (const g of ordered.filter((x) => !x.main)) assign(g, new Set());
+
+  for (const g of ordered) {
+    let hinted = false;
+    for (const l of g.lines) {
+      if (g.alt && l.cands.includes(g.alt)) {
+        l.atHome = true;
+        l.homeVia = g.alt;
+        if (l.status === 'ok') {
+          if (!hinted) homeSubs.push({ from: l.original, to: g.alt, main: g.main });
+          hinted = true;
+        } else {
+          l.sub.to = g.alt;   // не їсть X, а вдома є інша заміна — беремо її
+        }
+        l.use = g.alt;
+      } else {
+        l.atHome = false;
+        if (l.main) missing.push(l.use);
+      }
+    }
+  }
 }
 
 // ---------- Крок 5: порядок за ціллю ----------
@@ -156,9 +230,9 @@ export function sortByGoal(evals, goal) {
 //
 // mode: 'all' — «з усього, що я їм»; 'home' — «з того, що є вдома».
 // Повертає can (можна готувати), miss (бракує 1–2) і статистику для порожніх станів.
-export function selectForMeal(recipes, ctx, meal, mode) {
-  const forMeal = recipes.filter((r) => r.meals.includes(meal));
-  const evals = forMeal.map((r) => evaluate(r, ctx));
+export function selectForMeal(recipes, ctx, meal, mode, course = null) {
+  const forMeal = recipes.filter((r) => r.meals.includes(meal) && (!course || r.course === course));
+  const evals = forMeal.map((r) => evaluate(r, ctx, { homeMode: mode === 'home' }));
   const visible = evals.filter((e) => e.visible);
   const stats = {
     forMeal: forMeal.length,
@@ -222,6 +296,69 @@ export function nextBatch(pool, shown, n, rand = Math.random) {
 
 function sameOrder(a, b) {
   return !!b && a.length === b.length && a.every((x, i) => x === b[i]);
+}
+
+// ---------- «Що приготувати саме зараз?» ----------
+//
+// Страви для випадкового вибору: уся база для цього прийому їжі (і, для обіду, перше чи друге),
+// без урахування того, що є вдома. Враховуємо лише профіль і «не їм» із замінами.
+export function poolForRandom(recipes, ctx, meal, course = null) {
+  return recipes
+    .filter((r) => r.meals.includes(meal) && (!course || r.course === course))
+    .map((r) => evaluate(r, ctx))
+    .filter((e) => e.visible);
+}
+
+// Випадкова страва без повторів: спершу ті, яких ще не показували; коли показали всі —
+// починаємо коло знову, але не з тієї самої, що щойно. seen — уже показані id (остання — поточна).
+export function pickRandom(ids, seen = [], rand = Math.random) {
+  if (!ids.length) return { id: null, seen: [] };
+  const inPool = new Set(ids);
+  let hist = seen.filter((id) => inPool.has(id));
+  const last = hist[hist.length - 1];
+  let cand = ids.filter((id) => !hist.includes(id));
+  if (!cand.length) {
+    hist = last ? [last] : [];
+    cand = ids.filter((id) => id !== last);
+    if (!cand.length) cand = ids.slice();
+  }
+  const id = cand[Math.floor(rand() * cand.length)];
+  return { id, seen: [...hist, id] };
+}
+
+// ---------- Добавки «за бажанням» (картка рецепта) ----------
+//
+// Добавка — на 1 порцію: { product, amount, unit, nutrition, gentle }.
+// Показуємо лише ті, які людина їсть; коли в профілі «щадне» — лише щадні.
+export function visibleAddons(recipe, ctx) {
+  return (recipe.addons || []).filter((a) => eats(ctx, a.product) && (!ctx.profile.gentle || a.gentle === true));
+}
+
+const NUTRI_KEYS = ['kcal', 'protein', 'fat', 'carbs'];
+
+// Ккал і БЖВ порції разом з обраними добавками. Невідоме в рецепті так і лишається невідомим.
+export function withAddons(nutrition, addons) {
+  const out = {};
+  for (const k of NUTRI_KEYS) {
+    const base = nutrition ? nutrition[k] : null;
+    if (base == null) {
+      out[k] = null;
+      continue;
+    }
+    const sum = addons.reduce((s, a) => s + ((a.nutrition && a.nutrition[k]) || 0), base);
+    out[k] = k === 'kcal' ? Math.round(sum) : Math.round(sum * 10) / 10;
+  }
+  return out;
+}
+
+// Скільки ккал додають обрані добавки (на 1 порцію).
+export function addonsKcal(addons) {
+  return Math.round(addons.reduce((s, a) => s + ((a.nutrition && a.nutrition.kcal) || 0), 0));
+}
+
+// Що з обраних добавок купити: усе, чого немає вдома.
+export function addonsToBuy(addons, ctx) {
+  return addons.filter((a) => !atHome(ctx, a.product)).map((a) => a.product);
 }
 
 // ---------- Кількості й порції ----------
