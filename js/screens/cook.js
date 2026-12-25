@@ -1,11 +1,12 @@
 // Головний екран «Що приготувати»: кнопка «Що приготувати саме зараз?», вкладки прийомів їжі,
-// два режими підбору, список «бракує 1–2» і кнопка «інші варіанти». Обід — «Перше» і «Друге».
+// два режими підбору. Усі страви, що підходять, — сіткою у 2 колонки («Показати всі», 🔀).
+// Сніданок — «Солодкі» і «Солоні», обід — «Перше» і «Друге». У режимі «вдома» — ще «бракує 1–2».
 
 import { h, icon, segmented, emptyState, fill } from '../ui.js';
 import { haptic } from '../tg.js';
-import { state, setMode } from '../state.js';
-import { MEALS, STYLES, GOALS, COURSES, splitsCourses, selectForMeal, currentBatch, nextBatch, plural } from '../logic.js';
-import { ctx, recipeCard, missingRow } from '../cards.js';
+import { state, setMode, setSort } from '../state.js';
+import { MEALS, STYLES, GOALS, SORTS, SORT_BY_ID, mealParts, selectForMeal, currentBatch, nextBatch, plural } from '../logic.js';
+import { ctx, gridCard, missingRow } from '../cards.js';
 import { CONFIG } from '../config.js';
 import { pickerLayer } from './picker.js';
 import { nowLayer } from './now.js';
@@ -62,30 +63,135 @@ export function renderCook(app) {
     { value: 'home', label: 'З того, що є вдома' },
   ], state.ui.mode, (v) => { setMode(v); drawList(); }, 'seg--mode');
 
-  // Розділ списку: увесь прийом їжі або (на обіді) «Перше» / «Друге».
-  function section(meal, mode, course, size) {
-    const res = selectForMeal(state.data.recipes, ctx(), meal, mode, course ? course.id : null);
-    const key = `${meal}|${mode}|${course ? course.id : 'all'}`;
-    const canPool = res.can.map((e) => e.recipe.id);
-    const missPool = res.miss.map((e) => e.recipe.id);
-    const b = s.batches[key] || (s.batches[key] = {});
-    b.can = currentBatch(canPool, b.can, size);
-    b.miss = currentBatch(missPool, b.miss, size);
-    return { course, res, b, canPool, missPool, evalById: new Map([...res.can, ...res.miss].map((e) => [e.recipe.id, e])) };
+  // «Сортувати: …» — відкриває нижню панель; вибране сортування діє на всі розділи вкладки.
+  const sortChip = h('button', {
+    class: 'sort-chip',
+    type: 'button',
+    'aria-haspopup': 'dialog',
+    onclick: () => { haptic('light'); app.push(sortSheet(app)); },
+  }, icon('sort'), h('span', { class: 'sort-chip__text' }, 'Сортувати: ', h('b', {}, SORT_BY_ID[state.ui.sort].name)), icon('chevron', 'sort-chip__chev'));
+
+  // Стан списків (які страви першими, чи розгорнуто) — на час сесії; скидається при зміні профілю.
+  function listState(key) {
+    return s.batches[key] || (s.batches[key] = { top: null, open: false });
+  }
+
+  // Блок карток: заголовок з кількістю і 🔀, перші картки і «Показати всі (N)».
+  // 🔀 показує першими інші страви; усередині порядок за ціллю, як і раніше.
+  function cardBlock({ title, tag = 'h2', note = null, evals, key, first, wrapClass, render }) {
+    const st = listState(key);
+    const byId = new Map(evals.map((e) => [e.recipe.id, e]));
+    const pool = evals.map((e) => e.recipe.id);    // у порядку цілі (набір, схуднення)
+    const many = pool.length > first + 2;           // ховати лише 1–2 картки немає сенсу
+    const made = new Map();                          // уже створені картки (щоб фото не перезавантажувались)
+    const card = (id) => made.get(id) || made.set(id, render(byId.get(id))).get(id);
+    const el = h('section', { class: 'cook-block' });
+    const items = h('div', { class: wrapClass });
+    const foot = h('div', { class: 'cook-block__foot' });
+
+    function draw() {
+      let ids = pool;
+      let hidden = 0;
+      if (many) {
+        st.top = currentBatch(pool, st.top, first);
+        const rest = pool.filter((id) => !st.top.includes(id));
+        ids = st.open ? [...st.top, ...rest] : st.top;
+        hidden = st.open ? 0 : rest.length;
+      }
+      fill(items, ids.map(card));
+      fill(foot,
+        hidden > 0 && h('button', {
+          class: 'btn btn--card more-btn',
+          type: 'button',
+          onclick: () => { st.open = true; haptic('light'); draw(); },
+        }, `Показати всі (${pool.length})`),
+        many && st.open && h('button', {
+          class: 'link-btn less-btn',
+          type: 'button',
+          onclick: () => { st.open = false; draw(); app.scrollToEl(el); },
+        }, 'Згорнути'));
+    }
+
+    const mixBtn = many && h('button', {
+      class: 'mix-btn',
+      type: 'button',
+      'aria-label': 'Перемішати: першими показати інші страви',
+      onclick: () => {
+        st.top = nextBatch(pool, st.top, first);
+        haptic('light');
+        draw();
+        app.scrollToEl(el);
+      },
+    }, icon('mix'));
+
+    fill(el,   // fill (а не append) пропускає порожні частини — без «null» на екрані
+      h(tag, { class: tag === 'h2' ? 'h2 h2--row' : 'h3 h3--row' },
+        h('span', { class: 'block-title' }, title, h('span', { class: 'h2__count' }, String(pool.length))),
+        mixBtn),
+      note && h('p', { class: 'section-note' }, note),
+      items,
+      foot);
+    draw();
+    return el;
+  }
+
+  // Розділ вкладки: «Солодкі» / «Солоні», «Перше» / «Друге» або вся вкладка.
+  function sectionParts({ part, res, key }, split, homeMode) {
+    const out = [];
+    const first = split ? CONFIG.gridFirstSplit : CONFIG.gridFirst;
+    if (res.can.length) {
+      out.push(cardBlock({
+        title: split ? part.name : homeMode ? 'Можна готувати' : 'Усі страви',
+        evals: res.can,
+        key: key + '|can',
+        first,
+        wrapClass: 'grid2 cook-grid',
+        render: (e) => gridCard(e.recipe, app, { ev: e, homeMode, sort: state.ui.sort }),
+      }));
+    } else if (split) {
+      out.push(h('h2', { class: 'h2' }, part.name));
+      if (!res.miss.length) {
+        let text = 'Під ваш профіль тут поки нічого немає.';
+        if (!res.stats.forMeal) text = 'Тут поки порожньо — скоро додамо.';
+        else if (homeMode && res.stats.visible) text = 'З того, що є вдома, поки нічого не виходить — навіть якщо докупити 1–2 продукти.';
+        out.push(h('p', { class: 'section-note course-empty' }, icon('info'), text));
+        return out;
+      }
+    } else if (homeMode) {
+      out.push(h('div', { class: 'banner' }, icon('info'),
+        h('span', {}, 'Повністю з того, що є вдома, поки нічого не виходить — але дечого бракує зовсім трохи.')));
+    }
+    if (res.miss.length) {
+      out.push(cardBlock({
+        title: 'Бракує 1–2 продуктів',
+        tag: split ? 'h3' : 'h2',
+        note: split ? null : 'Докупіть зовсім трохи — і можна готувати.',
+        evals: res.miss,
+        key: key + '|miss',
+        first: CONFIG.missFirst,
+        wrapClass: 'miss-list',
+        render: (e) => missingRow(e, app, { sort: state.ui.sort }),
+      }));
+    }
+    return out;
   }
 
   function drawList() {
     const meal = s.meal;
     const mode = state.ui.mode;
     const homeMode = mode === 'home';
-    const split = splitsCourses(state.data.recipes, meal);
-    const size = split ? CONFIG.batchSizeCourse : CONFIG.batchSize;
-    const sections = split ? COURSES.map((c) => section(meal, mode, c, size)) : [section(meal, mode, null, size)];
-    const parts = [];
+    const parts = mealParts(state.data.recipes, meal);
+    const split = parts[0] !== null;
+    const sections = parts.map((part) => ({
+      part,
+      res: selectForMeal(state.data.recipes, ctx(), meal, mode, part, state.ui.sort),
+      key: `${meal}|${mode}|${part ? part.field + ':' + part.id : 'all'}`,
+    }));
+    const out = [];
 
     if (homeMode) {
       const n = state.home.size;
-      parts.push(h('button', { class: 'fridge-row', type: 'button', onclick: () => app.push(pickerLayer(app, 'home')) },
+      out.push(h('button', { class: 'fridge-row', type: 'button', onclick: () => app.push(pickerLayer(app, 'home')) },
         h('span', { class: 'fridge-row__icon' }, icon('fridge')),
         h('span', { class: 'fridge-row__text' },
           h('b', {}, 'Вдома: '),
@@ -93,38 +199,17 @@ export function renderCook(app) {
         h('span', { class: 'fridge-row__action' }, 'Змінити', icon('chevron'))));
     }
 
-    const totalShown = sections.reduce((n, x) => n + x.b.can.length + x.b.miss.length, 0);
-    if (!totalShown) {
-      parts.push(emptyFor(mergeStats(sections), homeMode, app));
+    const total = sections.reduce((n, x) => n + x.res.can.length + x.res.miss.length, 0);
+    if (!total) {
+      out.push(emptyFor(mergeStats(sections), homeMode, app));
     } else {
-      if (split) {
-        for (const sec of sections) parts.push(...courseSection(sec, homeMode, app));
-      } else {
-        parts.push(...plainSection(sections[0], homeMode, app));
-      }
-
-      // «Інші варіанти» перемішує всі списки на вкладці.
-      if (sections.reduce((n, x) => n + x.canPool.length + x.missPool.length, 0) > 1) {
-        parts.push(h('button', {
-          class: 'btn btn--card shuffle-btn',
-          type: 'button',
-          onclick: () => {
-            for (const x of sections) {
-              x.b.can = nextBatch(x.canPool, x.b.can, size);
-              x.b.miss = nextBatch(x.missPool, x.b.miss, size);
-            }
-            haptic('light');
-            drawList();
-            app.scrollToEl(listWrap);
-          },
-        }, icon('shuffle'), 'Інші варіанти'));
-      }
+      for (const sec of sections) out.push(...sectionParts(sec, split, homeMode));
     }
 
     if (state.data.isTest) {
-      parts.push(h('p', { class: 'test-note' }, icon('info'), 'Поки що це тестові рецепти — справжня база готується.'));
+      out.push(h('p', { class: 'test-note' }, icon('info'), 'Поки що це тестові рецепти — справжня база готується.'));
     }
-    fill(listWrap, parts);
+    fill(listWrap, out);
   }
 
   drawList();
@@ -142,60 +227,44 @@ export function renderCook(app) {
       icon('chevron', 'now-btn__chev')),
     mealTabs,
     modeSwitch,
+    sortChip,
     listWrap);
 }
 
-// Звичайна вкладка: «Пропозиції» / «Можна готувати» і «Бракує 1–2 продуктів».
-function plainSection(sec, homeMode, app) {
-  const { b, canPool, missPool, evalById } = sec;
-  const parts = [];
-  if (b.can.length) {
-    parts.push(h('h2', { class: 'h2' },
-      homeMode ? 'Можна готувати' : 'Пропозиції',
-      h('span', { class: 'h2__count' }, countText(b.can.length, canPool.length))));
-    for (const id of b.can) parts.push(recipeCard(evalById.get(id), app, { homeMode }));
-  } else if (homeMode) {
-    parts.push(h('div', { class: 'banner' }, icon('info'),
-      h('span', {}, 'Повністю з того, що є вдома, поки нічого не виходить — але дечого бракує зовсім трохи.')));
-  }
-  if (b.miss.length) {
-    parts.push(h('h2', { class: 'h2' }, 'Бракує 1–2 продуктів',
-      h('span', { class: 'h2__count' }, countText(b.miss.length, missPool.length))));
-    parts.push(h('p', { class: 'section-note' }, 'Докупіть зовсім трохи — і можна готувати.'));
-    for (const id of b.miss) parts.push(missingRow(evalById.get(id), app));
-  }
-  return parts;
-}
-
-// Обід: розділ «Перше» або «Друге».
-function courseSection(sec, homeMode, app) {
-  const { course, res, b, canPool, missPool, evalById } = sec;
-  const parts = [h('h2', { class: 'h2' }, course.name,
-    b.can.length > 0 && h('span', { class: 'h2__count' }, countText(b.can.length, canPool.length)))];
-  if (!b.can.length && !b.miss.length) {
-    let text = 'Під ваш профіль тут поки нічого немає.';
-    if (!res.stats.forMeal) text = 'Тут поки порожньо — скоро додамо.';
-    else if (homeMode && res.stats.visible) text = 'З того, що є вдома, поки нічого не виходить — навіть якщо докупити 1–2 продукти.';
-    parts.push(h('p', { class: 'section-note course-empty' }, icon('info'), text));
-    return parts;
-  }
-  for (const id of b.can) parts.push(recipeCard(evalById.get(id), app, { homeMode }));
-  if (b.miss.length) {
-    parts.push(h('h3', { class: 'h3' }, 'Бракує 1–2 продуктів',
-      h('span', { class: 'h2__count' }, countText(b.miss.length, missPool.length))));
-    for (const id of b.miss) parts.push(missingRow(evalById.get(id), app));
-  }
-  return parts;
+// Нижня панель «Сортувати». Вибір зберігаємо (хмара Telegram) і показуємо кожен розділ з початку.
+function sortSheet(app) {
+  const cur = state.ui.sort;
+  const goal = GOALS.find((g) => g.id === state.profile.goal);
+  const pick = (id) => {
+    if (id !== state.ui.sort) {
+      setSort(id);
+      app.session.batches = {};
+      haptic('select');
+    }
+    app.back();
+  };
+  const el = h('div', { class: 'bsheet' },
+    h('div', { class: 'bsheet__grip', 'aria-hidden': 'true' }),
+    h('h2', { class: 'bsheet__title', id: 'sort-title' }, 'Сортувати'),
+    h('div', { class: 'bsheet__list', role: 'radiogroup', 'aria-labelledby': 'sort-title' },
+      SORTS.map((o) => h('button', {
+        class: 'sort-opt' + (o.id === cur ? ' is-on' : ''),
+        type: 'button',
+        role: 'radio',
+        'aria-checked': String(o.id === cur),
+        onclick: () => pick(o.id),
+      },
+        h('span', { class: 'sort-opt__text' },
+          h('span', { class: 'sort-opt__name' }, o.name),
+          h('span', { class: 'sort-opt__hint' }, o.id === 'rec' ? `за вашою ціллю: ${goal.short}` : o.hint)),
+        icon(o.id === cur ? 'check' : 'ring', 'sort-opt__mark')))));
+  return { el, sheet: true };
 }
 
 function mergeStats(sections) {
   const st = { forMeal: 0, profileOut: 0, blockedOut: 0, visible: 0 };
   for (const x of sections) for (const k of Object.keys(st)) st[k] += x.res.stats[k] || 0;
   return { stats: st };
-}
-
-function countText(shown, total) {
-  return shown < total ? `${shown} з ${total}` : String(total);
 }
 
 function emptyFor(res, homeMode, app) {

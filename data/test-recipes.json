@@ -15,6 +15,7 @@
       "id": "test-oatmeal-banana",
       "title": "Вівсянка на молоці з бананом",
       "meals": ["breakfast"],
+      "taste": "sweet",
       "style": ["pp"],
       "gentle": true,
       "time_min": 10,
@@ -23,7 +24,8 @@
       "photo": {
         "url": "https://images.unsplash.com/photo-1715098841757-0e9690ec12d6",
         "author": "Dimitris Asproloupos",
-        "page": "https://unsplash.com/photos/a-bowl-of-oatmeal-with-banana-slices-on-top-qzRVPgqSWn4"
+        "page": "https://unsplash.com/photos/a-bowl-of-oatmeal-with-banana-slices-on-top-qzRVPgqSWn4",
+        "focus": "50% 70%"
       },
       "ingredients": [
         { "product": "oat-flakes", "amount": 50, "unit": "г" },
@@ -47,6 +49,7 @@
       "id": "test-baked-syrnyky",
       "title": "Сирники в духовці",
       "meals": ["breakfast", "snack"],
+      "taste": "sweet",
       "style": ["pp"],
       "gentle": true,
       "time_min": 35,
@@ -104,6 +107,7 @@
       "id": "test-steamed-omelette",
       "title": "Омлет на пару",
       "meals": ["breakfast"],
+      "taste": "savory",
       "style": ["pp", "regular"],
       "gentle": true,
       "time_min": 15,

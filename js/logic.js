@@ -23,6 +23,29 @@ export function splitsCourses(recipes, meal) {
   return meal === 'lunch' && recipes.some((r) => r.meals.includes('lunch') && r.course === 'first');
 }
 
+// Сніданок ділимо на «Солодкі» і «Солоні» (поле taste; немає — солодкий).
+export const TASTES = [
+  { id: 'sweet', name: 'Солодкі' },
+  { id: 'savory', name: 'Солоні' },
+];
+
+// Розділи вкладки: обід — «Перше» / «Друге», сніданок — «Солодкі» / «Солоні», решта — один список ([null]).
+// Ділимо, лише коли в базі вже є страви другого виду (інакше один список, як раніше).
+export function mealParts(recipes, meal) {
+  if (splitsCourses(recipes, meal)) return COURSES.map((c) => ({ ...c, field: 'course' }));
+  if (meal === 'breakfast' && recipes.some((r) => r.meals.includes('breakfast') && r.taste === 'savory')) {
+    return TASTES.map((t) => ({ ...t, field: 'taste' }));
+  }
+  return [null];
+}
+
+// Чи страва в розділі. part — розділ з mealParts або (як раніше) id «перше»/«друге».
+export function inPart(recipe, part) {
+  if (!part) return true;
+  if (typeof part === 'string') return recipe.course === part;
+  return recipe[part.field] === part.id;
+}
+
 export const STYLES = [
   { id: 'pp', name: 'ПП', short: 'ПП' },
   { id: 'regular', name: 'Звичайні', short: 'звичайні страви' },
@@ -34,6 +57,17 @@ export const GOALS = [
   { id: 'maintain', name: 'Підтримка', short: 'підтримка ваги' },
   { id: 'lose', name: 'Схуднення', short: 'схуднення' },
 ];
+
+// Сортування на головній (кнопка «Сортувати»). key — що показати на картці поруч із часом і ккал.
+export const SORTS = [
+  { id: 'rec', name: 'Рекомендовані', key: null },
+  { id: 'fast', name: 'Найшвидші', key: 'time', hint: 'спершу ті, що готуються найменше' },
+  { id: 'kcal-asc', name: 'Менше калорій', key: 'kcal', hint: 'на 1 порцію' },
+  { id: 'kcal-desc', name: 'Більше калорій', key: 'kcal', hint: 'на 1 порцію' },
+  { id: 'protein', name: 'Більше білка', key: 'protein', hint: 'на 1 порцію' },
+  { id: 'products', name: 'Менше продуктів', key: 'products', hint: 'сіль, вода, олія й «за бажанням» не рахуються' },
+];
+export const SORT_BY_ID = Object.fromEntries(SORTS.map((x) => [x.id, x]));
 
 // ---------- Продукти ----------
 
@@ -226,12 +260,50 @@ export function sortByGoal(evals, goal) {
   return arr;
 }
 
+// Скільки основних продуктів треба для страви: не «за бажанням», без солі, води й олії,
+// з урахуванням замін (беремо те, що реально піде в страву); той самий продукт двічі — один.
+export function productCount(ev, ctx) {
+  const ids = new Set();
+  for (const l of ev.lines) {
+    if (!l.main || (l.status !== 'ok' && l.status !== 'sub')) continue;
+    if (isAlwaysHome(ctx, l.use)) continue;
+    ids.add(l.use);
+  }
+  return ids.size;
+}
+
+// Значення, за яким сортуємо (менше — вище). null — страви без цього значення йдуть у кінець.
+function sortValue(e, sort, ctx) {
+  const n = e.recipe.nutrition || {};
+  if (sort === 'fast') return e.recipe.time;
+  if (sort === 'kcal-asc') return n.kcal;
+  if (sort === 'kcal-desc') return n.kcal == null ? null : -n.kcal;
+  if (sort === 'protein') return n.protein == null ? null : -n.protein;
+  if (sort === 'products') return productCount(e, ctx);
+  return null;
+}
+
+// Відсортувати вже впорядкований список за вибраним сортуванням. Рівні лишаються в тому
+// порядку, що був (тобто за ціллю). «Рекомендовані» — без змін.
+export function sortByKey(evals, sort, ctx) {
+  if (!sort || sort === 'rec' || !SORT_BY_ID[sort]) return evals.slice();
+  const val = new Map(evals.map((e) => [e, sortValue(e, sort, ctx)]));
+  return evals.slice().sort((a, b) => {
+    const x = val.get(a);
+    const y = val.get(b);
+    if (x == null || y == null) return (x == null) - (y == null);
+    return x - y;
+  });
+}
+
 // ---------- Підбір для вкладки ----------
 //
 // mode: 'all' — «з усього, що я їм»; 'home' — «з того, що є вдома».
+// part — розділ вкладки (див. mealParts) або null — уся вкладка.
+// sort — id з SORTS ('rec' — за ціллю, як і раніше).
 // Повертає can (можна готувати), miss (бракує 1–2) і статистику для порожніх станів.
-export function selectForMeal(recipes, ctx, meal, mode, course = null) {
-  const forMeal = recipes.filter((r) => r.meals.includes(meal) && (!course || r.course === course));
+export function selectForMeal(recipes, ctx, meal, mode, part = null, sort = 'rec') {
+  const forMeal = recipes.filter((r) => r.meals.includes(meal) && inPart(r, part));
   const evals = forMeal.map((r) => evaluate(r, ctx, { homeMode: mode === 'home' }));
   const visible = evals.filter((e) => e.visible);
   const stats = {
@@ -241,13 +313,13 @@ export function selectForMeal(recipes, ctx, meal, mode, course = null) {
     visible: visible.length,
   };
   if (mode === 'home') {
-    const can = sortByGoal(visible.filter((e) => e.missing.length === 0), ctx.profile.goal);
-    const miss = sortByGoal(visible.filter((e) => e.missing.length >= 1 && e.missing.length <= 2), ctx.profile.goal)
-      .sort((a, b) => a.missing.length - b.missing.length);   // спершу ті, де бракує одного
+    const can = sortByKey(sortByGoal(visible.filter((e) => e.missing.length === 0), ctx.profile.goal), sort, ctx);
+    const miss = sortByKey(sortByGoal(visible.filter((e) => e.missing.length >= 1 && e.missing.length <= 2), ctx.profile.goal)
+      .sort((a, b) => a.missing.length - b.missing.length), sort, ctx);   // «Рекомендовані»: спершу ті, де бракує одного
     stats.tooMuch = visible.length - can.length - miss.length;
     return { can, miss, stats };
   }
-  return { can: sortByGoal(visible, ctx.profile.goal), miss: [], stats };
+  return { can: sortByKey(sortByGoal(visible, ctx.profile.goal), sort, ctx), miss: [], stats };
 }
 
 // ---------- Добірка й «інші варіанти» ----------

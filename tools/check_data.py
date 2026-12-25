@@ -20,7 +20,9 @@
   9. добавки «за бажанням» (верхній рівень addons у recipes.json): кожна має продукт із каталогу, кількість,
      одиницю, nutrition (ккал, білки, жири, вуглеводи) і gentle; у рецептах поле addons — лише id з цього каталогу;
  10. у текстах рецептів немає вилучених «некласичних» продуктів (льон, минтай, нут тощо);
- 11. друкує, скільки рецептів на кожен прийом їжі (обід — окремо перші й другі), скільки щадних і звичайних.
+ 11. у кожного сніданку є поле taste: лише «sweet» (солодкий) або «savory» (солоний);
+ 12. друкує, скільки рецептів на кожен прийом їжі (обід — окремо перші й другі, сніданок — солодкі й солоні),
+     скільки щадних і звичайних.
 
 Код завершення 0 — помилок немає, 1 — є помилки (їх список видно вище).
 Попередження (⚠) — підказки, вони не заважають.
@@ -42,6 +44,7 @@ ADDON_KEYS = {"product", "amount", "unit", "nutrition", "gentle"}
 NUTRITION_KEYS = ("kcal", "protein", "fat", "carbs")
 ADDED_BY = {"base", "nastya"}
 COURSES = {"first": "перші", "second": "другі"}      # поле course: для обідів і вечер
+TASTES = {"sweet": "солодкі", "savory": "солоні"}    # поле taste: для сніданків
 SOUP_WORDS = ("суп", "борщ", "щі", "юшка", "уха", "бульйон")
 PHOTO_SOURCES = {"Unsplash", "Pexels", "Wikimedia Commons"}
 
@@ -390,7 +393,8 @@ def check_recipes(doc, products, addons):
     recipes = []
     counts = {"meals": {m: 0 for m in MEALS}, "styles": {s: 0 for s in STYLES}, "gentle": 0, "regular": 0,
               "courses": {m: {"first": 0, "second": 0} for m in ("lunch", "dinner")},
-              "with_addons": 0, "addon_use": {a: 0 for a in addons}}
+              "with_addons": 0, "addon_use": {a: 0 for a in addons},
+              "tastes": {k: 0 for k in TASTES}}
     if not isinstance(doc, dict):
         err("recipes.json", "на верхньому рівні має бути об'єкт {…}")
         return recipes, counts
@@ -450,6 +454,12 @@ def check_recipes(doc, products, addons):
                     warn(w, "course «first», але в назві немає слова «суп», «борщ» тощо")
         elif course is not None:
             err(w, "поле course доречне лише в обідів і вечер")
+        taste = r.get("taste")
+        if "breakfast" in meals:
+            if taste not in TASTES:
+                err(w, "для сніданку потрібне поле taste: «sweet» (солодкий) або «savory» (солоний)")
+        elif taste is not None:
+            warn(w, "поле taste доречне лише в сніданків")
         if not isinstance(r.get("gentle"), bool):
             err(w, "gentle має бути true або false")
         if not (is_int(r.get("time_min")) and r["time_min"] > 0):
@@ -593,6 +603,8 @@ def check_recipes(doc, products, addons):
             if s in counts["styles"]:
                 counts["styles"][s] += 1
         counts["gentle" if r.get("gentle") is True else "regular"] += 1
+        if "breakfast" in meals and r.get("taste") in TASTES:
+            counts["tastes"][r["taste"]] += 1
         recipes.append(r)
 
     for a, n_use in counts["addon_use"].items():
@@ -666,6 +678,8 @@ def main(argv):
         extra = ""
         if m in counts["courses"]:
             extra = f" (перших {counts['courses'][m]['first']}, других {counts['courses'][m]['second']})"
+        if m == "breakfast":
+            extra = f" (солодких {counts['tastes']['sweet']}, солоних {counts['tastes']['savory']})"
         print(f"  {label}: {counts['meals'][m]}{extra}")
     print(f"Щадних: {counts['gentle']}, звичайних: {counts['regular']}")
     if addons or counts["with_addons"]:

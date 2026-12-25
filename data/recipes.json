@@ -69,6 +69,7 @@
       "meals": [
         "breakfast"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -162,6 +163,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "pp"
       ],
@@ -241,6 +243,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -316,6 +319,7 @@
       "meals": [
         "breakfast"
       ],
+      "taste": "savory",
       "style": [
         "pp",
         "regular"
@@ -412,6 +416,7 @@
       "meals": [
         "breakfast"
       ],
+      "taste": "savory",
       "style": [
         "pp",
         "regular"
@@ -498,6 +503,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "pp"
       ],
@@ -591,6 +597,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -677,6 +684,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "savory",
       "style": [
         "pp"
       ],
@@ -760,6 +768,7 @@
         "dinner"
       ],
       "course": "second",
+      "taste": "sweet",
       "style": [
         "regular"
       ],
@@ -835,6 +844,7 @@
         "dinner"
       ],
       "course": "second",
+      "taste": "savory",
       "style": [
         "pp",
         "regular"
@@ -924,6 +934,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "pp"
       ],
@@ -1017,6 +1028,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "pp"
       ],
@@ -1097,6 +1109,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "regular"
       ],
@@ -1183,6 +1196,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "regular"
       ],
@@ -3348,6 +3362,7 @@
         "dinner"
       ],
       "course": "second",
+      "taste": "savory",
       "style": [
         "regular"
       ],
@@ -4537,6 +4552,7 @@
       "meals": [
         "breakfast"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -4611,6 +4627,7 @@
       "meals": [
         "breakfast"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -4684,6 +4701,7 @@
       "meals": [
         "breakfast"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -4751,6 +4769,7 @@
         "dinner"
       ],
       "course": "second",
+      "taste": "savory",
       "style": [
         "pp",
         "regular"
@@ -4840,6 +4859,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -4920,6 +4940,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -5013,6 +5034,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "regular"
       ],
@@ -5089,6 +5111,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "regular"
       ],
@@ -5164,6 +5187,7 @@
         "dinner"
       ],
       "course": "second",
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -5247,6 +5271,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "pp"
       ],
@@ -6079,6 +6104,7 @@
         "dinner"
       ],
       "course": "second",
+      "taste": "savory",
       "style": [
         "pp",
         "regular"
@@ -6158,6 +6184,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -6237,6 +6264,7 @@
         "snack",
         "breakfast"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -6324,6 +6352,7 @@
       "meals": [
         "breakfast"
       ],
+      "taste": "sweet",
       "style": [
         "pp"
       ],
@@ -6401,6 +6430,7 @@
         "snack",
         "breakfast"
       ],
+      "taste": "sweet",
       "style": [
         "regular"
       ],
@@ -6482,6 +6512,7 @@
         "snack",
         "breakfast"
       ],
+      "taste": "sweet",
       "style": [
         "pp"
       ],
@@ -6551,6 +6582,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -6637,6 +6669,7 @@
       "meals": [
         "breakfast"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -6717,6 +6750,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -6797,6 +6831,7 @@
         "snack",
         "breakfast"
       ],
+      "taste": "sweet",
       "style": [
         "pp"
       ],
@@ -7520,6 +7555,7 @@
       "meals": [
         "breakfast"
       ],
+      "taste": "savory",
       "style": [
         "pp",
         "regular"
@@ -7611,6 +7647,7 @@
       "meals": [
         "breakfast"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -7691,6 +7728,7 @@
       "meals": [
         "breakfast"
       ],
+      "taste": "sweet",
       "style": [
         "pp",
         "regular"
@@ -7765,6 +7803,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "savory",
       "style": [
         "pp",
         "regular"
@@ -7843,6 +7882,7 @@
         "dinner"
       ],
       "course": "second",
+      "taste": "savory",
       "style": [
         "pp",
         "regular"
@@ -7934,6 +7974,7 @@
       "meals": [
         "breakfast"
       ],
+      "taste": "savory",
       "style": [
         "regular"
       ],
@@ -8022,6 +8063,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "regular"
       ],
@@ -8110,6 +8152,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "regular"
       ],
@@ -8203,6 +8246,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "savory",
       "style": [
         "regular"
       ],
@@ -8298,6 +8342,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "savory",
       "style": [
         "regular"
       ],
@@ -8364,6 +8409,7 @@
       "meals": [
         "breakfast"
       ],
+      "taste": "savory",
       "style": [
         "regular"
       ],
@@ -8441,6 +8487,7 @@
         "breakfast",
         "snack"
       ],
+      "taste": "sweet",
       "style": [
         "regular"
       ],
@@ -8533,6 +8580,7 @@
       "meals": [
         "breakfast"
       ],
+      "taste": "savory",
       "style": [
         "regular"
       ],

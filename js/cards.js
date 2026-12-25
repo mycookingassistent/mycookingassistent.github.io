@@ -3,7 +3,7 @@
 import { h, icon, media, toast } from './ui.js';
 import { haptic } from './tg.js';
 import { state, isFavorite, toggleFavorite, addProductsToShopping, inShoppingOpen } from './state.js';
-import { MEAL_BY_ID, lcFirst, productName } from './logic.js';
+import { MEAL_BY_ID, SORT_BY_ID, lcFirst, productName, productCount, plural } from './logic.js';
 
 export function ctx() {
   return { products: state.data.products, profile: state.profile, notEat: state.notEat, home: state.home };
@@ -46,12 +46,23 @@ export function favButton(id, cls = 'fav-btn') {
   return btn;
 }
 
-export function metaRow(recipe, { protein = true } = {}) {
+// Час і ккал (і білки). sort — вибране сортування на головній: його значення підсвічуємо,
+// а білки чи кількість продуктів показуємо окремим рядком (ev потрібен для «Менше продуктів»).
+export function metaRow(recipe, { protein = true, sort = null, ev = null } = {}) {
   const n = recipe.nutrition;
+  const key = sort && SORT_BY_ID[sort] ? SORT_BY_ID[sort].key : null;
+  const k = (name) => (key === name ? 'is-key' : null);
+  let extra = null;
+  if (key === 'protein' && n.protein != null) extra = `білки ${n.protein} г`;
+  if (key === 'products' && ev) {
+    const c = productCount(ev, ctx());
+    extra = `${c} ${plural(c, ['продукт', 'продукти', 'продуктів'])}`;
+  }
   return h('div', { class: 'meta' },
-    recipe.time != null && h('span', {}, icon('clock'), `${recipe.time} хв`),
-    n.kcal != null && h('span', {}, icon('flame'), `${n.kcal} ккал`),
-    protein && n.protein != null && h('span', {}, `білки ${n.protein} г`));
+    recipe.time != null && h('span', { class: k('time') }, icon('clock'), `${recipe.time} хв`),
+    n.kcal != null && h('span', { class: k('kcal') }, icon('flame'), `${n.kcal} ккал`),
+    protein && !extra && n.protein != null && h('span', {}, `білки ${n.protein} г`),
+    extra && h('span', { class: 'is-key meta__extra' }, extra));
 }
 
 // Підказки під назвою: заміни й «можна без».
@@ -114,28 +125,45 @@ export function buyButton(productIds, recipeId, { small = true } = {}) {
 }
 
 // Компактний рядок для «бракує 1–2 продуктів».
-export function missingRow(ev, app) {
+export function missingRow(ev, app, { sort = null } = {}) {
   const r = ev.recipe;
   const open = () => app.openRecipe(r.id);
   return h('article', { class: 'rrow', tabindex: '0', role: 'link', 'aria-label': r.title, onclick: open, onkeydown: onKeyOpen(open) },
     h('div', { class: 'rrow__media' }, media(r, recipeEmoji(r), { width: 300, small: true })),
     h('div', { class: 'rrow__body' },
       h('h3', { class: 'rrow__title' }, r.title),
-      metaRow(r, { protein: false }),
+      metaRow(r, { protein: false, sort, ev }),
       h('p', { class: 'need' }, 'Докупити: ', h('b', {}, ev.missing.map((id) => lcFirst(pname(id))).join(', '))),
       hints(ev, { homeMode: true, max: 2 }),
       h('div', { class: 'rrow__actions' }, buyButton(ev.missing, r.id))));
 }
 
-// Маленька картка для сітки (обране, «Від Насті»).
-export function gridCard(recipe, app, { note } = {}) {
+// Картка для сітки у 2 колонки («Що приготувати», обране, «Від Насті»):
+// квадратне фото, назва у 2 рядки, час і ккал, ⭐ і значок «щадне».
+// ev (необов'язково) — результат evaluate: тоді одним рядком підказуємо заміну.
+export function gridCard(recipe, app, { note, ev = null, homeMode = false, sort = null } = {}) {
   const open = () => app.openRecipe(recipe.id);
   return h('article', { class: 'gcard', tabindex: '0', role: 'link', 'aria-label': recipe.title, onclick: open, onkeydown: onKeyOpen(open) },
     h('div', { class: 'gcard__media' },
       media(recipe, recipeEmoji(recipe), { width: 500, small: true }),
+      recipe.gentle && h('span', { class: 'photo-tag photo-tag--sm' }, icon('leaf'), 'щадне'),
       favButton(recipe.id, 'fav-btn fav-btn--sm')),
     h('div', { class: 'gcard__body' },
       h('h3', { class: 'gcard__title' }, recipe.title),
-      metaRow(recipe, { protein: false }),
+      metaRow(recipe, { protein: false, sort, ev }),
+      ev && shortHint(ev, homeMode),
       note && h('p', { class: 'gcard__note' }, icon('info'), note)));
+}
+
+// Одна коротка підказка для маленької картки: «сметана → грецький йогурт», «без: горіхи».
+// Повний список замін — у картці рецепта.
+function shortHint(ev, homeMode) {
+  const items = [];
+  for (const x of ev.subs) items.push(['swap', `${lcFirst(pname(x.from))} → ${lcFirst(pname(x.to))}`]);
+  for (const id of ev.skips) items.push(['skip', `без: ${lcFirst(pname(id))}`]);
+  if (homeMode) for (const x of ev.homeSubs) if (x.main) items.push(['swap', `${lcFirst(pname(x.from))} → ${lcFirst(pname(x.to))}`]);
+  if (!items.length) return null;
+  const [ic, text] = items[0];
+  const more = items.length > 1 ? ` · ще ${items.length - 1}` : '';
+  return h('p', { class: 'gcard__hint' }, icon(ic), h('span', {}, text + more));
 }

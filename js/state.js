@@ -2,6 +2,7 @@
 // Кожна зміна тут же планує запис, тож решті коду не треба про це думати.
 
 import * as storage from './storage.js';
+import { SORT_BY_ID } from './logic.js';
 
 export const KEYS = {
   profile: 'profile',
@@ -23,7 +24,7 @@ export const state = {
   favorites: [],                  // id рецептів, нові — першими
   shopping: [],                   // [{ id, product, name, done, recipes: [], home }]
   my: [],                         // власні рецепти з форми
-  ui: { mode: 'all' },            // 'all' — з усього, що їм; 'home' — з того, що є вдома
+  ui: { mode: 'all', sort: 'rec' },   // mode: 'all' — з усього, що їм; 'home' — з того, що є вдома; sort — див. SORTS
 };
 
 // ---------- Підписка на зміни ----------
@@ -67,7 +68,8 @@ export async function loadUser() {
     ? v[KEYS.shopping].filter((i) => i && typeof i.id === 'string' && typeof i.name === 'string')
       .map((i) => ({ ...i, recipes: strings(i.recipes), done: i.done === true }))
     : [];
-  state.ui = { mode: v[KEYS.ui] && v[KEYS.ui].mode === 'home' ? 'home' : 'all' };
+  const ui = v[KEYS.ui] && typeof v[KEYS.ui] === 'object' ? v[KEYS.ui] : {};
+  state.ui = { mode: ui.mode === 'home' ? 'home' : 'all', sort: SORT_BY_ID[ui.sort] ? ui.sort : 'rec' };
 
   const myKeys = await storage.keys(MY_PREFIX);
   const mv = myKeys.length ? await storage.load(myKeys) : {};
@@ -111,6 +113,13 @@ export function replaceHome(set) {
 
 export function setMode(mode) {
   state.ui = { ...state.ui, mode };
+  storage.save(KEYS.ui, state.ui);
+}
+
+// Сортування на головній — зберігаємо разом з режимом (хмара Telegram), щоб не обирати щоразу.
+export function setSort(sort) {
+  if (!SORT_BY_ID[sort]) return;
+  state.ui = { ...state.ui, sort };
   storage.save(KEYS.ui, state.ui);
 }
 
@@ -249,6 +258,6 @@ export async function resetAll() {
   state.favorites = [];
   state.shopping = [];
   state.my = [];
-  state.ui = { mode: 'all' };
+  state.ui = { mode: 'all', sort: 'rec' };
   emit('reset');
 }

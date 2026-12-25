@@ -59,8 +59,10 @@ const app = {
     this.updateNav();
   },
 
+  // layer.sheet — нижня панель поверх екрана (закривається й тапом по затемненню).
   push(layer) {
-    const wrap = h('section', { class: 'layer', role: 'dialog', 'aria-modal': 'true' }, layer.el);
+    const wrap = h('section', { class: 'layer' + (layer.sheet ? ' layer--sheet' : ''), role: 'dialog', 'aria-modal': 'true' }, layer.el);
+    if (layer.sheet) wrap.addEventListener('click', (e) => { if (e.target === wrap) this.back(); });
     layer.wrap = wrap;
     layersEl.append(wrap);
     this.layers.push(layer);

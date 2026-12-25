@@ -56,6 +56,8 @@ const ICONS = {
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.5A1.5 1.5 0 0 0 8.5 21h7a1.5 1.5 0 0 0 1.5-1.5L18 7M9 7V4.5h6V7"/>',
   edit: '<path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
   shuffle: '<path d="M4 12a8 8 0 0 1 13.66-5.66L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.66 5.66L4 15.5"/><path d="M4 20v-4.5h4.5"/>',
+  sort: '<path d="M7.5 4.5v15M4 16l3.5 3.5L11 16"/><path d="M16.5 19.5v-15M13 8l3.5-3.5L20 8"/>',
+  mix: '<path d="M3.5 7h3c4 0 6 10 10 10h4"/><path d="M3.5 17h3c1.6 0 2.8-1.6 3.8-3.6"/><path d="M13.7 10.6C14.7 8.6 15.9 7 17.5 7h3"/><path d="M18 4.5L20.5 7 18 9.5"/><path d="M18 14.5l2.5 2.5-2.5 2.5"/>',
   fridge: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M6 10h12M9.5 6v1.5M9.5 13v2.5"/>',
   link: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 18.5v-12A1.5 1.5 0 0 1 5.5 5H10"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
@@ -234,6 +236,9 @@ export function media(recipe, emoji, { width = 800, small = false } = {}) {
     decoding: 'async',
     referrerpolicy: 'no-referrer',
   });
+  // Яку частину фото лишити в кадрі при обрізці (поле focus у photos.json); немає — центр.
+  // Через style.objectPosition: браузер прийме лише правильне значення.
+  if (recipe.photo.focus) img.style.objectPosition = recipe.photo.focus;
   // Зменшена копія Wikimedia не вийшла (буває, якщо оригінал менший) — пробуємо посилання з даних.
   let triedOriginal = !/upload\.wikimedia\.org/i.test(original) || src === original;
   img.addEventListener('error', function onError() {

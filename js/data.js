@@ -67,7 +67,17 @@ export function photoSource(url) {
   return '';
 }
 
-// Фото: { url, author, page, source, license } або null.
+// focus — яку точку фото тримати в кадрі при обрізці (CSS object-position): «50% 70%»,
+// «center top». Лише відсотки й слова left/center/right/top/bottom; інакше — '' (центр).
+const FOCUS_TOKEN = /^(?:\d{1,3}(?:\.\d+)?%|left|center|right|top|bottom)$/i;
+export function normFocus(v) {
+  if (typeof v !== 'string') return '';
+  const parts = v.trim().split(/\s+/);
+  if (!parts[0] || parts.length > 2 || !parts.every((t) => FOCUS_TOKEN.test(t))) return '';
+  return parts.join(' ').toLowerCase();
+}
+
+// Фото: { url, author, page, source, license, focus } або null.
 export function normPhoto(p) {
   if (!p || typeof p !== 'object') return null;
   const url = str(p.url);
@@ -79,6 +89,7 @@ export function normPhoto(p) {
     page: isWeb(page) ? page : '',
     source: str(p.source) || photoSource(url),
     license: str(p.license),
+    focus: normFocus(p.focus),
   };
 }
 
@@ -166,6 +177,10 @@ export function buildIndex(recipesDoc, productsDoc, isTest, photosDoc = null) {
     }
     const n = r.nutrition_per_serving || {};
     const id = String(r.id);
+    const ph = photos[id];
+    if (ph && ph.focus != null && !normFocus(ph.focus)) {
+      warnings.push(`${id}: focus «${ph.focus}» не схоже на "50% 70%" — фото буде по центру`);
+    }
     // Добавки, які пасують саме до цієї страви (id з каталогу addons).
     const recipeAddons = [];
     for (const pid of arr(r.addons)) {
@@ -181,6 +196,7 @@ export function buildIndex(recipesDoc, productsDoc, isTest, photosDoc = null) {
       title: String(r.title),
       meals: arr(r.meals),
       course: r.course === 'first' ? 'first' : 'second',   // немає поля — «друге»
+      taste: r.taste === 'savory' ? 'savory' : 'sweet',      // сніданок: немає поля — «солодкий»
       style: arr(r.style),
       gentle: r.gentle === true,
       time: num(r.time_min),
