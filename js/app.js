@@ -5,7 +5,7 @@ import { initStorage } from './storage.js';
 import { loadData } from './data.js';
 import { state, loadUser, subscribe } from './state.js';
 import { h, icon, toast } from './ui.js';
-import { renderCook, mealByTime } from './screens/cook.js';
+import { renderCook } from './screens/cook.js';
 import { renderMine } from './screens/mine.js';
 import { renderFavorites } from './screens/favorites.js';
 import { renderShopping } from './screens/shopping.js';
@@ -33,7 +33,8 @@ const scrolls = {};
 const app = {
   tab: 'cook',
   mode: 'loading',            // 'loading' | 'onboarding' | 'tabs'
-  session: { meal: mealByTime(), batches: {} },
+  // Застосунок завжди відкривається на «Сніданку»; далі людина сама обирає вкладку (пам'ятаємо до закриття).
+  session: { meal: 'breakfast', batches: {} },
   layers: [],
   hasNativeBack,
 

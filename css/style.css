@@ -334,6 +334,12 @@ body.kb .nav { display: none; }
   box-shadow: 0 1px 4px rgba(20, 24, 30, 0.16);
 }
 .seg--mode { margin-top: 12px; }
+/* «🥞 Солодкі (24) | 🍳 Солоні (9)», «🍲 Перше | 🍛 Друге» — обрана група залита, як вкладка прийому їжі */
+.seg--group { margin-top: 12px; }
+.seg--group .seg__btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 14.5px; }
+.seg--group .seg__btn.is-active { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.seg__emoji { font-size: 16px; line-height: 1; }
+.seg__count { font-weight: 500; opacity: 0.75; }
 
 /* «Сортувати: …» під перемикачем режимів */
 .sort-chip {

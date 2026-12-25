@@ -13,8 +13,8 @@ export const MEAL_BY_ID = Object.fromEntries(MEALS.map((m) => [m.id, m]));
 
 // Обід ділимо на перше (супи) і друге. Поле course у рецепті; немає — «друге».
 export const COURSES = [
-  { id: 'first', name: 'Перше' },
-  { id: 'second', name: 'Друге' },
+  { id: 'first', name: 'Перше', emoji: '🍲' },
+  { id: 'second', name: 'Друге', emoji: '🍛' },
 ];
 
 // Ділити вкладку на «Перше» і «Друге» — лише для обіду і лише якщо в базі вже є перші страви
@@ -25,8 +25,8 @@ export function splitsCourses(recipes, meal) {
 
 // Сніданок ділимо на «Солодкі» і «Солоні» (поле taste; немає — солодкий).
 export const TASTES = [
-  { id: 'sweet', name: 'Солодкі' },
-  { id: 'savory', name: 'Солоні' },
+  { id: 'sweet', name: 'Солодкі', emoji: '🥞' },
+  { id: 'savory', name: 'Солоні', emoji: '🍳' },
 ];
 
 // Розділи вкладки: обід — «Перше» / «Друге», сніданок — «Солодкі» / «Солоні», решта — один список ([null]).

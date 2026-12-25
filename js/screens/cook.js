@@ -1,6 +1,7 @@
 // Головний екран «Що приготувати»: кнопка «Що приготувати саме зараз?», вкладки прийомів їжі,
-// два режими підбору. Усі страви, що підходять, — сіткою у 2 колонки («Показати всі», 🔀).
-// Сніданок — «Солодкі» і «Солоні», обід — «Перше» і «Друге». У режимі «вдома» — ще «бракує 1–2».
+// два режими підбору, «Сортувати». Усі страви, що підходять, — сіткою у 2 колонки («Показати всі», 🔀).
+// Сніданок — перемикач «Солодкі | Солоні», обід — «Перше | Друге» (видно лише обрану групу).
+// У режимі «вдома» — ще «бракує 1–2» для обраної групи.
 
 import { h, icon, segmented, emptyState, fill } from '../ui.js';
 import { haptic } from '../tg.js';
@@ -17,14 +18,6 @@ function greeting() {
   if (hr >= 12 && hr < 18) return 'Добрий день 👋';
   if (hr >= 18 && hr < 23) return 'Добрий вечір 🌙';
   return 'Привіт 🌙';
-}
-
-export function mealByTime() {
-  const hr = new Date().getHours();
-  if (hr >= 5 && hr < 11) return 'breakfast';
-  if (hr >= 11 && hr < 16) return 'lunch';
-  if (hr >= 16 && hr < 22) return 'dinner';
-  return 'snack';
 }
 
 function profileSummary() {
@@ -138,7 +131,7 @@ export function renderCook(app) {
   // Розділ вкладки: «Солодкі» / «Солоні», «Перше» / «Друге» або вся вкладка.
   function sectionParts({ part, res, key }, split, homeMode) {
     const out = [];
-    const first = split ? CONFIG.gridFirstSplit : CONFIG.gridFirst;
+    const first = CONFIG.gridFirst;
     if (res.can.length) {
       out.push(cardBlock({
         title: split ? part.name : homeMode ? 'Можна готувати' : 'Усі страви',
@@ -200,10 +193,26 @@ export function renderCook(app) {
     }
 
     const total = sections.reduce((n, x) => n + x.res.can.length + x.res.miss.length, 0);
+    let shown = sections;
+    if (split && total) {
+      // Перемикач груп одразу під «Сортувати»; без вибору — перша (Солодкі, Перше).
+      // Вибір пам'ятаємо, поки застосунок відкритий (у хмару не зберігаємо).
+      const groups = s.groups || (s.groups = {});
+      const cur = sections.some((x) => x.part.id === groups[meal]) ? groups[meal] : sections[0].part.id;
+      out.unshift(segmented(sections.map((x) => ({
+        value: x.part.id,
+        label: [
+          h('span', { class: 'seg__emoji', 'aria-hidden': 'true' }, x.part.emoji),
+          x.part.name,
+          h('span', { class: 'seg__count' }, `(${x.res.can.length + x.res.miss.length})`),
+        ],
+      })), cur, (v) => { groups[meal] = v; drawList(); }, 'seg--group'));
+      shown = sections.filter((x) => x.part.id === cur);
+    }
     if (!total) {
       out.push(emptyFor(mergeStats(sections), homeMode, app));
     } else {
-      for (const sec of sections) out.push(...sectionParts(sec, split, homeMode));
+      for (const sec of shown) out.push(...sectionParts(sec, split, homeMode));
     }
 
     if (state.data.isTest) {
